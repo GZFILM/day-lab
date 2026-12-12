@@ -219,13 +219,25 @@ h1,h2,h3{margin:0;font-weight:700}
 .sheet p,.sheet li{color:var(--dim);font-size:15px}
 .sheet b{color:var(--text)}
 .trimv video{display:block;margin:6px auto 10px;max-height:38vh;max-width:100%;border-radius:12px;background:#000}
-.trim{position:relative;direction:ltr;height:60px;margin:6px 14px;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}
-.trim canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;background:#222}
-.trim .trOut{position:absolute;top:0;bottom:0;left:0;background:rgba(0,0,0,.62)}
-.trim .trSel{position:absolute;top:-3px;bottom:-3px;border:3px solid var(--sun);border-radius:6px;pointer-events:none}
-.trim .trPh{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:#fff;pointer-events:none;left:0}
-.trim .trH{position:absolute;top:-8px;bottom:-8px;width:26px;margin-left:-13px;border-radius:7px;background:var(--sun);box-shadow:0 2px 8px rgba(0,0,0,.5)}
-.trim .trH::after{content:"";position:absolute;left:11px;top:22px;bottom:22px;width:4px;border-radius:2px;background:#1b160c}
+.trim{position:relative;direction:ltr;height:60px;margin:30px 30px 26px;touch-action:none;user-select:none;-webkit-user-select:none}
+.trim canvas{position:absolute;inset:0;width:100%;height:100%;background:#222}
+.trim .trTk{position:absolute;left:0;right:0;bottom:-7px;height:5px;pointer-events:none}
+.trim .trTk i{position:absolute;top:0;width:1px;height:5px;background:var(--dim)}
+.trim .trOut{position:absolute;top:0;bottom:0;left:0;background:rgba(0,0,0,.6);pointer-events:none}
+.trim .trSel{position:absolute;top:-2px;bottom:-2px;border:solid var(--sun);border-width:2px 0;pointer-events:none}
+.trim .trPh{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:#fff;pointer-events:none;left:0}
+/* a handle = a thin line on the exact frame + a see-through grip outside the chosen part, so it hides nothing */
+.trim .trH{position:absolute;top:-6px;bottom:-6px;width:0;cursor:ew-resize}
+.trim .trH::before{content:"";position:absolute;top:-8px;bottom:-8px;width:44px}
+.trim .trH.l::before{right:-10px}.trim .trH.r::before{left:-10px}
+.trim .trH i{position:absolute;top:0;bottom:0;width:2px;background:var(--sun);pointer-events:none}
+.trim .trH.l i{right:0}.trim .trH.r i{left:0}
+.trim .trH::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:rgba(233,183,104,.35);border:1px solid rgba(233,183,104,.7);pointer-events:none}
+.trim .trH.l::after{right:2px;border-right:0;border-radius:7px 0 0 7px}.trim .trH.r::after{left:2px;border-left:0;border-radius:0 7px 7px 0}
+.trim .trH u{position:absolute;top:-21px;font-size:13px;font-weight:700;line-height:18px;text-decoration:none;color:var(--sun);white-space:nowrap;pointer-events:none}
+.trim .trH.l u{right:0}.trim .trH.r u{left:0}
+.trim .trMk{position:absolute;top:-3px;bottom:-9px;width:2px;margin-left:-1px;background:#ff5a4d;pointer-events:none}
+.trim .trMk u{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;line-height:16px;text-decoration:none;color:#ff8a80;white-space:nowrap}
 .trInfo{text-align:center;margin:12px 0 4px}
 .steps{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
 .steps li{display:flex;gap:10px;align-items:flex-start}
@@ -388,7 +400,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-x,3);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const VERSION="0.3",APP_DATE="12/12/2026";
+const VERSION="0.4",APP_DATE="12/12/2026";
 const APP_URL=location.origin+location.pathname;
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
@@ -1203,31 +1215,39 @@ function cellSheet(si,ci){const sh=SD(si),c=P.shots[si].cells[ci];
 /* ============ TRIM: choose where a shot starts and ends ============ */
 async function trimSheet(si,ci,after){const sh=SD(si),c=P.shots[si].cells[ci];const u=await clipURL(c.id);if(!u){toast("הצילום לא נמצא בטלפון.");return}
   const maxL=ps=>VOICE(sh)?SELFIE_MAX:TRIM_MAX;
-  $("#sheetBox").innerHTML=`<h2>✂️ קיצור השוט</h2><p>${esc(sh.name)}${sh.lay==="full"?"":" · "+esc(partLabel(sh,ci))}. מזיזים את הידיות: <b>שמאל = התחלה</b>, <b>ימין = סוף</b>.</p>
+  $("#sheetBox").innerHTML=`<h2>✂️ קיצור השוט</h2><p>${esc(sh.name)}${sh.lay==="full"?"":" · "+esc(partLabel(sh,ci))}. הקו הצהוב השמאלי = התחלה, הימני = סוף. עוצרים את הניגון במקום שרוצים, ומצמידים את הקו לסימן האדום.</p>
     <div class="trimv"><video id="trV" playsinline webkit-playsinline preload="auto"></video></div>
-    <div class="trim" id="trBar"><canvas id="trTh" width="480" height="60"></canvas><i class="trOut l"></i><i class="trOut r"></i><i class="trSel"></i><i class="trPh"></i><b class="trH l" data-h="a"></b><b class="trH r" data-h="b"></b></div>
+    <div class="trim" id="trBar"><canvas id="trTh" width="480" height="60"></canvas><i class="trOut l"></i><i class="trOut r"></i><span class="trTk" id="trTk"></span><i class="trSel"></i><i class="trPh"></i><span class="trMk" id="trMk" hidden><u></u></span><b class="trH l" data-h="a"><i></i><u></u></b><b class="trH r" data-h="b"><i></i><u></u></b></div>
     <p class="trInfo" id="trInfo"></p>
     <div class="pick"><button class="btn" id="trPlay">▶ ניגון הקטע</button><button class="btn pri" id="trOk">שמירה</button><button class="btn ghost" id="trReset">בלי קיצור (כל הצילום)</button><button class="btn ghost" id="trNo">ביטול</button></div>`;
   $("#sheet").hidden=false;const v=$("#trV");v.src=u;v.muted=false;await meta(v);
   let D=isFinite(v.duration)&&v.duration>0?v.duration:(c.dur||5);if(!isFinite(v.duration)){try{v.currentTime=1e6;await new Promise(r=>setTimeout(r,300));if(isFinite(v.duration))D=v.duration;v.currentTime=0}catch(e){}}
   let A=c.tin!=null?c.tin:Math.min(D,c.off&&c.off<D?c.off:0),B=c.tout!=null?Math.min(D,c.tout):Math.min(D,A+Math.max(1,shotD(sh,P.shots[si])));if(B-A<.5)B=Math.min(D,A+1);
   const bar=$("#trBar"),MIN=Math.min(1,D);
-  const draw=()=>{const pa=A/D*100,pb=B/D*100;bar.querySelector(".trH.l").style.left=pa+"%";bar.querySelector(".trH.r").style.left=pb+"%";bar.querySelector(".trSel").style.cssText=`left:${pa}%;width:${pb-pa}%`;
+  if(D<=40)$("#trTk").innerHTML=Array.from({length:Math.floor(D)+1},(_,n)=>`<i style="left:${n/D*100}%"></i>`).join("");
+  const draw=()=>{const pa=A/D*100,pb=B/D*100;bar.querySelector(".trH.l u").textContent=A.toFixed(1);bar.querySelector(".trH.r u").textContent=B.toFixed(1);bar.querySelector(".trH.l").style.left=pa+"%";bar.querySelector(".trH.r").style.left=pb+"%";bar.querySelector(".trSel").style.cssText=`left:${pa}%;width:${pb-pa}%`;
     bar.querySelector(".trOut.l").style.width=pa+"%";bar.querySelector(".trOut.r").style.cssText=`left:${pb}%;width:${100-pb}%`;
     const L=B-A,mx=maxL();$("#trInfo").innerHTML=`מתחיל ב-<b>${A.toFixed(1)}</b> · נגמר ב-<b>${B.toFixed(1)}</b> · אורך <b>${L.toFixed(1)} שנ׳</b>${L>mx+.05?` · בסרטון ייכנסו ${mx} השניות הראשונות`:""}`};
   draw();await seek(v,A);
   /* filmstrip under the handles */
   (async()=>{const th=$("#trTh"),x=th.getContext("2d"),n=8,w=th.width/n,tv=document.createElement("video");tv.muted=true;tv.playsInline=true;tv.src=u;await meta(tv);
-    for(let i=0;i<n;i++){if($("#trTh")!==th)return;await seek(tv,Math.min(D-.05,(i+.5)*D/n));try{coverDraw(x,tv,tv.videoWidth,tv.videoHeight,i*w,0,w,th.height,1)}catch(e){}}tv.removeAttribute("src");tv.load()})();
-  let drag=null,stopAt=null;
+    for(let i=0;i<n;i++){if($("#trTh")!==th)return;await seek(tv,Math.min(D-.05,(i+.5)*D/n));await new Promise(r=>setTimeout(r,50));try{coverDraw(x,tv,tv.videoWidth,tv.videoHeight,i*w,0,w,th.height,1)}catch(e){}}tv.removeAttribute("src");tv.load()})();
+  let drag=null,stopAt=null,off=0,mark=null;const setMark=t=>{mark=t;const m=$("#trMk");m.hidden=false;m.style.left=t/D*100+"%";m.firstElementChild.textContent=t.toFixed(1)};
+  /* the play button: 1 play, 2 pause in place, 3 go on from there, 4 back to the start */
+  let pst=0;const setP=n=>{pst=n;const b=$("#trPlay");if(b)b.textContent=n===1?"⏸ עצירה כאן":n===2?`▶ המשך מ-${v.currentTime.toFixed(1)}`:n===3?"⏮ חזרה להתחלה":"▶ ניגון הקטע"};
   const tAt=ev=>{const r=bar.getBoundingClientRect();return clamp((ev.clientX-r.left)/r.width,0,1)*D};
-  bar.onpointerdown=ev=>{ev.preventDefault();v.pause();const t=tAt(ev),h=ev.target.dataset&&ev.target.dataset.h;drag=h||(Math.abs(t-A)<Math.abs(t-B)?"a":"b");bar.setPointerCapture(ev.pointerId);bar.onpointermove(ev)};
-  bar.onpointermove=ev=>{if(!drag)return;const t=tAt(ev);if(drag==="a")A=clamp(t,0,B-MIN);else B=clamp(t,A+MIN,D);draw();seek(v,drag==="a"?A:B)};
+  bar.onpointerdown=ev=>{ev.preventDefault();v.pause();stopAt=null;setP(0);const t=tAt(ev),h=ev.target.dataset&&ev.target.dataset.h;drag=h||(Math.abs(t-A)<Math.abs(t-B)?"a":"b");off=h?((ev.clientX-bar.getBoundingClientRect().left)/bar.getBoundingClientRect().width*D-(h==="a"?A:B)):0;bar.setPointerCapture(ev.pointerId);bar.onpointermove(ev)};
+  bar.onpointermove=ev=>{if(!drag)return;const r=bar.getBoundingClientRect();let t=clamp((ev.clientX-r.left)/r.width*D-off,0,D);if(mark!=null&&Math.abs(t-mark)/D*r.width<8)t=mark;if(drag==="a")A=clamp(t,0,B-MIN);else B=clamp(t,A+MIN,D);draw();seek(v,drag==="a"?A:B)};
   bar.onpointerup=bar.onpointercancel=()=>{drag=null};
-  const ph=bar.querySelector(".trPh");let raf=0;const tick=()=>{ph.style.left=(v.currentTime/D*100)+"%";if(stopAt!=null&&v.currentTime>=stopAt){v.pause();stopAt=null}if(!v.paused)raf=requestAnimationFrame(tick)};
+  const ph=bar.querySelector(".trPh");let raf=0;const tick=()=>{ph.style.left=(v.currentTime/D*100)+"%";if(stopAt!=null&&(v.currentTime>=stopAt||v.ended)){v.pause();stopAt=null;setP(0)}if(!v.paused)raf=requestAnimationFrame(tick)};
   /* the sound in this screen goes through the same level-up as the video (quiet iPhone mic) */
   let bg=null;const boost=async()=>{try{const ac=audioCtx();await ac.resume();if(!bg){const src=ac.createMediaElementSource(v);bg=ac.createGain();const lim=limiter(ac);src.connect(bg);bg.connect(lim);lim.connect(ac.destination);v._g=bg}const buf=await audioOf(c);if(buf){const db=loudOf(buf,A,B-A);bg.gain.value=db<-80?1:clamp(Math.pow(10,(FIELD_DB-db)/20),.35,FIELD_MAX)}}catch(e){}};
-  $("#trPlay").onclick=async()=>{unlockAudio&&unlockAudio();await boost();await seek(v,A);stopAt=Math.min(B,A+maxL());try{await v.play()}catch(e){v.muted=true;try{await v.play()}catch(e2){}}cancelAnimationFrame(raf);tick()};
+  const go=async n=>{try{await v.play()}catch(e){if(pst!==n)return;v.muted=true;try{await v.play()}catch(e2){}}if(pst!==n)return;cancelAnimationFrame(raf);tick()};
+  $("#trPlay").onclick=async()=>{unlockAudio();
+    if(pst===1){v.pause();setP(2);tick();if(stopAt!=null)setMark(v.currentTime);return}
+    if(pst===2){setP(3);go(3);return}
+    if(pst===3){v.pause();stopAt=null;setP(0);await seek(v,A);tick();return}
+    setP(1);await boost();if(pst!==1)return;await seek(v,A);if(pst!==1)return;stopAt=Math.min(B,A+maxL());go(1)};
   const close=()=>{v.pause();cancelAnimationFrame(raf);$("#sheet").hidden=true;if(after)after();else renderProj()};
   $("#trNo").onclick=close;
   $("#trReset").onclick=()=>{delete c.tin;delete c.tout;saveAll();toast("השוט חזר לאורך הרגיל");close()};
@@ -1495,7 +1515,7 @@ $("#drawer").addEventListener("click",async e=>{const b=e.target.closest("[data-
   if(go==="share"){try{if(navigator.share){await navigator.share({title:"Day Lab",text:"מצלמים את היום לפי רשימת שוטים, ויוצאים עם סרטון לאינסטגרם.",url:APP_URL});return}}catch(err){if(err&&err.name==="AbortError")return}
     try{await navigator.clipboard.writeText(APP_URL);toast("הקישור הועתק")}catch(err){toast(APP_URL,5000)}return}
   if(go==="install"){if(installEvt&&!isInstalled()){const p=installEvt;installEvt=null;p.prompt();return}installSheet();return}
-  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.3 · ${APP_DATE}</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
+  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.4 · ${APP_DATE}</b><ul><li>בקיצור השוט, אותו כפתור: ניגון, עצירה במקום, המשך משם, וחזרה להתחלה.</li><li>ידיות דקות ושקופות, עם קו וזמן מדויקים. סימן אדום מראה איפה עצרתם, והקו נצמד אליו.</li></ul></div><div class="ver"><b>גרסה 0.3</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
   if(go==="about"){info("אודות ופרטיות",`<p><b>DAY LAB</b> היא מצלמה ליום רגיל: בוחרים נושא, מצלמים לפי הרשימה, ויוצאים עם סרטון אנכי גמור לאינסטגרם.</p>
     <p><b>פרטיות:</b> הצילומים נשמרים רק בטלפון. שום דבר לא נשלח לשרת. מצלמים רק מי שיודע ומסכים, וילדים של אחרים רק באישור ההורים.</p><p><b>הצילום נשאר כמו שצולם:</b> בלי פילטר, בלי רעידות, בלי זום ובלי הילוך איטי. פילטר צבע נכנס רק אם בוחרים אותו במסך הצפייה.</p>
     <p><b>מוזיקה:</b> "אוויר פתוח" ו"בוקר שקט" נכתבו בתוך האפליקציה. מפת העולם בטיסה: Natural Earth (נחלת הכלל). השירים עם ♪ הם של Kevin MacLeod (<span dir="ltr">incompetech.com</span>), ברישיון <span dir="ltr">Creative Commons: By Attribution 4.0</span>, והקרדיט שלהם נכנס לבד לסוף הסרטון. שיר מהטלפון: באחריותכם, ובאינסטגרם שיר מוכר יכול להיחסם.</p>
