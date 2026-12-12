@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DAY LAB · LET&#39;S REEL</title>
+<meta name="description" content="מצלמים את היום לפי רשימת שוטים, ומקבלים סרטון אנכי גמור לאינסטגרם, בלי לערוך.">
+<meta name="theme-color" content="#0f1210">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Day Lab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Bellefair&family=Fredoka:wght@600&family=Heebo:wght@400;500;700;800&family=Karantina:wght@700&family=Playpen+Sans+Hebrew:wght@700&family=Rubik:wght@700&family=Rubik+Dirt&family=Secular+One&family=Varela+Round&display=swap">
+<style>
+:root{--bg:#0f1210;--panel:#171b18;--panel2:#1e2420;--line:#2b322d;--text:#f3f0e8;--dim:#aab1a8;--faint:#727a71;--sun:#e9b768;--sage:#93b99a;--red:#e5574b;
+  --serif:"Secular One","Heebo",system-ui,sans-serif;--sans:"Heebo",system-ui,-apple-system,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.45}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+input{font:inherit}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:10px;padding:calc(var(--st) + 10px) 16px 10px;background:rgba(15,18,16,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:.04em;direction:ltr;display:flex;align-items:center;gap:8px}
+.brand b{color:var(--sun);font-weight:900}
+.sig{direction:ltr;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;margin:34px 0 calc(var(--sb) + 10px);padding-top:18px;border-top:1px solid var(--line)}
+.sig .gz{font-family:var(--serif);font-size:20px;letter-spacing:.06em;color:var(--text)}.sig .a{color:var(--sun)}
+.sig .line{font-size:10px;letter-spacing:.16em;color:var(--faint);font-weight:500}
+.sig .cr{direction:rtl;font-size:11.5px;color:var(--faint)}
+.brand .bw{display:flex;flex-direction:column;align-items:flex-start;line-height:1}.brand .bw>span{display:flex;gap:6px}
+.brand small{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.32em;color:var(--dim);margin-top:4px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--sun);display:inline-block;box-shadow:0 0 12px var(--sun)}
+.tbtn{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:14px;font-weight:500}
+.tbtn svg,.mi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:640px;margin:0 auto;padding:16px 16px calc(var(--sb) + 110px)}
+h1,h2,h3{margin:0;font-weight:700}
+.hero{padding:18px 4px 8px}
+.hero h1{font-synthesis:none;font-family:var(--serif);font-size:clamp(19px,6.4vw,32px);line-height:1.15;font-weight:900;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{color:var(--dim);margin:10px 0 0}
+.tcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tcard{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:right;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 8px 12px;width:100%;min-width:0}
+.tcard .mini{aspect-ratio:4/5;width:100%;border-radius:12px;position:relative;overflow:hidden}.tcard .mini svg{display:block}
+.tcard .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:0 4px}
+.tcard h2{font-family:var(--serif);font-size:19px;line-height:1.15;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tcard .tag{font-size:13px;color:var(--sun);font-weight:500}
+.tcard p{margin:2px 0 4px;color:var(--dim);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tcard .meta{margin-top:auto;font-size:13px;color:var(--faint);display:flex;gap:10px;flex-wrap:wrap}
+.tcard .meta b{color:var(--sage);font-weight:500}
+.badge{font-family:var(--sans);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#2f2a3a;color:#cdb8ef;letter-spacing:.02em}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--dim);font-size:14px;margin-top:14px}
+.note b{color:var(--text)}
+.note.warm{border-color:#5a4a2b;background:#1f1b13}
+.note .x{float:left;color:var(--sun);font-weight:700;font-size:13px;padding:2px 0 6px 8px}
+.back{color:var(--dim);font-size:14px;padding:6px 0;display:inline-flex;align-items:center;gap:4px}
+.phead{margin:6px 0 4px}
+.phead h1{font-family:var(--serif);font-size:30px;font-weight:900}
+.phead .sub{color:var(--dim);font-size:14px}
+.prog{height:4px;background:var(--panel2);border-radius:4px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sage);border-radius:4px}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.shead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tipb{flex:none;display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:99px;background:rgba(233,183,104,.12);border:1px solid rgba(233,183,104,.45);color:var(--sun);font-size:14px;font-weight:700}
+.shot.open .tipb{background:var(--sun);color:#1b160c}
+.tipbox{display:none;background:var(--panel2);border-radius:12px;padding:10px 12px}
+.shot.open .tipbox{display:block}
+.tipbox .what,.tipbox ul.parts{margin:0}
+.shot .num{font-family:var(--serif);color:var(--sun);font-weight:900;font-size:15px}
+.shot h3{font-family:var(--serif);font-size:clamp(22px,6.6vw,28px);font-weight:700;line-height:1.15}
+.shot .lay{font-size:12px;color:var(--faint);margin-top:2px}
+.shot .what{margin:6px 0 0;color:var(--dim);font-size:14px}
+.shot ul.parts{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--dim)}
+.shot ul.parts li{margin:3px 0}
+.shot ul.parts b{color:var(--text);font-weight:500}
+.shot .side{display:flex;justify-content:center}
+.frame{height:min(64vh,64dvh,calc((100vw - 58px)*16/9));max-height:640px;aspect-ratio:9/16;border-radius:10px;background:#0a0c0b;position:relative;overflow:hidden;border:1px solid var(--line)}
+.cell{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#1a1f1b;border:1px dashed #3d4740;color:var(--sun);font-size:16px;font-weight:700;overflow:hidden}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell.has{border:0}
+.cell .plus{font-size:44px;line-height:1;font-weight:300}
+.cell .demo{position:absolute;bottom:2px;left:2px;background:rgba(0,0,0,.55);color:#fff;font-size:9px;padding:0 4px;border-radius:4px;font-weight:500}
+.cap{display:flex;align-items:center;gap:8px;margin-top:6px;background:var(--panel2);border-radius:12px;padding:4px 4px 4px 10px;border:1px solid var(--line)}
+.cap span{font-size:12px;color:var(--faint);white-space:nowrap;padding-right:6px}
+.cap input{flex:1;min-width:0;background:none;border:0;color:var(--text);padding:8px 4px;font-family:var(--serif);font-size:19px;font-weight:500;outline:none}
+.xctl{grid-column:1/3;display:flex;gap:6px;flex-wrap:wrap}.xctl button{font-size:13px;padding:6px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}.xctl button:disabled{opacity:.35}
+.shot.extra{border-style:dashed;border-color:#4a5a4e}.addshot{width:100%;margin-top:12px;border-style:dashed;color:var(--sun)}
+.pick{display:grid;gap:8px;margin-top:12px}.pick .btn{width:100%}
+.cap select{flex:1;min-width:0;background:none;border:0;color:var(--text);padding:8px 4px;font:inherit;font-size:15px;outline:none}.cap select option{background:var(--panel)}
+.sfxplay{width:34px;height:34px;border-radius:50%;background:var(--sun);color:#1b160c;font-size:13px;flex:0 0 34px}
+.logorow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}.logorow>div{flex:1;min-width:140px}.logorow img{height:44px;max-width:110px;object-fit:contain;background:#0a0c0b;border-radius:8px;padding:4px}.logorow .btn{padding:9px 12px;font-size:14px}
+.priv{margin:8px 0 0;font-size:12.5px;color:#d9c28f}
+.endc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.endc h3{font-family:var(--serif);font-size:20px}
+.endc .cap{margin-top:8px}
+.lenrow{justify-content:flex-start}
+.lenrow span{flex:1}
+.lenrow button{width:44px;height:38px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:22px;font-weight:700;color:var(--sun)}
+.lenrow b{min-width:86px;text-align:center;font-size:16px}
+.capt span{color:var(--sun)}
+.capx{flex:none;font-size:13px;padding:6px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--dim)}
+.capt.off input{opacity:.4;text-decoration:line-through}.endc.off .cap,.endc.off .logorow{opacity:.4}
+.capt{flex-wrap:wrap}.capt span{flex:1}.capt input{order:3;flex:1 0 100%;padding-top:2px}.capt .capx{margin-inline-start:auto}
+.allcap{width:100%;margin-top:10px;padding:10px;font-size:15px}
+.xctl .rm{margin-inline-start:auto;color:#f0a49c}
+.grow input+input{flex:0 0 74px;text-align:center;border-inline-start:1px solid var(--line)}
+.design{margin-top:12px;padding:10px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.design .dhead{font-family:var(--serif);font-size:17px;margin-bottom:2px}
+.dgrid{display:flex;gap:10px;align-items:flex-start}
+.dctl{flex:1;min-width:0}
+.dprev{flex:0 0 128px;text-align:center;margin-top:6px}
+.dprev.hz{flex:1 1 100%;max-width:300px;margin:6px auto 0}
+.dgrid:has(.dprev.hz){flex-direction:column;align-items:stretch}
+.dprev canvas{width:100%;display:block;border-radius:10px;background:#000;border:1px solid var(--line)}
+.dprev span{display:block;font-size:11.5px;color:var(--dim);margin-top:4px}
+.design select,.lenrow select{flex:1}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 16px calc(var(--sb) + 12px);background:linear-gradient(transparent,rgba(15,18,16,.96) 30%);display:flex;justify-content:center}
+.dock .in{max-width:640px;width:100%;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 16px;font-weight:700;background:var(--panel2);border:1px solid var(--line)}
+.btn.pri{background:var(--sun);color:#1b160c;border-color:var(--sun);flex:1;font-size:17px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45}
+.small{font-size:13px;color:var(--faint)}
+.linkbtn{color:var(--sun);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:40;background:#050605;display:flex;flex-direction:column;overflow:auto}
+.ovtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(var(--st) + 10px) 14px 8px;color:#fff}
+.ovtop .ttl{flex:1;min-width:0;text-align:center}
+.ovtop .ttl b{display:block;font-family:var(--serif);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ovtop .ttl small{color:var(--sun);font-size:12px;font-weight:500;letter-spacing:.04em}
+.ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 42px}
+/* camera */
+.stagewrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 12px}
+.stage{position:relative;width:var(--sw,300px);height:var(--sh,533px);border-radius:14px;overflow:hidden;background:#000}
+.stage .sc{position:absolute;overflow:hidden;background:#101310;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#8c958b;font-size:13px;text-align:center;gap:4px}
+.stage .sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.stage .sc span{position:relative;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:6px}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.stage video.mirror{transform:scaleX(-1)}
+.stage .live{outline:2px solid var(--sun);outline-offset:-2px;z-index:2}
+.minimap{position:absolute;top:10px;left:10px;width:46px;aspect-ratio:9/16;display:grid;grid-template-columns:1fr 1fr;gap:2px;z-index:3;background:rgba(0,0,0,.4);padding:2px;border-radius:5px;direction:rtl}
+.minimap i{background:rgba(255,255,255,.25);border-radius:2px}
+.minimap i.on{background:var(--sun)}
+.rotwarn{position:absolute;inset:auto 10px 10px 10px;z-index:4;background:rgba(233,183,104,.95);color:#1b160c;font-weight:800;text-align:center;padding:10px;border-radius:12px;font-size:16px}
+.rotwarn button{display:block;margin:6px auto 0;padding:5px 12px;border-radius:99px;background:#1b160c;color:#f3c57d;font-size:13.5px;font-weight:700}
+.hz .frame{height:auto;width:100%;max-width:600px;aspect-ratio:16/9}
+.hz .pwrap{aspect-ratio:16/9;height:auto;width:min(calc(100vw - 32px),calc(58vh*16/9))}
+.hz .done video{aspect-ratio:16/9;height:auto;width:min(calc(100vw - 32px),calc(56vh*16/9))}
+@media (orientation:landscape) and (max-height:560px){#cam{display:grid;grid-template-columns:1fr 130px;grid-template-rows:auto 1fr auto}#cam .ovtop{grid-column:1/3;padding-top:6px;padding-bottom:2px}#cam .stagewrap{grid-column:1;grid-row:2}#cam .camhint{grid-column:1;grid-row:3;font-size:12px;padding:4px 10px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}#cam .camhint .pv{display:none}#cam .camctl,#cam .review{grid-column:2;grid-row:2/4;flex-direction:column;justify-content:center;gap:14px;padding:6px}#cam .review .btn{flex:0 0 auto}}
+.recbadge{position:absolute;top:10px;right:10px;z-index:3;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.recbadge.on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.camhint{color:#e7e3d8;font-size:14.5px;text-align:center;padding:10px 18px 0;max-width:520px;margin:0 auto}
+.camhint b{color:var(--sun)}
+.camhint .pv{display:block;color:#d9c28f;font-size:12.5px;margin-top:4px}
+.camctl{display:flex;align-items:center;justify-content:space-around;padding:12px 20px calc(var(--sb) + 16px);max-width:520px;margin:0 auto;width:100%}
+.camctl .side{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#ddd;font-size:11.5px}
+.shutter{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--sun) calc(var(--p)*360deg),rgba(255,255,255,.35) 0);display:flex;align-items:center;justify-content:center}
+.shutter::after{content:"";width:60px;height:60px;border-radius:50%;background:var(--red);border:4px solid #050605;transition:all .2s}
+.tlseg{display:flex;gap:3px;margin:3px 0}.tlseg button{font-size:12px;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.12)}.tlseg button.on{background:var(--sun);color:#1b160c;font-weight:700}
+.shutter.on::after{width:30px;height:30px;border-radius:8px;border-width:0}
+.review{display:flex;gap:12px;padding:12px 20px calc(var(--sb) + 16px);max-width:520px;margin:0 auto;width:100%}
+.review .btn{flex:1}
+.err{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#eee;background:rgba(0,0,0,.75);font-size:14px}
+/* player */
+.pwrap{position:relative;margin:4px auto 0;height:min(58vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+.pwrap canvas{width:100%;height:100%;display:block}
+.bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.bigplay span{width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;padding-right:4px}
+.pbar{height:4px;width:min(100%,calc(min(58vh,calc((100vw - 32px)*16/9))*9/16));margin:8px auto 0;background:#222;border-radius:4px;overflow:hidden;direction:ltr}
+.pbar i{display:block;height:100%;width:0;background:var(--sun)}
+#play .pbar{height:8px;touch-action:none;cursor:pointer;position:relative}
+#play .pbar::before{content:"";position:absolute;inset:-12px 0}
+.shotnav{direction:ltr;display:flex;gap:6px;overflow-x:auto;padding:8px 12px 2px;justify-content:safe center;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shotnav::-webkit-scrollbar{display:none}
+.shotnav button{flex:0 0 auto;min-width:40px;height:34px;padding:0 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--text)}
+.shotnav button.on{background:var(--sun);color:#1b160c;border-color:var(--sun)}
+.opts{max-width:520px;margin:10px auto 0;padding:0 16px;width:100%;display:grid;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.row>span{color:var(--dim);white-space:nowrap}
+.seg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.seg button{padding:6px 10px;border-radius:999px;background:var(--panel2);font-size:13px;border:1px solid var(--line)}
+.seg button.on{background:var(--sun);color:#1b160c;border-color:var(--sun);font-weight:700}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--sun)}
+.pfoot{max-width:520px;margin:12px auto 0;padding:0 16px calc(var(--sb) + 18px);width:100%;display:grid;gap:8px}
+.pfoot .btn.pri{width:100%}
+/* watch & export: the video takes the screen, the options are one sliding strip at the bottom */
+#play{overflow:hidden}
+#play .ovtop{padding-bottom:4px}
+.pstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px}
+#play .pwrap{margin:0;height:auto;aspect-ratio:auto;flex:none}
+#play .pbar{width:var(--pw,100%);max-width:calc(100% - 16px);margin:6px auto 0}
+#play .opts{max-width:none;margin:8px 0 0;padding:0 12px 2px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#play .opts::-webkit-scrollbar{display:none}
+#play .row{flex:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:8px 10px;scroll-snap-align:start;font-size:13px}
+#play .row>span{font-size:12px}
+#play .seg{flex-wrap:nowrap;justify-content:flex-start}
+#play .seg button{white-space:nowrap}
+#play .pfoot{max-width:560px;margin:8px auto 0;padding:0 12px calc(var(--sb) + 12px)}
+.swipe{font-size:11px;color:var(--faint);text-align:center;margin-top:4px}
+@media (orientation:landscape) and (max-height:520px){#play{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "stage opts" "bar foot"}#play .ovtop{grid-area:top;padding-top:calc(var(--st) + 4px)}#play .pstage{grid-area:stage}#play .pbar{grid-area:bar;align-self:center}#play .opts{grid-area:opts;flex-direction:column;overflow-x:hidden;overflow-y:auto;margin:0;padding:0 10px 0 4px}#play .row{width:100%}#play .seg{flex-wrap:wrap}#play .swipe{display:none}#play .pfoot{grid-area:foot;margin:6px 0 0;padding:0 10px calc(var(--sb) + 8px) 4px}}
+/* busy + done + sheet */
+.busy{position:fixed;inset:0;z-index:60;background:rgba(5,6,5,.92);display:flex;align-items:center;justify-content:center;padding:24px}
+.busy .box{max-width:360px;width:100%;text-align:center}
+.busy h3{font-family:var(--serif);font-size:22px;margin:6px 0}
+.busy p{color:var(--dim);font-size:14px}
+.busy .bar{height:6px;background:#222;border-radius:6px;overflow:hidden;margin:14px 0 8px;direction:ltr}
+.busy .bar i{display:block;height:100%;width:0;background:var(--sun)}
+.done video{display:block;margin:0 auto;height:min(56vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;border-radius:14px;background:#000}
+.done .info{text-align:center;color:var(--dim);font-size:13px;margin-top:8px}
+.done .msg{text-align:center;color:#d9c28f;font-size:13.5px;min-height:1em;padding:0 16px}
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 18px calc(var(--sb) + 22px);max-width:560px;width:100%;max-height:86vh;overflow:auto}
+.sheet h2{font-family:var(--serif);font-size:24px;margin-bottom:6px}
+.sheet p,.sheet li{color:var(--dim);font-size:15px}
+.sheet b{color:var(--text)}
+.trimv video{display:block;margin:6px auto 10px;max-height:38vh;max-width:100%;border-radius:12px;background:#000}
+.trim{position:relative;direction:ltr;height:60px;margin:6px 14px;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.trim canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;background:#222}
+.trim .trOut{position:absolute;top:0;bottom:0;left:0;background:rgba(0,0,0,.62)}
+.trim .trSel{position:absolute;top:-3px;bottom:-3px;border:3px solid var(--sun);border-radius:6px;pointer-events:none}
+.trim .trPh{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:#fff;pointer-events:none;left:0}
+.trim .trH{position:absolute;top:-8px;bottom:-8px;width:26px;margin-left:-13px;border-radius:7px;background:var(--sun);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.trim .trH::after{content:"";position:absolute;left:11px;top:22px;bottom:22px;width:4px;border-radius:2px;background:#1b160c}
+.trInfo{text-align:center;margin:12px 0 4px}
+.steps{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
+.steps li{display:flex;gap:10px;align-items:flex-start}
+.steps .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--sun);color:#1b160c;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.appicon{width:72px;height:72px;border-radius:16px;display:block;margin:0 auto 8px}
+.ver b{display:block;margin-top:10px}
+.ver ul{margin:4px 0;padding-inline-start:20px}
+/* menu */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(330px,86vw);z-index:31;background:var(--panel);border-left:1px solid var(--line);padding:calc(var(--st) + 16px) 10px 20px;display:flex;flex-direction:column;gap:2px;transform:translateX(102%);transition:transform .25s}
+.drawer.on{transform:none}
+.mi{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;text-align:right;width:100%}
+.mi:active{background:var(--panel2)}
+.mi span{display:flex;flex-direction:column}
+.mi b{font-weight:500;font-size:16px}
+.mi small{color:var(--faint);font-size:12.5px}
+.mfoot{margin-top:auto;color:var(--faint);font-size:12px;padding:10px 12px;direction:rtl}
+.toast{position:fixed;bottom:calc(var(--sb) + 96px);left:50%;transform:translate(-50%,20px);background:#2b322d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:all .25s;z-index:90;max-width:88vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+h1,h2,h3,.brand,.shot .num,.cap input{font-synthesis:none}
+/* splash (like TRAILER LAB) */
+.splash{position:fixed;inset:0;z-index:200;background:radial-gradient(60% 45% at 50% 45%,#2b2412 0%,#0b0d0b 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;cursor:pointer;transition:opacity .5s}
+.splash.out{opacity:0;pointer-events:none}
+.splash::before,.splash::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000}
+.splash::before{top:0;border-bottom:1px solid rgba(233,183,104,.4)}.splash::after{bottom:0;border-top:1px solid rgba(233,183,104,.4)}
+.splash .lockup{display:flex;flex-direction:column;align-items:flex-start;direction:ltr;position:relative}
+.splash .mark{font-family:var(--serif);font-size:clamp(56px,16vw,140px);letter-spacing:.06em;line-height:1;direction:ltr;color:var(--text);text-shadow:0 0 34px rgba(233,183,104,.35);animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.splash .mark b{font-weight:400;color:var(--sun)}
+.splash .soon{font-family:var(--serif);font-size:clamp(17px,4.4vw,28px);line-height:1;letter-spacing:.12em;color:#16130b;background:linear-gradient(180deg,#f3c57d,#dda14c);padding:.28em .6em .32em;border-radius:4px;margin-top:.35em;margin-left:.1em;box-shadow:0 0 26px rgba(233,183,104,.28);animation:fade .8s .9s both}
+.splash .tagline{font-family:var(--serif);font-size:clamp(19px,5.2vw,30px);color:var(--text);text-align:center;margin-top:18px;white-space:nowrap;position:relative;animation:fade .9s 1.4s both}
+.splash .tagline em{font-style:normal;color:var(--sun)}
+.splash .copy{font-size:11.5px;color:var(--faint);letter-spacing:.04em;text-align:center;position:relative;animation:fade .8s 1.5s both}
+.splash .copy span{direction:ltr;display:inline-block;letter-spacing:.12em}
+@keyframes rise{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* gate: the first page after the app opens (like TRAILER LAB) */
+body.atgate main{max-width:none;padding:0}
+body.atgate .top{position:absolute;left:0;right:0;background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gate{position:relative;min-height:100vh;min-height:100dvh;display:flex;overflow:hidden;background:var(--bg);isolation:isolate}
+.reel{position:absolute;z-index:-1;inset:-4% -30% auto;height:64%;display:flex;flex-direction:column;gap:12px;transform:rotate(-7deg);transform-origin:50% 40%}
+.reel .strip{flex:1;min-height:0;display:flex;justify-content:center;gap:10px;padding:13px 0;background:#000;border-block:1px solid rgba(233,183,104,.25);position:relative;animation:drift 46s ease-in-out infinite alternate}
+.reel .strip:nth-child(2){animation-direction:alternate-reverse}
+.reel .strip::before,.reel .strip::after{content:"";position:absolute;inset-inline:0;height:5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 8px,transparent 8px 20px)}
+.reel .strip::before{top:4px}.reel .strip::after{bottom:4px}
+.reel .fr{height:100%;aspect-ratio:4/5;flex:none;border-radius:4px;overflow:hidden}
+.reel .fr .mini{width:100%;height:100%}.reel .fr svg{display:block}
+@keyframes drift{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+.gate::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(75% 34% at 50% 45%,rgba(15,18,16,.86),rgba(15,18,16,.3) 100%),linear-gradient(to bottom,rgba(15,18,16,.55) 0,rgba(15,18,16,.12) 22%,rgba(15,18,16,.62) 48%,var(--bg) 66%)}
+.gatein{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:84px 16px calc(var(--sb) + 10px)}
+.gate .lockup{display:flex;flex-direction:column;align-items:flex-start;direction:ltr}
+.gate .mark{font-family:var(--serif);font-weight:400;font-size:clamp(64px,20.5vw,132px);letter-spacing:.05em;line-height:.9;color:var(--text);text-shadow:0 3px 22px #000,0 0 40px rgba(233,183,104,.4)}
+.gate .mark b{font-weight:400;color:var(--sun)}
+.gate .soon{font-family:var(--serif);font-size:clamp(16px,4.4vw,26px);line-height:1;letter-spacing:.12em;color:#16130b;background:linear-gradient(180deg,#f3c57d,#dda14c);padding:.28em .6em .32em;border-radius:4px;margin:.35em 0 0 .1em}
+.gtag{margin:0 0 10px;padding:3px 14px;border-radius:99px;background:rgba(15,18,16,.72);font-family:var(--serif);font-size:clamp(18px,5.2vw,24px);text-align:center;white-space:nowrap;text-shadow:0 2px 10px #000}
+.gtag em{font-style:normal;color:var(--sun)}
+.doors{width:100%;display:grid;gap:12px}
+.door{display:flex;align-items:center;gap:14px;width:100%;min-width:0;min-height:92px;padding:12px;border-radius:14px;border:1px solid #485048;background:#1d221e;text-align:start}
+.door.main{background:linear-gradient(180deg,#f3c57d,#dda14c);border-color:#f3c57d;color:#16130b;box-shadow:0 6px 34px rgba(233,183,104,.28)}
+.door:active{transform:scale(.985)}
+.dic{flex:none;width:66px;height:66px;border-radius:10px;display:grid;place-items:center;background:rgba(233,183,104,.14) center/cover;color:var(--sun)}
+.door.main .dic{background-color:#16130b;color:#f3c57d}.dic svg{width:34px;height:34px;filter:drop-shadow(0 1px 5px rgba(0,0,0,.8))}
+.dic.pic{width:58px;height:84px;color:#fff!important}
+.dtx{min-width:0;display:flex;flex-direction:column;gap:3px}
+.dtx b{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1}
+.dtx small{white-space:pre-line;font-size:14px;line-height:1.3;color:var(--dim);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.door.main small{color:#2b1d08}
+.gatelink{justify-self:center;padding:8px 14px;font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
+.gate .sig{margin:8px 0 0;border-top:0;padding-top:6px;width:100%}
+.ptitle{font-family:var(--serif);font-weight:400;font-size:clamp(34px,10vw,52px);line-height:1.05;background:linear-gradient(180deg,#f6d39a,#dda14c);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:8px}
+.trip .acts{display:flex;gap:6px;flex:none}
+.trip .acts button{padding:7px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+body.atgate .brand{visibility:hidden}
+/* my trips */
+.trips{margin:8px 0 18px}
+.trips h2{font-family:var(--serif);font-size:20px;margin:0 4px 8px}
+.trip{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;color:var(--text)}
+.trip img,.trip .ph{flex:none;width:44px;height:58px;border-radius:8px;object-fit:cover;background:var(--panel2)}
+.trip .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.trip b{font-family:var(--serif);font-size:17px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trip small{color:var(--dim);font-size:13px}
+.trip .pr{color:var(--sun);font-size:12.5px}
+.tinfo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;color:var(--dim);font-size:14px}
+.tinfo b{color:var(--text);font-weight:500}
+.sheet input[type=date]{color-scheme:dark}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-label="Day Lab">
+  <div class="lockup"><div class="mark">DAY<b>LAB</b></div><div class="soon">LET&#39;S REEL</div></div>
+  <div class="tagline">מצלמים את היום, <em>יוצאים עם סרטון</em></div>
+  <div class="copy">© כל הזכויות שמורות · <span>G.Z aLAB</span></div>
+</div>
+<header class="top">
+  <button class="brand" id="brandBtn" aria-label="מסך הבית"><i></i><span class="bw"><span>DAY<b>LAB</b></span><small>LET&#39;S REEL</small></span></button>
+  <button class="tbtn" id="menuBtn" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
+</header>
+<main id="view"></main>
+<div class="dock" id="dock" hidden><div class="in"><button class="btn pri" id="playBtn">▶ צפייה וייצוא</button></div></div>
+
+<!-- camera -->
+<div class="ov" id="cam" hidden>
+  <div class="ovtop"><button class="ic" id="camClose" aria-label="סגירה">✕</button><div class="ttl"><small id="camEyebrow"></small><b id="camTitle"></b></div><button class="ic" id="camFlip" aria-label="החלפת מצלמה">⟲</button></div>
+  <div class="stagewrap"><div class="stage" id="stage"></div></div>
+  <div class="camhint" id="camHint"></div>
+  <div class="camctl" id="camCtl">
+    <button class="side" id="camGallery"><span class="ic">▦</span>מהגלריה</button>
+    <button class="shutter" id="shutter" aria-label="צילום"></button>
+    <div class="side" id="camLen">עד 15 שנ׳<br>לחיצה שנייה עוצרת</div>
+  </div>
+  <div class="review" id="camReview" hidden><button class="btn" id="redo">↻ שוב</button><button class="btn pri" id="keep">✓ מעולה</button></div>
+</div>
+<video id="camVideo" playsinline muted autoplay hidden></video>
+<input type="file" id="file" accept="video/*,image/*" hidden>
+<input type="file" id="logoFile" accept="image/*" hidden>
+<input type="file" id="musFile" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden>
+
+<!-- player -->
+<div class="ov" id="play" hidden>
+  <div class="ovtop"><button class="ic" id="playClose" aria-label="סגירה">✕</button><div class="ttl"><small id="playEyebrow"></small><b>צפייה וייצוא</b></div><span class="ic" id="playDur" style="font-size:13px;background:none"></span></div>
+  <div class="pstage" id="pstage"><div class="pwrap" id="pwrap"><canvas id="screen" width="720" height="1280"></canvas><button class="bigplay" id="bigPlay"><span>▶</span></button></div></div>
+  <div class="pbar" id="pbar"><i id="pbarI"></i></div>
+  <div class="shotnav" id="shotNav"></div>
+  <div class="opts">
+    <div class="row"><span>צורה</span><div class="seg" id="raSeg"><button data-v="v">לאורך · אינסטגרם</button><button data-v="h">לרוחב · יוטיוב</button></div></div>
+    <div class="row"><span>איכות</span><div class="seg" id="qSeg"><button data-v="sd">רגילה</button><button data-v="hd">גבוהה</button></div></div>
+    <div class="row mus"><span>מוזיקה</span><div class="seg" id="musSeg"></div></div>
+    <div class="row"><span>גופן</span><div class="seg" id="fontSeg"></div></div>
+    <div class="row"><span>כתוביות</span><div class="seg" id="styleSeg"></div></div>
+    <div class="row"><span>מיקום הכתוביות</span><div class="seg" id="posSeg"><button data-v="mid">באמצע</button><button data-v="low">למטה</button></div></div>
+    <div class="row"><span>פילטר צבע</span><div class="seg" id="lookSeg"></div></div>
+    <div class="row"><span>שוט שצולם בכיוון השני</span><div class="seg" id="bgSeg"><button data-v="black">רקע שחור</button><button data-v="blur">רקע מטושטש</button></div></div>
+    <div class="row"><span>עוצמת אפקטי הסאונד</span><div class="seg" id="lvSeg"><button data-v="low">נמוך</button><button data-v="mid">בינוני</button><button data-v="high">גבוה</button></div></div>
+    <label class="row"><span>הקול מהצילום בכל השוטים</span><input type="checkbox" id="fieldChk"></label>
+    <div class="row"><span>הקול של כל שוט · לחיצה מוסיפה או מורידה</span><div class="seg" id="sndSeg"></div></div>
+    <div class="row"><span>✂️ קיצור שוט · לחיצה פותחת</span><div class="seg" id="trimSeg"></div></div>
+  </div>
+  <div class="swipe">← גוללים לצדדים לעוד הגדרות →</div>
+  <div class="pfoot"><button class="btn pri" id="exportBtn">ייצוא סרטון לאינסטגרם</button></div>
+</div>
+
+<div class="busy" id="busy" hidden><div class="box"><div class="small" id="busyEyebrow"></div><h3 id="busyTitle"></h3><div class="bar"><i id="busyBar"></i></div><p id="busyNote"></p><button class="btn" id="busyCancel">ביטול</button></div></div>
+
+<div class="ov done" id="done" hidden>
+  <div class="ovtop"><button class="ic" id="doneClose" aria-label="סגירה">✕</button><div class="ttl"><small>מוכן</small><b>הסרטון מוכן</b></div><span class="ic" style="background:none"></span></div>
+  <video id="doneVideo" playsinline controls></video>
+  <div class="info" id="doneInfo"></div>
+  <div class="pfoot"><button class="btn pri" id="shareBtn">שיתוף: אינסטגרם, וואטסאפ, גלריה</button><button class="btn" id="saveBtn">שמירה בטלפון</button><div class="msg" id="doneMsg"></div></div>
+</div>
+
+<div class="sheet" id="sheet" hidden><div class="box" id="sheetBox"></div></div>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="תפריט"></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ BASICS ============ */
+const $=s=>document.querySelector(s);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-x,3);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const VERSION="0.1",APP_DATE="12/12/2026";
+const APP_URL=location.origin+location.pathname;
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+const IS_ANDROID=/Android/i.test(navigator.userAgent);
+const fontsReady=(async()=>{try{await Promise.race([Promise.all(['500 40px Heebo','700 40px Heebo','800 40px Heebo','700 40px Rubik','400 40px "Secular One"','400 40px Bellefair','700 40px Karantina','600 40px Fredoka','400 40px "Varela Round"','700 40px "Playpen Sans Hebrew"','400 40px "Rubik Dirt"','700 40px "Amatic SC"'].map(f=>document.fonts.load(f,"אבג abc"))),new Promise(r=>setTimeout(r,4000))])}catch(e){}})();
+function toast(t,ms){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),ms||2800)}
+
+/* ============ TEMPLATES ============
+   lay: full = whole 9:16 frame; split2 = top and bottom; split4 = 2×2 (each cell is itself 9:16).
+   d = seconds the shot stays on screen. cap = the title on that shot (you can change it). people = a privacy note in the camera. */
+const END_D=4.6;
+const TEMPLATES=[
+ {id:"work",name:"יום עבודה רגיל",tag:"מהקפה ועד כיבוי האור",color:"#7fa7b8",desc:"השעון, הדרך, השולחן והערב. יום רגיל, מצולם כאילו הוא לא.",
+  end:["מחר שוב","",""],
+  shots:[
+   {lay:"full",d:2.6,em:"⏰",name:"השעון המעורר",what:"מקרוב: השעון או הטלפון ליד המיטה מצלצל, ויד מכבה אותו. מתחילים לצלם לפני הצלצול.",cap:"עוד חמש דקות"},
+   {lay:"full",d:2.8,em:"☕",name:"קפה ראשון",what:"מקרוב מאוד: הקפה נמזג לכוס, עם האדים. הטלפון יציב, רק הקפה זז.",cap:"קודם קפה. אחר כך בן אדם."},
+   {lay:"full",d:3,em:"🚌",name:"הדרך",what:"מהחלון של האוטובוס, הרכבת או הרכב. מצמידים את הטלפון לחלון כדי שלא ירעד. נוהגים? רק מי שיושב לידכם מצלם.",cap:"אותה דרך, כל יום"},
+   {lay:"split2",d:3.4,name:"השולחן",cells:[["מה שמולי","המסך, הכלים או הלקוח הבא. בלי מסמכים ובלי פרטים של אנשים.","💻"],["הידיים","ידיים עובדות: מקלדת, עט, מברג. מה שיש.","✍️"]],cap:""},
+   {lay:"full",d:4,selfie:true,em:"🤳",name:"סלפי מאמצע היום",what:"המצלמה הקדמית נפתחת לבד. משפט אחד: מה אני עושה עכשיו באמת. עד 15 שניות, והקול נכנס חזק.",cap:""},
+   {lay:"full",d:3.4,map:true,graph:true,em:"📊",name:"היום במספרים",what:"גרף שהאפליקציה מציירת, בלי צילום. לוחצים על המסגרת, וכותבים מה ספרתם היום: קפה, פגישות, הפסקות. לא מתאים לכם? מסירים את השוט.",m:{st:"graph",g:[["קפה","3"],["פגישות","4"],["הפסקות","1"]]},cap:"היום שלי במספרים"},
+   {lay:"full",d:3,em:"🌆",name:"האור בחוץ",what:"החלון של העבודה כשמתחיל להחשיך. עומדים יציב ולא זזים.",cap:"ומתישהו נהיה ערב"},
+   {lay:"full",d:2.8,em:"💡",name:"סוגרים",what:"המחשב נסגר, האור נכבה או הדלת ננעלת. מתחילים לצלם שנייה לפני.",cap:"זהו. עד מחר."}]},
+ {id:"home",name:"יום שלי בבית",tag:"בלי לצאת מהדלת",color:"#d9a35b",desc:"אור בחלון, משהו על האש והפינה שלכם. יום שלא קורה בו כלום, וזה העניין.",
+  end:["לא יצאנו מהבית. היה מצוין.","",""],
+  shots:[
+   {lay:"full",d:3,em:"🪟",name:"האור בחלון",what:"האור של הבוקר על הרצפה, על הקיר או דרך הווילון. יציב, בלי תנועה.",cap:"אין לי לאן למהר"},
+   {lay:"full",d:2.6,em:"🧦",name:"גרביים במסדרון",what:"נמוך, על הרצפה: רגליים עוברות בפריים ויוצאות ממנו. הטלפון לא זז.",cap:""},
+   {lay:"full",d:3,em:"🍳",name:"משהו על האש",what:"מחבת, סיר או טוסטר, מקרוב. מחכים לרגע שמשהו קורה: קפיצה, בעבוע, אדים.",cap:"ארוחת בוקר. בשתיים."},
+   {lay:"split4",d:3.6,name:"ארבע פינות",cells:[["הספה","המקום שתפסתם בו שעתיים.","🛋️"],["העציץ","או כל דבר שגדל אצלכם.","🪴"],["הערימה","ספרים, כביסה או דואר. כמו שהיא.","📚"],["מי שגר כאן","חתול, כלב, או מי שמוכן להצטלם.","🐈"]],cap:""},
+   {lay:"full",d:2.8,em:"🧺",name:"מה שדחיתי",what:"הכביסה, הכלים או המדף שצריך לתקן. שוט ארוך ושקט, כמו דיוקן.",cap:"זה יחכה"},
+   {lay:"full",d:3,em:"🎧",name:"הדבר שלי",what:"מה שעושים כשאף אחד לא מסתכל: מוזיקה, משחק, ספר, סדרה. ידיים או גב.",cap:"עסוקים מאוד"},
+   {lay:"full",d:3.2,em:"🕯️",name:"מנורה אחת",what:"ערב: כל האורות כבויים חוץ מאחד. מצלמים מהקצה השני של החדר.",cap:"הבית הכי יפה בערב"}]},
+ {id:"solo",name:"יום כיף לבד",tag:"רק אני",color:"#b49ad0",desc:"יוצאים לבד, בלי תיאומים. הולכים לאן שבא, ומצלמים את מה שאף אחד לא ראה.",
+  end:["נהניתי מהחברה","",""],
+  shots:[
+   {lay:"full",d:2.8,em:"🔑",name:"יוצאים",what:"מקרוב: המפתחות ביד, או הדלת שנסגרת מאחור.",cap:"היום אני עם עצמי"},
+   {lay:"full",d:3,em:"👟",name:"לאן שבא לי",what:"הטלפון נמוך, ליד המדרכה. הנעליים נכנסות לפריים, עוברות והולכות.",cap:"בלי תיאומים. בלי קבוצת וואטסאפ."},
+   {lay:"split2",d:3.6,name:"אני והעיר",cells:[["מה שאני רואה","רחוב, ים, חנות. רחב ויציב.","🏙️"],["אני","ההשתקפות בחלון ראווה, או הצל על המדרכה.","🪞"]],cap:""},
+   {lay:"full",d:3,em:"🍰",name:"שולחן לאחד",what:"מלמעלה: כוס אחת, צלחת אחת, כיסא אחד.",cap:"שולחן לאחד, בבקשה"},
+   {lay:"full",d:4,selfie:true,em:"🤳",name:"סלפי: איפה אני",what:"המצלמה הקדמית נפתחת לבד. אומרים איפה אתם ולמה דווקא כאן. עד 15 שניות.",cap:""},
+   {lay:"full",d:2.8,em:"🎁",name:"הפינוק",what:"מה שקניתם, טעמתם או מצאתם. ביד אחת, קרוב לעדשה.",cap:"מגיע לי"},
+   {lay:"full",d:3.2,em:"🌇",name:"השמיים בסוף",what:"השעה האחרונה של האור. עומדים, מצלמים, ולא ממהרים לעצור.",cap:"אף אחד לא מיהר"}]},
+ {id:"kids",name:"יום כיף עם הילדים",tag:"מי שמתעייף ראשון, מפסיד",color:"#e2907a",desc:"ריצה, גלידה, אוצרות מהרצפה, וראיון קצר עם מי שהחליט על הכול.",
+  end:["נרדמו באוטו. ניצחנו.","",""],
+  shots:[
+   {lay:"full",d:2.8,em:"👟",name:"הנעל השנייה",what:"מלמעלה: ערימת נעליים קטנות ליד הדלת, וידיים שמחפשות.",cap:"איפה הנעל השנייה?"},
+   {lay:"full",d:3,people:true,em:"🏃",name:"רצים קדימה",what:"הטלפון עומד, והם רצים ממנו והלאה. מצלמים מהגב, עד שהם קטנים בפריים.",cap:"הם יודעים לאן. אנחנו לא."},
+   {lay:"split2",d:3.6,people:true,name:"מגובה מטר",cells:[["מה שהם רואים","יורדים לגובה של הילדים ומצלמים את מה שמעניין אותם.","🦆"],["הם","מהצד או מהגב, כשהם מרוכזים ולא יודעים שמצלמים.","🧒"]],cap:"מכאן הכול נראה גדול"},
+   {lay:"full",d:2.8,em:"🍦",name:"גלידה",what:"מקרוב: הגלידה נוזלת, הידיים דביקות.",cap:"הייתה חולצה נקייה"},
+   {lay:"split4",d:3.6,people:true,name:"ארבעה רגעים",cells:[["יד ביד","יד גדולה, יד קטנה.","🤝"],["קפיצה","מדרגה, שלולית או ספסל. נמוך.","🤸"],["אוצר","מה שנאסף מהרצפה, בכף היד.","🪨"],["צל","הצל של כולם על המדרכה.","👥"]],cap:""},
+   {lay:"full",d:4,talk:true,people:true,em:"🎤",name:"ראיון קצר",what:"יורדים לגובה שלהם ושואלים: מה היה הכי כיף היום? לא מתקנים ולא עוזרים. עד 15 שניות, והקול נכנס חזק.",cap:""},
+   {lay:"full",d:3,people:true,em:"😴",name:"ואז שקט",what:"ראש על כתף, רגליים על הספה, או המושב האחורי בדרך הביתה. מצלמים בשקט.",cap:"ואז היה שקט"}]},
+ {id:"fatherson",name:"טיול אבא ובן",tag:"שניים והדרך",color:"#93b99a",desc:"שני תיקים, מפה, סנדוויץ׳ ונוף אחד שכל אחד מצלם אחרת.",
+  end:["בפעם הבאה הוא מוביל","",""],
+  shots:[
+   {lay:"full",d:2.8,em:"🎒",name:"שני תיקים",what:"ליד הדלת: תיק גדול ותיק קטן, אחד ליד השני. יציב, מהרצפה.",cap:"אבא ובן. זה כל הצוות."},
+   {lay:"full",d:3.4,map:true,em:"🗺️",name:"המפה",what:"מפה שהאפליקציה מציירת: הקו נמשך מהבית ליעד. לא צריך לצלם. לוחצים על המסגרת וכותבים לאן יוצאים.",m:{a:"הבית",b:"",km:""},cap:"התוכנית"},
+   {lay:"full",d:3,people:true,em:"👣",name:"צעד גדול, צעד קטן",what:"מאחור ונמוך: שני זוגות נעליים הולכים זה לצד זה. הולכים מאחוריהם לאט, או מניחים את הטלפון ונותנים להם להתרחק.",cap:"צעד שלי, שניים שלו"},
+   {lay:"split2",d:3.6,name:"אותו נוף",cells:[["אבא מצלם","הנוף, מגובה העיניים של אבא.","🏞️"],["הבן מצלם","נותנים לו את הטלפון. מה שיוצא, נכנס לסרט.","🐞"]],cap:"אותו מקום, שני סרטים"},
+   {lay:"full",d:2.8,em:"🥪",name:"עוצרים לאכול",what:"הסנדוויץ׳ על אבן או על הברכיים. ידיים, נייר, פירורים.",cap:"בבית הוא לא אוכל את זה"},
+   {lay:"full",d:4,selfie:true,people:true,em:"🤳",name:"סלפי של שנינו",what:"המצלמה הקדמית נפתחת לבד. כל אחד אומר משפט אחד על השני. עד 15 שניות.",cap:""},
+   {lay:"full",d:3.4,people:true,em:"🌄",name:"מהגב",what:"משעינים את הטלפון על תיק או אבן, לוחצים, והולכים שניכם קדימה אל תוך הנוף. הפריים האחרון של הסרט.",cap:"עוד מעט הוא יהיה גבוה ממני"}]},
+ {id:"movie",name:"הולכים לסרט",tag:"מהבית ועד הכתוביות",color:"#c9656b",desc:"הפוסטר, הפופקורן, האורות שכבים, וביקורת של משפט אחד ביציאה.",
+  end:["הספר היה יותר טוב","",""],
+  shots:[
+   {lay:"full",d:2.8,em:"🎬",name:"הפוסטר",what:"הפוסטר של הסרט, או השלט עם שעות ההקרנה. נכנסים ישר, בלי זווית.",cap:"הערב: סרט"},
+   {lay:"full",d:2.8,people:true,em:"🌃",name:"בדרך פנימה",what:"מאחור: הולכים אל הכניסה המוארת. צללית מול האור.",cap:""},
+   {lay:"full",d:2.8,em:"🍿",name:"פופקורן",what:"מקרוב מאוד: הפופקורן נשפך לקופסה, או יד שנכנסת ולוקחת יותר מדי.",cap:"גדול. ברור שגדול."},
+   {lay:"split2",d:3.4,name:"כרטיס ודלת",cells:[["הכרטיס","הכרטיס ביד או בטלפון. מכסים את הברקוד.","🎟️"],["הדלת","הדלת של האולם או המסדרון החשוך.","🚪"]],cap:""},
+   {lay:"full",d:3,em:"💺",name:"מחפשים מקום",what:"האולם לפני שמתחיל: שורות הכיסאות והמסך הריק.",cap:"באמצע. תמיד באמצע."},
+   {lay:"full",d:2.8,em:"🔦",name:"האורות כבים",what:"הרגע שבו האולם מחשיך, לפני שהסרט מתחיל. אחר כך הטלפון בכיס: את הסרט עצמו לא מצלמים, זה אסור.",cap:"ששש"},
+   {lay:"full",d:4,selfie:true,em:"⭐",name:"ביקורת ביציאה",what:"המצלמה הקדמית נפתחת לבד. כמה כוכבים ולמה, במשפט אחד. בלי ספוילרים. עד 15 שניות.",cap:""}]},
+ {id:"morning",name:"עוד בוקר",tag:"שגרה, מקרוב",color:"#e0b46c",desc:"אותן פעולות קטנות של כל יום, בקלוז אפ. בלי מילים, עם הרבה קול.",
+  end:["נתראה מחר, באותה שעה","",""],
+  shots:[
+   {lay:"full",d:3,em:"🌅",name:"לפני כולם",what:"החלון כשהאור עוד כחול. יציב, ומקליטים גם את השקט.",cap:"עוד בוקר"},
+   {lay:"full",d:2.6,em:"🪥",name:"מים",what:"מקרוב: הברז נפתח, המברשת, המים על הידיים. הקול חשוב כמו התמונה.",cap:""},
+   {lay:"full",d:2.8,em:"🫖",name:"הקומקום",what:"האדים מול האור של החלון. מחכים לרתיחה.",cap:"הצליל הראשון של היום"},
+   {lay:"split4",d:3.6,name:"ארבע פעולות",cells:[["התריס","נפתח או עולה.","🪟"],["המיטה","השמיכה נמתחת. או לא.","🛏️"],["השרוכים","ידיים ונעליים.","👟"],["המפתחות","נלקחים מהשולחן.","🔑"]],cap:"אותו סדר, כל יום"},
+   {lay:"full",d:2.8,em:"🪞",name:"המראה",what:"ההשתקפות שלכם במראה, דרך האדים או מהצד.",cap:"בסדר. יוצאים ככה."},
+   {lay:"full",d:3,tl:true,em:"🏙️",name:"הרחוב מתעורר",what:"טיימלאפס מהחלון: הטלפון על האדן, בלי לגעת. 30 שניות נהיות 3.",cap:""},
+   {lay:"full",d:2.8,em:"🚪",name:"הדלת",what:"מבפנים: הדלת נפתחת, האור נכנס, והיא נסגרת.",cap:"מתחילים"}]},
+ {id:"friends",name:"מפגש חברים",tag:"מי מביא קרח?",color:"#8f8bd1",desc:"השולחן לפני, השולחן אחרי, והסיפור שכולם כבר שמעו.",
+  end:["קבענו שוב. הפעם באמת.","",""],
+  shots:[
+   {lay:"full",d:2.8,em:"💬",name:"ההודעה",what:"אצבע מקלידה הודעה לקבוצה. מקרוב, בלי שמות ובלי מספרים.",cap:"״אני כבר בדרך״"},
+   {lay:"full",d:2.6,em:"🍽️",name:"לפני",what:"השולחן מלמעלה, מסודר, לפני שמישהו נגע בו. זוכרים את הזווית: חוזרים אליה בסוף.",cap:"לפני"},
+   {lay:"full",d:3,people:true,em:"🤗",name:"מי שמגיע",what:"מבפנים: הדלת נפתחת, וחיבוק ראשון.",cap:"תמיד אותו אחד מגיע ראשון"},
+   {lay:"full",d:2.6,em:"🥂",name:"לחיים",what:"מקרוב: הכוסות נפגשות באמצע הפריים. רק ידיים.",cap:"לחיים"},
+   {lay:"split4",d:3.6,people:true,name:"ארבעה חברים",cells:[["הראשון","פנים מקרוב, שלוש שניות בלי לדבר.","😀"],["השני","אותה זווית, אותו מרחק.","😎"],["השלישי","אותה זווית, אותו מרחק.","🤓"],["הרביעי","ומי שלא מפסיק לצחוק.","😂"]],cap:""},
+   {lay:"full",d:4,talk:true,people:true,em:"🎤",name:"הסיפור הקבוע",what:"מישהו מספר את הסיפור שכולם כבר מכירים. עומדים קרוב. עד 15 שניות, והקול נכנס חזק.",cap:""},
+   {lay:"full",d:3,em:"🍾",name:"אחרי",what:"אותו שולחן, אותה זווית כמו בשוט 2, בסוף הערב.",cap:"אחרי"}]}
+];
+const TPL=Object.fromEntries(TEMPLATES.map(t=>[t.id,t]));
+/* cell rectangles in the 9:16 frame: x, y, w, h (0..1). split4 starts top right, the way Hebrew reads. */
+const HZ=()=>!!(typeof P!=="undefined"&&P&&P.ratio==="h");
+const LAY_H2=[[.5,0,.5,1],[0,0,.5,1]],LAY_H3=[[.5,0,.5,1],[0,0,.5,.5],[0,.5,.5,.5]];
+function LAYOF(l){return HZ()&&l==="split2"?LAY_H2:HZ()&&l==="split3"?LAY_H3:LAY[l]}
+/* the screen a shot really gets in the video: a part that was not shot leaves no hole */
+const liveLay=(sh,ps,n)=>n===ps.cells.length?sh.lay:[0,"full","split2","split3"][n];
+function PN(l,ci){return HZ()&&l==="split2"?["מימין","משמאל"][ci]:PARTNAME[l][ci]}
+const LAY={full:[[0,0,1,1]],split2:[[0,0,1,.5],[0,.5,1,.5]],split3:[[0,0,1,.5],[.5,.5,.5,.5],[0,.5,.5,.5]],split4:[[.5,0,.5,.5],[0,0,.5,.5],[.5,.5,.5,.5],[0,.5,.5,.5]]};
+const LAYNAME={full:"מסך מלא",split2:"מסך מפוצל לשניים",split4:"מסך מפוצל לארבעה"};
+const PARTNAME={split2:["למעלה","למטה"],split4:["ימין למעלה","שמאל למעלה","ימין למטה","שמאל למטה"]};
+const tplDur=t=>t.shots.reduce((a,s)=>a+s.d,0)+END_D;
+/* each project keeps its own shot list: def = index of a template shot, or an object for a shot you added */
+function SD(i,p){p=p||P;const s=p.shots[i];return s.def&&typeof s.def==="object"?s.def:TPL[p.tid].shots[s.def!=null?s.def:i]}
+const SELFIE_MAX=15,SHOT_MAX=15;
+const VOICE=sh=>!!(sh&&(sh.selfie||sh.talk));
+const trimLen=c=>c&&c.has&&c.kind==="video"&&c.tin!=null&&c.tout>c.tin?c.tout-c.tin:0;
+const TRIM_MAX=15;
+/* the one clip of a shot (also a split screen where only one part was shot), or null */
+function soloOf(ps){const f=ps.cells.filter(c=>c.has);return f.length===1&&f[0].kind==="video"?f[0]:null}
+/* seconds in the shortest clip of the shot. The shot is never longer than that: no slow motion, no frozen picture */
+function availOf(ps){return Math.min(...ps.cells.filter(c=>c.has&&c.kind==="video").map(c=>trimLen(c)||c.dur||99))}
+function shotD(sh,ps){if(!ps)return sh.d;if(sh.map)return ps.len?clamp(ps.len,1,15):sh.d;const s=soloOf(ps),tl=trimLen(s);if(tl)return clamp(tl,1,TRIM_MAX);
+  const a=availOf(ps);if(ps.len)return clamp(Math.min(ps.len,a),1,TRIM_MAX);if(VOICE(sh)&&a<Infinity)return clamp(a,1,SELFIE_MAX);return clamp(Math.min(sh.d,a),1,TRIM_MAX)}
+/* the longest a shot can be made with the length buttons */
+function lenMax(sh,ps){if(sh.map)return 15;const s=soloOf(ps);if(trimLen(s))return Math.min(TRIM_MAX,(s.full||s.dur||99)-s.tin);return Math.min(TRIM_MAX,availOf(ps))}
+const projDur=p=>p.shots.reduce((a,ps,i)=>a+shotD(SD(i,p),ps),0)+(p.noend?0:END_D);
+const EXTRA={full:{lay:"full",d:3,name:"שוט נוסף",what:"כל רגע טוב שתפסתם. מצלמים עכשיו או מביאים מהגלריה.",extra:true},
+  split2:{lay:"split2",d:3.6,name:"מסך מפוצל נוסף",extra:true,cells:[["למעלה","מה שרואים."],["למטה","מי שמסתכל, או פרט קרוב."]]},
+  map:{lay:"full",d:3.4,map:true,m:{a:"הבית",b:"",km:""},name:"מפת הדרך",extra:true,what:"מפה מצוירת: הקו של המסלול נמשך מנקודה לנקודה. לא צריך לצלם, רק לכתוב את השמות."},
+  graph:{lay:"full",d:3.4,map:true,graph:true,m:{st:"graph",g:[["קפה","3"],["אלפי צעדים","8"],["שעות שינה","6"]]},name:"היום במספרים",extra:true,what:"גרף שהאפליקציה מציירת: כותבים עד ארבע שורות ומספרים. לא צריך לצלם."},
+  timelapse:{lay:"full",d:3,tl:true,name:"טיימלאפס",extra:true,what:"עננים, תנועה ברחוב או אנשים שעוברים. הטלפון יציב לגמרי: על שולחן, אדן חלון או חצובה. 15–60 שניות צילום נהיות 3 שניות בסרטון."},
+  selfie:{lay:"full",d:5,selfie:true,name:"סלפי: מדברים למצלמה",extra:true,what:"המצלמה הקדמית נפתחת לבד. מחזיקים את הטלפון קרוב, בגובה העיניים, ומדברים: איפה אנחנו ומה מרגישים. עד 15 שניות. הקול נכנס לסרטון חזק, והמוזיקה יורדת מתחתיו."},
+  talk:{lay:"full",d:5,talk:true,people:true,name:"מישהו מספר",extra:true,what:"מישהו מדבר למצלמה: מה היה הכי טוב היום, או סיפור קצר. עומדים קרוב, במקום שקט ובלי רוח חזקה, והשמש מאחוריכם. עד 15 שניות. הקול נכנס חזק, והמוזיקה יורדת. פנים רק באישור שלו."},
+  split4:{lay:"split4",d:3.6,name:"ארבעה רגעים נוספים",extra:true,cells:[["1","רגע מהיום."],["2","רגע מהיום."],["3","רגע מהיום."],["4","רגע מהיום."]]}};
+
+/* ============ STORAGE ============ */
+const LS="daylab.projects";
+let PR={};try{PR=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){PR={}}
+let P=null;
+function saveAll(){if(P)P.at=Date.now();try{localStorage.setItem(LS,JSON.stringify(PR))}catch(e){toast("אין מקום לשמור בטלפון.")}}
+function newShot(tid,i,st){const sh=TPL[tid].shots[i];return{def:i,cap:sh.cap||"",cells:LAY[sh.lay].map((_,ci)=>({id:`${tid}-${i}-${ci}-${st}`,has:false}))}}
+function newProj(tid){const t=TPL[tid],st=Date.now().toString(36);
+  return{pid:tid+"-"+st,at:Date.now(),tid,shots:t.shots.map((_,i)=>newShot(tid,i,st)),end:[...t.end],music:"none",field:true,q:"sd"}}
+/* a trip = one project. A template keeps one unnamed draft; once the trip gets a group, date and place it is saved under "הסרטונים שלי" */
+const draftOf=tid=>Object.values(PR).find(p=>p.tid===tid&&!p.info&&!realShots(p));
+const realShots=p=>p.shots.reduce((a,s)=>a+s.cells.filter(c=>c.has&&c.kind!=="demo"&&c.kind!=="map").length,0);
+const tripName=p=>p.info?[p.info.group,p.info.dest].filter(Boolean).join(" · ")||TPL[p.tid].name:TPL[p.tid].name;
+const fmtDate=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||"");return m?`${+m[3]}/${+m[2]}/${m[1]}`:""};
+function proj(tid){let p=draftOf(tid);if(!p){p=newProj(tid);PR[p.pid]=p}return fix(p)}
+function fix(p){p.shots.forEach((s,i)=>{if(s.def==null)s.def=i});return p}
+const IDB={db:null,
+  open(){if(this.db)return Promise.resolve(this.db);return new Promise((res,rej)=>{const r=indexedDB.open("daylab",1);r.onupgradeneeded=()=>r.result.createObjectStore("clips");r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>rej(r.error)})},
+  async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("clips",mode);const r=fn(t.objectStore("clips"));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})},
+  put(k,v){return this.tx("readwrite",s=>s.put(v,k))},get(k){return this.tx("readonly",s=>s.get(k))},del(k){return this.tx("readwrite",s=>s.delete(k))}};
+const mem=new Map(),urls=new Map();
+async function putClip(id,blob){mem.set(id,blob);if(urls.has(id)){URL.revokeObjectURL(urls.get(id));urls.delete(id)}auds.delete(id);try{await IDB.put(id,blob)}catch(e){toast("אין מספיק מקום בטלפון. הצילום לא נשמר.",6000)}}
+async function getClip(id){if(mem.has(id))return mem.get(id);try{const b=await IDB.get(id);if(b){mem.set(id,b);return b}}catch(e){}return null}
+async function clipURL(id){if(urls.has(id))return urls.get(id);const b=await getClip(id);if(!b)return null;const u=URL.createObjectURL(b);urls.set(id,u);return u}
+async function delClip(id){mem.delete(id);auds.delete(id);if(urls.has(id)){URL.revokeObjectURL(urls.get(id));urls.delete(id)}try{await IDB.del(id)}catch(e){}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+
+/* ============ MEDIA HELPERS (from Trailer Lab) ============ */
+function meta(v){return new Promise(res=>{if(v.readyState>=2)return res();const done=()=>{v.removeEventListener("loadeddata",done);res()};v.addEventListener("loadeddata",done);setTimeout(done,5000)})}
+function seek(v,t){return new Promise(res=>{t=Math.max(0,t);if(Math.abs(v.currentTime-t)<.015&&v.readyState>=2)return res();let ok=false;const done=()=>{if(ok)return;ok=true;v.removeEventListener("seeked",done);res()};v.addEventListener("seeked",done);try{v.currentTime=t}catch(e){done()}setTimeout(done,2000)})}
+function pickMime(av){const L=av?["video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4;codecs=avc1,mp4a","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]:["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];if(!window.MediaRecorder)return null;return L.find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})||""}
+function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src})}
+function clipDur(file){return new Promise(res=>{const v=document.createElement("video"),u=URL.createObjectURL(file);let done=false;
+  const fin=d=>{if(done)return;done=true;URL.revokeObjectURL(u);v.removeAttribute("src");res(d)};
+  v.preload="metadata";v.muted=true;v.playsInline=true;v.onloadedmetadata=()=>fin(isFinite(v.duration)?v.duration:null);v.onerror=()=>fin(null);setTimeout(()=>fin(null),8000);v.src=u})}
+const BLURS=new WeakMap();
+/* fast box blur on a small canvas: 3 passes look like a Gaussian */
+function boxBlur(c,r){const x=c.getContext("2d",{willReadFrequently:true}),W=c.width,H=c.height;let im;try{im=x.getImageData(0,0,W,H)}catch(e){return}const d=im.data,t=new Uint8ClampedArray(d.length);
+  const pass=(src,dst,horiz)=>{const n=horiz?W:H,m=horiz?H:W;for(let j=0;j<m;j++){let sr=0,sg=0,sb=0;const at=i=>{i=i<0?0:i>=n?n-1:i;return 4*(horiz?j*W+i:i*W+j)};
+      for(let i=-r;i<=r;i++){const p=at(i);sr+=src[p];sg+=src[p+1];sb+=src[p+2]}const k=1/(2*r+1);
+      for(let i=0;i<n;i++){const o=at(i);dst[o]=sr*k;dst[o+1]=sg*k;dst[o+2]=sb*k;dst[o+3]=255;const a=at(i+r+1),b=at(i-r);sr+=src[a]-src[b];sg+=src[a+1]-src[b+1];sb+=src[a+2]-src[b+2]}}};
+  for(let k=0;k<3;k++){pass(d,t,true);pass(t,d,false)}x.putImageData(im,0,0)}
+function fitDraw(ctx,src,sw,sh,x,y,w,h,zoom){if(!sw||!sh)return;const ra=(sw/sh)/(w/h);
+  if(ra<1.45&&ra>1/1.45)return coverDraw(ctx,src,sw,sh,x,y,w,h,zoom);
+  /* shot the other way round: the whole picture on black. The blurred background only if the user picked it */
+  if(P.bg!=="blur"){const s1=Math.min(w/sw,h/sh);ctx.fillStyle="#000";ctx.fillRect(x,y,w,h);ctx.drawImage(src,x+(w-sw*s1)/2,y+(h-sh*s1)/2,sw*s1,sh*s1);return}
+  /* the blurred background is made again only 5 times a second per clip: it barely moves, and the blur is the slow part */
+  let bc=BLURS.get(src);const bw=Math.max(16,Math.round(96*w/Math.max(w,h))),bh=Math.max(16,Math.round(96*h/Math.max(w,h))),now=performance.now();
+  if(!bc||bc.width!==bw||bc.height!==bh||now-bc._t>200||now<bc._t){if(!bc){bc=document.createElement("canvas");BLURS.set(src,bc)}bc.width=bw;bc.height=bh;const b=bc.getContext("2d",{willReadFrequently:true});b.imageSmoothingEnabled=true;b.imageSmoothingQuality="high";coverDraw(b,src,sw,sh,0,0,bw,bh,1.15);boxBlur(bc,5);bc._t=now}
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(bc,x,y,w,h);ctx.fillStyle="rgba(0,0,0,.28)";ctx.fillRect(x,y,w,h);
+  const sc=Math.min(w/sw,h/sh)*(zoom||1),dw=sw*sc,dh=sh*sc;ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=24*Math.min(w,h)/720;ctx.drawImage(src,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore()}
+function coverDraw(ctx,src,sw,sh,x,y,w,h,zoom){if(!sw||!sh)return;const s=Math.max(w/sw,h/sh)*(zoom||1),dw=sw*s,dh=sh*s;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(src,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore()}
+/* width and height of a clip, to know if it was shot sideways */
+async function dimsOf(blob,kind){const u=URL.createObjectURL(blob);try{if(kind==="image"){const im=await loadImg(u);return{w:im.naturalWidth,h:im.naturalHeight}}
+  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="metadata";v.src=u;await meta(v);const r={w:v.videoWidth,h:v.videoHeight};v.removeAttribute("src");return r}catch(e){return{}}finally{setTimeout(()=>URL.revokeObjectURL(u),2000)}}
+async function thumbOf(blob,kind){const c=document.createElement("canvas");c.width=HZ()?320:180;c.height=HZ()?180:320;const x=c.getContext("2d");const u=URL.createObjectURL(blob);
+  try{if(kind==="image"){const im=await loadImg(u);coverDraw(x,im,im.naturalWidth,im.naturalHeight,0,0,c.width,c.height)}
+    else{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=u;try{await v.play();v.pause()}catch(e){}await meta(v);await seek(v,.4);if(v.videoWidth)coverDraw(x,v,v.videoWidth,v.videoHeight,0,0,c.width,c.height);v.removeAttribute("src")}}catch(e){}
+  URL.revokeObjectURL(u);return c.toDataURL("image/jpeg",.72)}
+
+/* ============ MP4 (from Trailer Lab) ============
+   MediaRecorder writes a fragmented MP4 with a wrong length in the header. tidyMp4 rebuilds it as a regular MP4:
+   same picture and sound, index first, true length, cover image inside. */
+async function tidyMp4(blob,cover){
+  const ab=await blob.arrayBuffer(),dv=new DataView(ab),u8=new Uint8Array(ab),U=a=>dv.getUint32(a),U64=a=>U(a)*4294967296+U(a+4);
+  const kids=(a,e)=>{const o=[];while(a+8<=e){let n=U(a),h=8;if(n===1){n=U64(a+8);h=16}else if(n===0)n=e-a;if(n<h||a+n>e)break;o.push({t:String.fromCharCode(...u8.subarray(a+4,a+8)),a,h:a+h,e:a+n});a+=n}return o};
+  const sub=(b,...p)=>{for(const t of p){if(!b)return null;b=kids(b.h,b.e).find(x=>x.t===t)}return b||null};
+  const top=kids(0,u8.length),moov=top.find(b=>b.t==="moov"),moofs=top.filter(b=>b.t==="moof");if(!moov||!moofs.length)return null;
+  const tr=kids(moov.h,moov.e).filter(b=>b.t==="trak").map(b=>{const tk=sub(b,"tkhd"),md=sub(b,"mdia","mdhd"),mi=sub(b,"mdia","minf"),hd=sub(b,"mdia","hdlr"),sd=sub(mi,"stbl","stsd");
+    return{id:U(tk.h+(u8[tk.h]?20:12)),ts:U(md.h+(u8[md.h]?20:12)),lang:u8.slice(md.e-4,md.e),tail:u8.slice(tk.e-60,tk.e),hdlr:u8.slice(hd.a,hd.e),video:String.fromCharCode(...u8.subarray(hd.h+8,hd.h+12))==="vide",
+      mh:kids(mi.h,mi.e).filter(x=>x.t!=="stbl").map(x=>u8.slice(x.a,x.e)),stsd:u8.slice(sd.a,sd.e),def:[0,0,0],s:[],c:[],end:0}});
+  const mvex=sub(moov,"mvex");if(mvex)kids(mvex.h,mvex.e).filter(b=>b.t==="trex").forEach(b=>{const t=tr.find(x=>x.id===U(b.h+4));if(t)t.def=[U(b.h+12),U(b.h+16),U(b.h+20)]});
+  for(const m of moofs)for(const f of kids(m.h,m.e).filter(b=>b.t==="traf")){
+    const K=kids(f.h,f.e),th=K.find(b=>b.t==="tfhd"),td=K.find(b=>b.t==="tfdt"),fl=U(th.h)&0xffffff,t=tr.find(x=>x.id===U(th.h+4));if(!t)continue;
+    let p=th.h+8,base=m.a,[dD,dS,dF]=t.def;if(fl&1){base=U64(p);p+=8}if(fl&2)p+=4;if(fl&8){dD=U(p);p+=4}if(fl&16){dS=U(p);p+=4}if(fl&32)dF=U(p);
+    let dts=td?(u8[td.h]?U64(td.h+4):U(td.h+4)):t.end,pos=base;
+    for(const r of K.filter(b=>b.t==="trun")){const rf=U(r.h)&0xffffff,n=U(r.h+4);let q=r.h+8,first=null;if(rf&1){pos=base+dv.getInt32(q);q+=4}if(rf&4){first=U(q);q+=4}
+      const c={off:pos,n:0,size:0};
+      for(let i=0;i<n;i++){let d=dD,z=dS,g=i===0&&first!==null?first:dF,ct=0;if(rf&0x100){d=U(q);q+=4}if(rf&0x200){z=U(q);q+=4}if(rf&0x400){g=U(q);q+=4}if(rf&0x800){ct=dv.getInt32(q);q+=4}
+        if(pos+z>u8.length)break;t.s.push({d,z,ct,dts,key:!(g&0x10000)});dts+=d;pos+=z;c.n++;c.size+=z}
+      if(c.n)t.c.push(c)}
+    t.end=dts}
+  const T=tr.filter(t=>t.s.length);if(!T.some(t=>t.video))return null;
+  const t0=Math.min(...T.map(t=>t.s[0].dts/t.ts));let dur=0;
+  for(const t of T){const S=t.s;t.lead=0;if(t.video)S[0].dts=Math.round(t0*t.ts);else t.lead=S[0].dts/t.ts-t0;
+    for(let i=0;i<S.length-1;i++)S[i].d=Math.max(0,S[i+1].dts-S[i].dts);t.len=S.reduce((a,x)=>a+x.d,0);
+    if(!t.video&&Math.abs(S.length*1024-t.len)<t.ts*.05){S.forEach(x=>x.d=1024);t.len=S.length*1024}
+    t.sec=t.len/t.ts+t.lead;dur=Math.max(dur,t.sec)}
+  const be=(...n)=>{const b=new Uint8Array(n.length*4),d=new DataView(b.buffer);n.forEach((x,i)=>d.setUint32(i*4,x>>>0));return b},asc=x=>Uint8Array.from(x,c=>c.charCodeAt(0));
+  const box=(t,...p)=>{const n=p.reduce((a,x)=>a+x.length,8),b=new Uint8Array(n);b.set(be(n));b.set(asc(t),4);let o=8;for(const x of p){b.set(x,o);o+=x.length}return b};
+  const runs=(S,k)=>{const r=[];for(const x of S){const l=r.length;if(l&&r[l-1]===x[k])r[l-2]++;else r.push(1,x[k])}return be(0,r.length/2,...r)};
+  const now=Math.floor(Date.now()/1000)+2082844800,ms=x=>Math.round(x*1000),matrix=[65536,0,0,0,65536,0,0,0,1073741824];
+  const chunks=T.flatMap(t=>t.c).sort((a,b)=>a.off-b.off);
+  const art=cover?box("udta",box("meta",be(0),box("hdlr",be(0,0),asc("mdirappl"),be(0,0),new Uint8Array(1)),box("ilst",box("covr",box("data",be(13,0),cover))))):new Uint8Array(0);
+  const build=start=>{let o=start;for(const c of chunks){c.to=o;o+=c.size}
+    return box("moov",box("mvhd",be(0,now,now,1000,ms(dur),65536,0x01000000,0,0,...matrix,0,0,0,0,0,0,Math.max(...T.map(t=>t.id))+1)),
+      ...T.map(t=>{const sc=[];t.c.forEach((c,i)=>{if(!i||t.c[i-1].n!==c.n)sc.push(i+1,c.n,1)});const keys=t.s.flatMap((x,i)=>x.key?[i+1]:[]);
+        return box("trak",box("tkhd",be(3,now,now,t.id,0,ms(t.sec)),t.tail),
+          ...(t.lead>.001?[box("edts",box("elst",be(0,2,ms(t.lead),0xffffffff,65536,ms(t.len/t.ts),0,65536)))]:[]),
+          box("mdia",box("mdhd",be(0,now,now,t.ts,t.len),t.lang),t.hdlr,box("minf",...t.mh,box("stbl",t.stsd,box("stts",runs(t.s,"d")),
+            ...(t.s.some(x=>x.ct)?[box("ctts",runs(t.s,"ct"))]:[]),...(t.video&&keys.length<t.s.length?[box("stss",be(0,keys.length,...keys))]:[]),
+            box("stsc",be(0,sc.length/3,...sc)),box("stsz",be(0,0,t.s.length),be(...t.s.map(x=>x.z))),box("stco",be(0,t.c.length,...t.c.map(c=>c.to)))))))}),art)};
+  const ftyp=box("ftyp",asc("isom"),be(512),asc("isomiso2avc1mp41")),size=chunks.reduce((a,c)=>a+c.size,0),head=ftyp.length+build(0).length+8;
+  const codec=t=>String.fromCharCode(...t.stsd.subarray(20,24));
+  return{blob:new Blob([ftyp,build(head),be(size+8),asc("mdat"),...chunks.map(c=>u8.subarray(c.off,c.off+c.size))],{type:"video/mp4"}),dur,phone:T.every(t=>t.video?/^avc/.test(codec(t)):codec(t)==="mp4a")}}
+
+/* ============ DRAWING ============ */
+function segs(p){const t=TPL[p.tid];let t0=0;const out=[];
+  p.shots.forEach((ps,i)=>{const sh=SD(i,p);if(!ps.cells.some(c=>c.has))return;const d=shotD(sh,ps);const cells=ps.cells.filter(c=>c.has);out.push({kind:"shot",i,sh,ps,cells,lay:liveLay(sh,ps,cells.length),t0,d});t0+=d});
+  if(out.length&&!p.noend)out.push({kind:"end",t0,d:END_D});return out}
+const totalOf=S=>S.length?S[S.length-1].t0+S[S.length-1].d:0;
+const segAt=(S,t)=>{for(let i=S.length-1;i>=0;i--)if(t>=S[i].t0)return i;return 0};
+function wrap(ctx,text,maxW){const words=text.split(/\s+/).filter(Boolean),lines=[];let cur="";
+  for(const w of words){const tryL=cur?cur+" "+w:w;if(ctx.measureText(tryL).width<=maxW||!cur)cur=tryL;else{lines.push(cur);cur=w}}if(cur)lines.push(cur);
+  if(lines.length===2){const all=words;let best=null;for(let i=1;i<all.length;i++){const a=all.slice(0,i).join(" "),b=all.slice(i).join(" "),m=Math.max(ctx.measureText(a).width,ctx.measureText(b).width);if(m<=maxW&&(!best||m<best.m))best={m,l:[a,b]}}if(best)return best.l}
+  return lines}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+/* sample footage for "show me an example": painted landscapes, no camera needed */
+const DEMO_PAL=[["#f6c27a","#e98a5b","#4b3a4f","#2b2433"],["#9fd0e8","#d7ecf0","#5d7f6a","#334a3c"],["#f0a46b","#f7d49a","#6b5a74","#3a3245"],["#b9d7e6","#eef3ea","#7a9a85","#475d4f"],["#2f3c5e","#d98d6c","#3c3550","#211d2c"],["#c7e2d8","#f4efe1","#8aa392","#5b6f60"]];
+function drawDemo(ctx,x,y,w,h,seed,t,em){const p=DEMO_PAL[seed%DEMO_PAL.length];
+  if(em){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();const g=ctx.createLinearGradient(x,y,x+w*.4,y+h);g.addColorStop(0,p[0]);g.addColorStop(1,p[2]);ctx.fillStyle=g;ctx.fillRect(x,y,w,h);const z=Math.min(w,h);
+    ctx.fillStyle="rgba(255,255,255,.16)";ctx.beginPath();ctx.arc(x+w/2,y+h*(h>w*1.3?.25:.4),z*.3,0,7);ctx.fill();ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#1b160c";ctx.font=`${z*.34}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;ctx.fillText(em,x+w/2,y+h*(h>w*1.3?.255:.41));
+    const fs=Math.max(10,z*.045);ctx.fillStyle="rgba(0,0,0,.5)";ctx.font=`500 ${fs}px Heebo,sans-serif`;ctx.direction="rtl";ctx.fillText("ציור דוגמה",x+w/2,y+h-fs*1.4);ctx.restore();return}ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,p[0]);g.addColorStop(.62,p[1]);g.addColorStop(1,p[1]);ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  ctx.fillStyle="rgba(255,250,235,.9)";ctx.beginPath();ctx.arc(x+w*(.3+.4*((seed*37)%10)/10),y+h*(.36-.015*t),Math.min(w,h)*.07,0,7);ctx.fill();
+  for(let L=0;L<3;L++){ctx.fillStyle=L===0?p[2]+"99":L===1?p[2]:p[3];ctx.beginPath();const base=y+h*(.55+L*.13),amp=h*(.09-L*.02),sh=t*w*.012*(L+1);ctx.moveTo(x,y+h);
+    for(let i=0;i<=24;i++){const px=x+w*i/24,q=(i/24)*Math.PI*2*(1.2+L*.7)+seed*1.7+L*2;ctx.lineTo(px,base-amp*(.55+.45*Math.sin(q+sh/w*6))-amp*.3*Math.sin(q*2.3+L))}
+    ctx.lineTo(x+w,y+h);ctx.closePath();ctx.fill()}
+  ctx.fillStyle="rgba(0,0,0,.45)";const fs=Math.max(11,w*.045);ctx.font=`500 ${fs}px Heebo,sans-serif`;ctx.textAlign="left";ctx.direction="ltr";ctx.fillText("דוגמה",x+fs*.6,y+h-fs*.7);
+  ctx.restore()}
+/* generic route map: drawn paper map, the route draws itself from A to B. No real map data, so no licence needed. */
+function drawMap(ctx,x,y,w,h,lt,d,m){const k=Math.min(w,h)/720,sd=m.seed||3;let r=sd*9301+49297;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  if(m.st==="graph"){drawGraph(ctx,x,y,w,h,lt,d,m);ctx.restore();return}
+  if(m.st==="flight"){drawFlight(ctx,x,y,w,h,lt,d,m);ctx.restore();return}
+  mapGround(ctx,x,y,w,h,k,sd,rnd,m.st||"mount");
+  /* route points: A low right, B high left (Hebrew reads right to left) */
+  const A=[x+w*.74,y+h*.80],B=[x+w*.28,y+h*.24],pts=[];
+  for(let i=0;i<=80;i++){const t=i/80,bx=A[0]+(B[0]-A[0])*t,by=A[1]+(B[1]-A[1])*t,off=Math.sin(t*Math.PI*3+sd)*w*.09*Math.sin(t*Math.PI);pts.push([bx+off,by+off*.3])}
+  const p=ease(clamp((lt-.35)/Math.max(.6,d-1.1),0,1)),n=Math.max(1,Math.round(p*80));
+  ctx.lineJoin="round";ctx.lineCap="round";
+  ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=12*k;ctx.beginPath();pts.slice(0,n+1).forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();
+  ctx.strokeStyle="#c4462f";ctx.lineWidth=6*k;ctx.setLineDash([14*k,10*k]);ctx.stroke();ctx.setLineDash([]);
+  const pin=(px,py,col,a)=>{if(a<=0)return;ctx.globalAlpha=a;ctx.fillStyle=col;ctx.beginPath();ctx.arc(px,py-26*k,16*k,Math.PI*.85,Math.PI*2.15);ctx.lineTo(px,py);ctx.closePath();ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(px,py-26*k,6*k,0,7);ctx.fill();ctx.globalAlpha=1};
+  const lab=(t,px,py,a)=>{if(!t||a<=0)return;ctx.globalAlpha=a;ctx.font=`800 ${34*k}px Heebo,sans-serif`;ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=8*k;ctx.strokeStyle="rgba(255,250,240,.95)";ctx.strokeText(t,px,py);ctx.fillStyle="#2b241a";ctx.fillText(t,px,py);ctx.globalAlpha=1};
+  pin(A[0],A[1],"#3d7a4f",clamp(lt/.3,0,1));lab(m.a,A[0],A[1]+36*k,clamp(lt/.4,0,1));
+  const hd=pts[n];if(p<1){ctx.fillStyle="#c4462f";ctx.beginPath();ctx.arc(hd[0],hd[1],10*k,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=3*k;ctx.stroke()}
+  const bA=clamp((p-.92)/.08,0,1);pin(B[0],B[1],"#c4462f",bA);lab(m.b,B[0],B[1]-64*k,bA);
+  if(m.km){const a=clamp((lt-(d-1.1))/.4,0,1);if(a>0){ctx.globalAlpha=a;ctx.font=`700 ${30*k}px Heebo,sans-serif`;const tw=ctx.measureText(m.km).width;ctx.fillStyle="rgba(43,36,26,.85)";rrect(ctx,x+w/2-tw/2-20*k,y+h*.9-26*k,tw+40*k,52*k,26*k);ctx.fill();ctx.fillStyle="#fff";ctx.direction="rtl";ctx.textAlign="center";ctx.fillText(m.km,x+w/2,y+h*.9);ctx.globalAlpha=1}}
+  /* north arrow */
+  ctx.fillStyle="rgba(43,36,26,.7)";ctx.font=`700 ${22*k}px Heebo,sans-serif`;ctx.textAlign="center";ctx.direction="ltr";ctx.fillText("N",x+w*.88,y+h*.06);ctx.beginPath();ctx.moveTo(x+w*.88,y+h*.075);ctx.lineTo(x+w*.88-8*k,y+h*.075+22*k);ctx.lineTo(x+w*.88+8*k,y+h*.075+22*k);ctx.closePath();ctx.fill();
+  ctx.restore()}
+/* "the day in numbers": bars that grow from the right, up to 4 rows the user writes. m.g = [[label, number], ...] */
+const graphRows=m=>(m.g||[]).map(([l,v])=>[(l||"").trim(),parseFloat(String(v).replace(",","."))]).filter(r=>r[0]&&isFinite(r[1])&&r[1]>=0).slice(0,4);
+function drawGraph(ctx,x,y,w,h,lt,d,m){const k=Math.min(w,h)/720,R=graphRows(m),g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,"#f4ecdb");g.addColorStop(1,"#e6d9bd");ctx.fillStyle=g;ctx.fillRect(x,y,w,h);if(!R.length)return;
+  const mx=Math.max(...R.map(r=>r[1]),1e-9),top=y+h*(h>w?.27:.3),bot=y+h*(h>w?.8:.93),step=Math.min((bot-top)/R.length,190*k),bar=Math.min(step*.46,78*k),x1=x+w*.9,full=w*.66,best=R.findIndex(r=>r[1]===mx),y0=top+((bot-top)-step*R.length)/2;
+  ctx.textBaseline="middle";R.forEach(([l,v],i)=>{const e=ease(clamp((lt-.25-i*.22)/.8,0,1)),cy=y0+step*i,bw=Math.max(bar*.3,full*v/mx*e);if(e<=0)return;
+    ctx.direction="rtl";ctx.textAlign="right";ctx.fillStyle="#2b241a";ctx.font=`700 ${Math.min(34*k,step*.26)}px Heebo,sans-serif`;ctx.fillText(l,x1,cy+step*.17,w*.8);
+    ctx.fillStyle=i===best?"#d98a2b":"#6f8f86";rrect(ctx,x1-bw,cy+step*.36,bw,bar,Math.min(bar*.25,bw/2));ctx.fill();
+    const dec=v%1?1:0;ctx.direction="ltr";ctx.fillStyle="#2b241a";ctx.font=`800 ${bar*.8}px Heebo,sans-serif`;ctx.fillText((v*e).toFixed(dec),x1-bw-16*k,cy+step*.36+bar/2)})}
+/* ---- the ground under the route, per map type (drawn, not real geography) ---- */
+const MAPST=[["mount","הררי"],["plain","מישור ושדות"],["desert","מדבר"],["coast","חוף ים והרים"],["citymount","עיר והרים"],["city","עירוני"],["flight","✈ טיסה בין ארצות"]];
+function contours(ctx,x,y,w,h,k,rnd,n,box){ctx.strokeStyle="rgba(130,105,70,.28)";ctx.lineWidth=2*k;
+  for(let hI=0;hI<n;hI++){const cx=x+w*(box[0]+box[2]*rnd()),cy=y+h*(box[1]+box[3]*rnd()),ph=rnd()*6;
+    for(let ring=1;ring<=7;ring++){ctx.beginPath();for(let a=0;a<=64;a++){const t=a/64*Math.PI*2,rr=ring*w*.045*(1+.18*Math.sin(3*t+ph)+.1*Math.sin(5*t+ph*2));const px=cx+Math.cos(t)*rr,py=cy+Math.sin(t)*rr*1.25;a?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()}}}
+function cityGrid(ctx,x,y,w,h,k,rnd,x0,x1){ctx.save();ctx.beginPath();ctx.rect(x+w*x0,y,w*(x1-x0),h);ctx.clip();
+  ctx.fillStyle="#e4ddcf";ctx.fillRect(x,y,w,h);ctx.translate(x+w/2,y+h/2);ctx.rotate(-.14);const S=Math.max(w,h)*1.5,st=62*k;
+  ctx.fillStyle="#cfdcb4";for(let i=0;i<5;i++){ctx.fillRect((rnd()-.5)*S*.6,(rnd()-.5)*S*.6,st*(1+rnd()),st*(1+rnd()))}
+  ctx.strokeStyle="#fbf8f1";ctx.lineWidth=9*k;for(let v=-S/2;v<S/2;v+=st){ctx.beginPath();ctx.moveTo(v,-S/2);ctx.lineTo(v,S/2);ctx.stroke();ctx.beginPath();ctx.moveTo(-S/2,v);ctx.lineTo(S/2,v);ctx.stroke()}
+  ctx.strokeStyle="#f3d99a";ctx.lineWidth=16*k;[-1.5,1.5].forEach(a=>{ctx.beginPath();ctx.moveTo(a*st*2,-S/2);ctx.lineTo(a*st*2,S/2);ctx.stroke()});ctx.beginPath();ctx.moveTo(-S/2,st*.5);ctx.lineTo(S/2,st*.5);ctx.stroke();
+  ctx.restore()}
+function mapGround(ctx,x,y,w,h,k,sd,rnd,st){
+  const bg=(a,b)=>{const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,a);g.addColorStop(1,b);ctx.fillStyle=g;ctx.fillRect(x,y,w,h)};
+  const river=()=>{ctx.strokeStyle="rgba(80,140,180,.55)";ctx.lineWidth=7*k;ctx.lineCap="round";ctx.beginPath();for(let i=0;i<=40;i++){const t=i/40,px=x+w*(-.05+1.1*t),py=y+h*(.55+.12*Math.sin(t*5+sd));i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()};
+  if(st==="plain"){bg("#e6e2b6","#d8d3a0");const C=["#c9d48f","#b5c77a","#e3d28a","#d9c26e","#a9bd72","#cdbf7c"];ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(.22);const S=Math.max(w,h)*1.5;
+      for(let gy=-S/2;gy<S/2;gy+=70*k)for(let gx=-S/2;gx<S/2;){const fw=(60+rnd()*90)*k;ctx.fillStyle=C[Math.floor(rnd()*C.length)];ctx.fillRect(gx+2*k,gy+2*k,fw-4*k,70*k-4*k);
+        ctx.strokeStyle="rgba(120,110,60,.18)";ctx.lineWidth=1.5*k;for(let l=gy+12*k;l<gy+64*k;l+=10*k){ctx.beginPath();ctx.moveTo(gx+4*k,l);ctx.lineTo(gx+fw-6*k,l);ctx.stroke()}gx+=fw}
+      ctx.restore();ctx.fillStyle="rgba(70,100,55,.55)";for(let i=0;i<40;i++){ctx.beginPath();ctx.arc(x+w*rnd(),y+h*rnd(),(4+rnd()*5)*k,0,7);ctx.fill()}
+      ctx.strokeStyle="rgba(150,140,125,.8)";ctx.lineWidth=6*k;ctx.beginPath();ctx.moveTo(x,y+h*.35);ctx.bezierCurveTo(x+w*.4,y+h*.3,x+w*.5,y+h*.6,x+w,y+h*.55);ctx.stroke();river();return}
+  if(st==="desert"){bg("#f2dcac","#e0b87c");ctx.lineWidth=2.5*k;for(let i=0;i<26;i++){const yy=y+h*(i/26)+rnd()*10*k,ph=rnd()*6;ctx.strokeStyle=`rgba(170,110,55,${.12+rnd()*.18})`;ctx.beginPath();for(let j=0;j<=40;j++){const t=j/40,px=x+w*(-.05+1.1*t),py=yy+Math.sin(t*7+ph)*14*k+Math.sin(t*19+ph)*4*k;j?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()}
+      ctx.strokeStyle="rgba(150,105,60,.45)";ctx.lineWidth=12*k;ctx.setLineDash([3*k,9*k]);ctx.lineCap="round";ctx.beginPath();for(let i=0;i<=40;i++){const t=i/40,px=x+w*(.1+.8*t)+Math.sin(t*9+sd)*w*.05,py=y+h*(-.05+1.1*t);i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="rgba(110,80,45,.5)";for(let i=0;i<18;i++){ctx.beginPath();ctx.ellipse(x+w*rnd(),y+h*rnd(),(4+rnd()*7)*k,(3+rnd()*4)*k,rnd()*3,0,7);ctx.fill()}
+      ctx.fillStyle="rgba(95,120,60,.6)";for(let i=0;i<6;i++){const ax=x+w*rnd(),ay=y+h*rnd();ctx.beginPath();ctx.ellipse(ax,ay,13*k,6*k,0,0,7);ctx.fill()}return}
+  if(st==="coast"){bg("#f1e8d4","#e2d5b8");contours(ctx,x,y,w,h,k,rnd,3,[.4,.15,.5,.7]);
+      const cx=t=>x+w*(.17+.04*Math.sin(t*8+sd)+.02*Math.sin(t*21));ctx.fillStyle="#efe0b5";ctx.beginPath();ctx.moveTo(x,y);for(let i=0;i<=60;i++){const t=i/60;ctx.lineTo(cx(t)+16*k,y+h*t)}ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();
+      const g=ctx.createLinearGradient(x,0,x+w*.2,0);g.addColorStop(0,"#6fa6c4");g.addColorStop(1,"#9cc7d8");ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x,y);for(let i=0;i<=60;i++){const t=i/60;ctx.lineTo(cx(t),y+h*t)}ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();
+      ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=2*k;for(let i=0;i<14;i++){const wy=y+h*rnd(),wx=x+w*.02+w*.1*rnd();ctx.beginPath();ctx.moveTo(wx,wy);ctx.quadraticCurveTo(wx+8*k,wy-6*k,wx+16*k,wy);ctx.quadraticCurveTo(wx+24*k,wy+6*k,wx+32*k,wy);ctx.stroke()}return}
+  if(st==="citymount"){bg("#f1e8d4","#e2d5b8");contours(ctx,x,y,w,h,k,rnd,3,[.05,.05,.4,.5]);cityGrid(ctx,x,y,w,h,k,rnd,.55,1);
+      ctx.fillStyle="rgba(130,105,70,.25)";ctx.fillRect(x+w*.55-2*k,y,4*k,h);river();return}
+  if(st==="city"){cityGrid(ctx,x,y,w,h,k,rnd,0,1);ctx.strokeStyle="rgba(80,140,180,.6)";ctx.lineWidth=18*k;ctx.lineCap="round";ctx.beginPath();for(let i=0;i<=40;i++){const t=i/40,px=x+w*(-.05+1.1*t),py=y+h*(.6+.06*Math.sin(t*4+sd));i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();return}
+  /* mount (default) */
+  bg("#f1e8d4","#e2d5b8");contours(ctx,x,y,w,h,k,rnd,3,[.2,.2,.6,.6]);river()}
+
+/* ---- flight map: real countries (Natural Earth 1:110m, public domain), a vintage look, a plane from country to country ---- */
+const PLACES=[["il","ישראל",32.08,34.78],["np","נפאל",27.71,85.32],["ge","גאורגיה",41.72,44.79],["am","ארמניה",40.18,44.51],["tr","טורקיה",41.01,28.97],["gr","יוון",37.98,23.73],["cy","קפריסין",35.17,33.36],
+  ["it","איטליה",41.9,12.5],["dolo","הדולומיטים",46.5,11.85],["ch","שווייץ",46.62,8.03],["at","אוסטריה",47.27,11.39],["fr","צרפת",45.9,6.87],["es","ספרד",42.6,0.0],["pt","פורטוגל",38.72,-9.14],["uk","בריטניה",51.5,-0.12],["sco","סקוטלנד",56.8,-5.0],
+  ["is","איסלנד",64.15,-21.94],["no","נורווגיה",60.39,5.32],["ro","רומניה",45.6,25.0],["si","סלובניה",46.37,13.84],["hr","קרואטיה",43.5,16.44],["me","מונטנגרו",42.44,19.26],["al","אלבניה",41.33,19.82],["bg","בולגריה",42.7,23.32],
+  ["jo","ירדן",30.33,35.44],["eg","סיני",28.55,33.97],["ma","מרוקו",31.06,-7.92],["et","אתיופיה",9.03,38.74],["ke","קניה",-1.29,36.82],["tz","קילימנג׳רו",-3.07,37.35],["mg","מדגסקר",-18.88,47.5],
+  ["in","הודו",28.61,77.2],["lad","לדאק",34.15,77.58],["lk","סרי לנקה",6.93,79.86],["bt","בהוטן",27.47,89.64],["th","תאילנד",18.79,98.99],["vn","וייטנאם",21.03,105.85],["jp","יפן",35.68,139.69],["mn","מונגוליה",47.92,106.92],["kg","קירגיזסטן",42.87,74.59],["uz","אוזבקיסטן",41.3,69.24],
+  ["pe","פרו",-13.53,-71.97],["bo","בוליביה",-16.5,-68.15],["pat","פטגוניה",-50.34,-72.26],["co","קולומביה",4.71,-74.07],["mx","מקסיקו",19.43,-99.13],["ny","ניו יורק",40.71,-74.0],["usw","מערב ארה״ב",37.75,-119.59],["ca","קנדה",51.18,-115.57],["nz","ניו זילנד",-45.03,168.66],["au","אוסטרליה",-33.87,151.21]];
+const PL=Object.fromEntries(PLACES.map(p=>[p[0],p]));
+let WORLD=null,worldP=null;
+function loadWorld(){if(WORLD)return Promise.resolve(WORLD);if(worldP)return worldP;
+  worldP=fetch("geo/countries-110m.json").then(r=>r.json()).then(t=>{const[sx,sy]=t.transform.scale,[tx,ty]=t.transform.translate;
+    const arcs=t.arcs.map(a=>{let px=0,py=0;return a.map(([dx,dy])=>{px+=dx;py+=dy;return[px*sx+tx,py*sy+ty]})});
+    const ring=r=>{const out=[];r.forEach(i=>{const a=i<0?arcs[~i].slice().reverse():arcs[i];out.push(...(out.length?a.slice(1):a))});return out};
+    const polys=g=>g.type==="Polygon"?[g.arcs.map(ring)]:g.type==="MultiPolygon"?g.arcs.map(p=>p.map(ring)):[];
+    WORLD=t.objects.countries.geometries.map(polys);return WORLD}).catch(e=>{console.error("world",e);worldP=null;return null});return worldP}
+function drawFlight(ctx,x,y,w,h,lt,d,m){const k=Math.min(w,h)/720;
+  const stops=[m.pa,m.pc,m.pb].map(id=>PL[id]).filter(Boolean);if(stops.length<2)stops.splice(0,9,PL.il,PL.np);
+  /* framing: all stops, at least 28 degrees wide, a slow zoom in while the plane flies */
+  const lats=stops.map(p=>p[2]),lons=stops.map(p=>p[3]),cLat=(Math.min(...lats)+Math.max(...lats))/2,cLon=(Math.min(...lons)+Math.max(...lons))/2,cs=Math.cos(cLat*Math.PI/180);
+  const spanX=Math.max(28,(Math.max(...lons)-Math.min(...lons))*cs*1.5),spanY=Math.max(28*h/w,(Math.max(...lats)-Math.min(...lats))*1.6);
+  const z=1.18-.18*ease(clamp(lt/Math.max(1,d),0,1)),sc=Math.min(w/spanX,h/spanY)/z;
+  const P=(lat,lon)=>{let dl=lon-cLon;if(dl>180)dl-=360;if(dl<-180)dl+=360;return[x+w/2+dl*cs*sc,y+h/2-(lat-cLat)*sc]};
+  /* sea, paper, grid */
+  const g=ctx.createRadialGradient(x+w/2,y+h/2,0,x+w/2,y+h/2,Math.max(w,h)*.75);g.addColorStop(0,"#d7dcc6");g.addColorStop(1,"#b9c1a6");ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle="rgba(95,80,50,.16)";ctx.lineWidth=1.2*k;for(let la=-80;la<=80;la+=10){const q=P(la,cLon);ctx.beginPath();ctx.moveTo(x,q[1]);ctx.lineTo(x+w,q[1]);ctx.stroke()}
+  for(let lo=-180;lo<180;lo+=10){const q=P(cLat,lo);if(q[0]<x-5||q[0]>x+w+5)continue;ctx.beginPath();ctx.moveTo(q[0],y);ctx.lineTo(q[0],y+h);ctx.stroke()}
+  /* countries */
+  if(WORLD){ctx.lineJoin="round";for(const c of WORLD){ctx.beginPath();for(const poly of c)for(const r of poly){let pl=null;r.forEach((pt,i)=>{const q=P(pt[1],pt[0]);if(i&&pl!=null&&Math.abs(q[0]-pl)>w*1.5)ctx.moveTo(q[0],q[1]);else i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pl=q[0]});ctx.closePath()}
+      ctx.fillStyle="#eadbb3";ctx.fill("evenodd");ctx.strokeStyle="rgba(120,90,50,.55)";ctx.lineWidth=1.4*k;ctx.stroke()}}
+  else loadWorld();
+  /* paper vignette */
+  const v=ctx.createRadialGradient(x+w/2,y+h/2,Math.min(w,h)*.35,x+w/2,y+h/2,Math.max(w,h)*.75);v.addColorStop(0,"rgba(80,55,20,0)");v.addColorStop(1,"rgba(80,55,20,.35)");ctx.fillStyle=v;ctx.fillRect(x,y,w,h);
+  /* the route: curved legs, drawn as the plane flies */
+  const pts=[];for(let i=0;i<stops.length-1;i++){const a=P(stops[i][2],stops[i][3]),b=P(stops[i+1][2],stops[i+1][3]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,len=Math.hypot(b[0]-a[0],b[1]-a[1]),cx=mx,cy=my-len*.28;
+    for(let j=(i?1:0);j<=60;j++){const t=j/60,u=1-t;pts.push([u*u*a[0]+2*u*t*cx+t*t*b[0],u*u*a[1]+2*u*t*cy+t*t*b[1]])}}
+  const p=ease(clamp((lt-.35)/Math.max(.6,d-1.2),0,1)),n=Math.max(1,Math.round(p*(pts.length-1)));
+  ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#a3261b";ctx.lineWidth=5.5*k;ctx.setLineDash([16*k,11*k]);ctx.beginPath();pts.slice(0,n+1).forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();ctx.setLineDash([]);
+  /* stops: pins and names */
+  const lab=(t,px,py,a)=>{if(!t||a<=0)return;ctx.globalAlpha=a;ctx.font=`800 ${34*k}px Heebo,sans-serif`;ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=8*k;ctx.strokeStyle="rgba(250,242,222,.95)";ctx.strokeText(t,px,py);ctx.fillStyle="#3a2a14";ctx.fillText(t,px,py);ctx.globalAlpha=1};
+  const names=stops.map(p=>p[1]);
+  stops.forEach((s0,i)=>{const q=P(s0[2],s0[3]),at=i/(stops.length-1),a=i===0?clamp(lt/.3,0,1):clamp((p-at+.04)/.06,0,1);if(a<=0)return;ctx.globalAlpha=a;
+    ctx.fillStyle="#a3261b";ctx.beginPath();ctx.arc(q[0],q[1],11*k,0,7);ctx.fill();ctx.strokeStyle="#faf2de";ctx.lineWidth=4*k;ctx.stroke();ctx.globalAlpha=1;lab(names[i],q[0],q[1]+(i===0?40:-38)*k,a)});
+  /* the plane, pointing where it flies */
+  if(p<1&&n>0){const q=pts[n],q0=pts[Math.max(0,n-2)],an=Math.atan2(q[1]-q0[1],q[0]-q0[0]);ctx.save();ctx.translate(q[0],q[1]);ctx.rotate(an);const s2=k*1.25;
+    ctx.fillStyle="#2a2016";ctx.beginPath();ctx.moveTo(22*s2,0);ctx.lineTo(10*s2,-3*s2);ctx.lineTo(2*s2,-20*s2);ctx.lineTo(-3*s2,-20*s2);ctx.lineTo(1*s2,-3*s2);ctx.lineTo(-12*s2,-3*s2);ctx.lineTo(-17*s2,-10*s2);ctx.lineTo(-20*s2,-10*s2);ctx.lineTo(-17*s2,0);
+    ctx.lineTo(-20*s2,10*s2);ctx.lineTo(-17*s2,10*s2);ctx.lineTo(-12*s2,3*s2);ctx.lineTo(1*s2,3*s2);ctx.lineTo(-3*s2,20*s2);ctx.lineTo(2*s2,20*s2);ctx.lineTo(10*s2,3*s2);ctx.closePath();ctx.fill();ctx.restore()}
+  /* compass rose */
+  const rx=x+w*.86,ry=y+h*.09,rr=30*k;ctx.save();ctx.globalAlpha=.75;ctx.fillStyle="#5a4326";for(let i=0;i<4;i++){ctx.beginPath();const a0=i*Math.PI/2;ctx.moveTo(rx+Math.sin(a0)*rr,ry-Math.cos(a0)*rr);ctx.lineTo(rx+Math.sin(a0+.6)*rr*.25,ry-Math.cos(a0+.6)*rr*.25);ctx.lineTo(rx+Math.sin(a0-.6)*rr*.25,ry-Math.cos(a0-.6)*rr*.25);ctx.closePath();ctx.fill()}
+    ctx.font=`700 ${18*k}px Heebo,sans-serif`;ctx.textAlign="center";ctx.direction="ltr";ctx.fillText("N",rx,ry-rr-10*k);ctx.restore();
+  if(m.km){const a=clamp((lt-(d-1.1))/.4,0,1);if(a>0){ctx.globalAlpha=a;ctx.font=`700 ${30*k}px Heebo,sans-serif`;const tw=ctx.measureText(m.km).width;ctx.fillStyle="rgba(58,42,20,.85)";rrect(ctx,x+w/2-tw/2-20*k,y+h*.9-26*k,tw+40*k,52*k,26*k);ctx.fill();ctx.fillStyle="#faf2de";ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(m.km,x+w/2,y+h*.9);ctx.globalAlpha=1}}}
+function mapThumb(m){const c=document.createElement("canvas");c.width=HZ()?320:180;c.height=HZ()?180:320;drawMap(c.getContext("2d"),0,0,c.width,c.height,9,3.4,m);return c.toDataURL("image/jpeg",.75)}
+/* cover = part of a split screen: fills its part, exactly like in the camera. No zoom, no fades, no colour: the footage as it was shot */
+function drawCell(ctx,c,x,y,w,h,lt,d,k,cover){
+  if(!c||!c.has){ctx.fillStyle="#141714";ctx.fillRect(x,y,w,h);return}
+  if(c.kind==="demo"){drawDemo(ctx,x,y,w,h,c.seed||0,lt,c.em);return}
+  if(c.kind==="map"){drawMap(ctx,x,y,w,h,lt,d,c.map||{});return}
+  const put=cover?coverDraw:fitDraw;
+  if(c.kind==="image"){const im=Player.imgs.get(c.id);if(im)put(ctx,im,im.naturalWidth,im.naturalHeight,x,y,w,h);return}
+  const v=Player.vids.get(c.id);if(v&&v.readyState>=2&&v.videoWidth)put(ctx,v,v.videoWidth,v.videoHeight,x,y,w,h);else{ctx.fillStyle="#111";ctx.fillRect(x,y,w,h)}}
+/* colour filters: only when picked (P.look). Blend modes and not ctx.filter, which Safari may not have */
+const LOOKS={none:"בלי",warm:"חם",cool:"קר",bw:"שחור־לבן",faded:"דהוי"};
+function tint(ctx,W,H,l){const f=(op,col)=>{ctx.globalCompositeOperation=op;ctx.fillStyle=col;ctx.fillRect(0,0,W,H)};ctx.save();
+  if(l==="warm")f("soft-light","rgba(255,165,70,.5)");else if(l==="cool")f("soft-light","rgba(70,140,255,.5)");else if(l==="bw")f("saturation","#808080");else if(l==="faded"){f("saturation","rgba(128,128,128,.4)");f("screen","rgb(38,34,44)")}ctx.restore()}
+function drawShot(ctx,W,H,s,lt,withCap){const k=Math.min(W,H)/720,split=s.lay!=="full",g=split?3*k:0;
+  LAYOF(s.lay).forEach((r,ci)=>drawCell(ctx,s.cells[ci],r[0]*W+g,r[1]*H+g,r[2]*W-2*g,r[3]*H-2*g,lt,s.d,k,split));
+  if(P.look&&LOOKS[P.look]&&P.look!=="none"&&!s.sh.map)tint(ctx,W,H,P.look);
+  if(withCap)caption(ctx,W,H,s,lt)}
+function caption(ctx,W,H,s,lt){const txt=(s.ps.cap||"").trim();if(!txt||s.ps.nocap||P.tstyle==="none")return;const k=Math.min(W,H)/720,big=s.i===0&&!s.sh.map,full=s.lay==="full",onMap=!!s.sh.map;
+  const a=clamp((lt-.25)/.5,0,1)*clamp((s.d-lt)/.25,0,1);if(a<=0)return;
+  const st=P.tstyle||"clean",fo=FONTS[FONT()],size=(big?74:54)*k*fo.k;ctx.save();ctx.font=fo.css(size,false);ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
+  const lines=wrap(ctx,txt,W*.8),lh=size*1.2,cy=s.sh.map?H*.14:P.tpos==="low"?H-(lines.length-1)*lh/2-Math.min(W,H)*(HZ()?.13:.42):full?H*(big?.45:.68):H*.5,y0=cy-(lines.length-1)*lh/2+(1-ease(a))*16*k;
+  ctx.globalAlpha=a;
+  const boxed=!onMap&&(st!=="clean"||!full);
+  if(boxed&&DECO[st]){const mw=Math.max(...lines.map(l=>ctx.measureText(l).width));titleDeco(ctx,st,W/2-mw/2-26*k,y0-lh/2-12*k,mw+52*k,lh*lines.length+24*k,k,ease(a),W)}
+  else if(boxed){const mw=Math.max(...lines.map(l=>ctx.measureText(l).width));ctx.fillStyle=st==="band"?"#e9b768":"rgba(12,14,12,.62)";
+    if(st==="band")ctx.fillRect(0,y0-lh/2-14*k,W,lh*lines.length+28*k);else{rrect(ctx,W/2-mw/2-26*k,y0-lh/2-12*k,mw+52*k,lh*lines.length+24*k,18*k);ctx.fill()}}
+  ctx.shadowColor="rgba(0,0,0,.6)";ctx.shadowBlur=((boxed&&st!=="corners")||onMap?0:22)*k;ctx.fillStyle=onMap?"#2b241a":st==="band"?"#1b160c":"#fff";
+  lines.forEach((l,i)=>ctx.fillText(l,W/2,y0+i*lh));
+  if(big&&st==="clean"){ctx.shadowBlur=0;ctx.fillStyle="#e9b768";const lw=70*k*ease(clamp((lt-.6)/.5,0,1));ctx.fillRect(W/2-lw/2,y0+(lines.length-.5)*lh+18*k,lw,3*k)}
+  ctx.restore()}
+/* title fonts you can pick; k = size correction so they look the same size */
+const FONTS={rubik:{n:"רגיל",k:.95,css:s=>`700 ${s}px Rubik,Heebo,sans-serif`},
+  heebo:{n:"נקי",k:.92,css:s=>`800 ${s}px Heebo,sans-serif`},
+  secular:{n:"בולט",k:.95,css:s=>`400 ${s}px "Secular One",Heebo,sans-serif`},
+  bellefair:{n:"אלגנטי",k:1.08,css:s=>`400 ${s}px Bellefair,Georgia,serif`},
+  karantina:{n:"צר וגבוה",k:1.32,css:s=>`700 ${s}px Karantina,Heebo,sans-serif`},
+  fredoka:{n:"רך",k:.95,css:s=>`600 ${s}px Fredoka,Heebo,sans-serif`},
+  varela:{n:"עגול",k:.92,css:s=>`400 ${s}px "Varela Round",Heebo,sans-serif`},
+  playpen:{n:"שובב",k:.86,css:s=>`700 ${s}px "Playpen Sans Hebrew",Heebo,sans-serif`},
+  dirt:{n:"מאובק",k:.95,css:s=>`400 ${s}px "Rubik Dirt",Heebo,sans-serif`},
+  amatic:{n:"כתב יד",k:1.35,css:s=>`700 ${s}px "Amatic SC",Heebo,sans-serif`}};
+const FONT=()=>FONTS[P&&P.font]?P.font:"rubik";
+const TSTYLES={none:"בלי כתוביות",clean:"על הווידאו",box:"בתוך תיבה",band:"פס צבע",slice:"פלח שקוף",glass:"זכוכית",wslice:"פלח לכל הרוחב",wglass:"זכוכית לכל הרוחב",corners:"פינות מצלמה",frame:"מסגרת כפולה"};
+const DECO={slice:1,glass:1,wslice:1,wglass:1,corners:1,frame:1};
+const TPOS={mid:"באמצע",low:"למטה"};
+/* frosted strip: blur what is already drawn behind the band (works in Safari too, no ctx.filter) */
+let GLC=null;function frost(ctx,y,w,h){const c=ctx.canvas;if(!c||h<2)return;const sw=Math.max(8,Math.round(w/7)),sh=Math.max(4,Math.round(h/7));GLC=GLC||document.createElement("canvas");if(GLC.width!==sw||GLC.height!==sh){GLC.width=sw;GLC.height=sh}
+  const g=GLC.getContext("2d",{willReadFrequently:true});try{g.drawImage(c,0,Math.max(0,y),c.width,Math.min(h,c.height-Math.max(0,y)),0,0,sw,sh)}catch(e){return}boxBlur(GLC,2);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(GLC,0,y,c.width,h);ctx.restore()}
+/* graphics around a title: x,y,w,h = the text box, e = 0..1 entrance */
+function titleDeco(ctx,st,x,y,w,h,k,e,W){ctx.save();ctx.shadowBlur=0;ctx.shadowColor="transparent";const cx=x+w/2,cy=y+h/2;W=W||ctx.canvas.width;
+  if(st==="wslice"){const pad=10*k,Y0=y-pad,HH=h+2*pad,sk=HH*.18;ctx.globalAlpha*=e;ctx.fillStyle="rgba(233,183,104,.38)";ctx.beginPath();ctx.moveTo(0,Y0+sk);ctx.lineTo(W,Y0);ctx.lineTo(W,Y0+HH-sk);ctx.lineTo(0,Y0+HH);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#e9b768";ctx.beginPath();ctx.moveTo(0,Y0+HH);ctx.lineTo(W,Y0+HH-sk);ctx.lineTo(W,Y0+HH-sk+5*k);ctx.lineTo(0,Y0+HH+5*k);ctx.closePath();ctx.fill()}
+  else if(st==="wglass"){const pad=12*k,Y0=Math.round(y-pad),HH=Math.round(h+2*pad);const a0=ctx.globalAlpha;ctx.globalAlpha=a0*e;frost(ctx,Y0,W,HH);
+    ctx.fillStyle="rgba(255,255,255,.13)";ctx.fillRect(0,Y0,W,HH);const g=ctx.createLinearGradient(0,Y0,0,Y0+HH);g.addColorStop(0,"rgba(255,255,255,.20)");g.addColorStop(.55,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(0,0,0,.10)");ctx.fillStyle=g;ctx.fillRect(0,Y0,W,HH);
+    ctx.fillStyle="rgba(255,255,255,.75)";ctx.fillRect(0,Y0,W,1.6*k);ctx.fillStyle="rgba(255,255,255,.30)";ctx.fillRect(0,Y0+HH-1.4*k,W,1.4*k)}
+  else 
+  if(st==="slice"){const sk=h*.32,L=x-30*k,Rr=x+w+30*k;ctx.translate(cx,0);ctx.scale(e,1);ctx.translate(-cx,0);
+    ctx.fillStyle="rgba(233,183,104,.40)";ctx.beginPath();ctx.moveTo(L+sk,y);ctx.lineTo(Rr+sk*.4,y);ctx.lineTo(Rr-sk,y+h);ctx.lineTo(L-sk*.4,y+h);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#e9b768";ctx.beginPath();ctx.moveTo(L-sk*.4,y+h);ctx.lineTo(Rr-sk,y+h);ctx.lineTo(Rr-sk-4*k,y+h+5*k);ctx.lineTo(L-sk*.4-4*k,y+h+5*k);ctx.closePath();ctx.fill()}
+  else if(st==="glass"){ctx.globalAlpha=e;rrect(ctx,x-6*k,y,w+12*k,h,22*k);ctx.fillStyle="rgba(255,255,255,.15)";ctx.fill();
+    const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,"rgba(255,255,255,.22)");g.addColorStop(.5,"rgba(255,255,255,0)");ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="rgba(255,255,255,.6)";ctx.lineWidth=1.6*k;ctx.stroke()}
+  else if(st==="corners"){const o=(1-e)*26*k,L=Math.min(34*k,h*.45),X0=x-10*k-o,Y0=y-6*k-o,X1=x+w+10*k+o,Y1=y+h+6*k+o;ctx.strokeStyle="#e9b768";ctx.lineWidth=5*k;ctx.lineCap="square";ctx.globalAlpha=e;
+    [[X0,Y0,1,1],[X1,Y0,-1,1],[X0,Y1,1,-1],[X1,Y1,-1,-1]].forEach(([px,py,dx,dy])=>{ctx.beginPath();ctx.moveTo(px,py+dy*L);ctx.lineTo(px,py);ctx.lineTo(px+dx*L,py);ctx.stroke()});
+    ctx.fillStyle="#e5574b";ctx.beginPath();ctx.arc(X1-14*k,Y0+16*k,6*k,0,7);ctx.fill()}
+  else if(st==="frame"){ctx.globalAlpha=e;ctx.fillStyle="rgba(10,12,10,.30)";ctx.fillRect(x-8*k,y-4*k,w+16*k,h+8*k);
+    const gw=(w+16*k)*e;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=2*k;ctx.strokeRect(cx-gw/2,y-4*k,gw,h+8*k);
+    ctx.strokeStyle="#e9b768";ctx.lineWidth=2*k;ctx.strokeRect(cx-gw/2+8*k,y+4*k,Math.max(0,gw-16*k),h-8*k);
+    ctx.fillStyle="#e9b768";[[cx,y-4*k],[cx,y+h+4*k]].forEach(([px,py])=>{ctx.beginPath();ctx.moveTo(px,py-7*k);ctx.lineTo(px+7*k,py);ctx.lineTo(px,py+7*k);ctx.lineTo(px-7*k,py);ctx.closePath();ctx.fill()})}
+  ctx.restore()}
+function drawEnd(ctx,W,H,lt,d,end){const k=Math.min(W,H)/720;ctx.save();ctx.fillStyle=`rgba(8,10,8,${.74*ease(clamp(lt/.6,0,1))})`;ctx.fillRect(0,0,W,H);
+  ctx.textAlign="center";ctx.textBaseline="middle";const f=(i)=>clamp((lt-.25-i*.3)/.5,0,1)*clamp((d-lt)/.35+.0001,0,1);
+  const fo=FONTS[FONT()];
+  ctx.direction="rtl";ctx.globalAlpha=f(0);ctx.fillStyle="#fff";ctx.font=fo.css(64*k*fo.k,true);
+  const L=wrap(ctx,end[0]||"",W*.82),est=P.tstyle||"clean";
+  if(DECO[est]&&L.length&&L[0]){const mw=Math.max(...L.map(l=>ctx.measureText(l).width)),hh=L.length*72*k+28*k;ctx.save();ctx.globalAlpha=f(0);titleDeco(ctx,est,W/2-mw/2-30*k,H*.43-hh/2,mw+60*k,hh,k,ease(f(0)),W);ctx.restore();ctx.globalAlpha=f(0);ctx.fillStyle="#fff"}
+  L.forEach((l,i)=>ctx.fillText(l,W/2,H*.43+(i-(L.length-1)/2)*72*k+(1-ease(f(0)))*14*k));
+  const more=!!((end[1]||"").trim()||(end[2]||"").trim()||Player.logo);if(L.length&&more){ctx.fillStyle="#e9b768";ctx.fillRect(W/2-35*k,H*.43+(L.length-1)*36*k+52*k,70*k,3*k)}
+  ctx.globalAlpha=f(1);ctx.fillStyle="#e9b768";ctx.font=`500 ${32*k}px Heebo,sans-serif`;ctx.fillText(end[1]||"",W/2,H*.43+(L.length-1)*36*k+108*k);
+  /* bottom row: logo next to the website */
+  ctx.globalAlpha=f(2);ctx.fillStyle="#fff";ctx.direction="ltr";ctx.font=`700 ${36*k}px Heebo,sans-serif`;
+  const yR=H*.43+(L.length-1)*36*k+((end[1]||"").trim()?170:112)*k,url=end[2]||"",uw=url?ctx.measureText(url).width:0,lg=Player.logo;
+  if(lg&&lg.naturalWidth){const lh=72*k,lw=Math.min(220*k,lh*lg.naturalWidth/lg.naturalHeight),gap=url?22*k:0,tot=lw+gap+uw,x0=W/2-tot/2;
+    ctx.drawImage(lg,x0,yR-lh/2,lw,lh);ctx.textAlign="left";if(url)ctx.fillText(url,x0+lw+gap,yR)}
+  else ctx.fillText(url,W/2,yR);
+  credit(ctx,W,H,f(2));
+  ctx.restore()}
+/* the CC BY songs need their credit inside the video. Without an end card it is written small on the last seconds */
+function credit(ctx,W,H,a){const tr=TRACKS[P.music];if(!tr||a<=0)return;const k=Math.min(W,H)/720;ctx.save();ctx.globalAlpha=a*.75;ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#dfe3dc";ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=4*k;ctx.font=`400 ${Math.max(11,14*k)}px Heebo,sans-serif`;
+  ctx.fillText(`Music: "${tr.en}" by Kevin MacLeod (incompetech.com) · CC BY 4.0`,W/2,H-40*k,W*.92);ctx.restore()}
+/* small live preview of the title look on the template page: the shot being edited, or the first one with a title; a drawn sample if nothing is shot yet */
+async function pjPreview(si){const cv=$("#pjPrev");if(!cv||!P)return;const hz=HZ(),W=hz?640:360,H=hz?360:640;if(cv.width!==W){cv.width=W;cv.height=H}
+  const ok=i=>!!P.shots[i]&&(P.shots[i].cap||"").trim()&&!P.shots[i].nocap&&!SD(i).map;if(si==null||!ok(si))si=P.shots.findIndex((p,i)=>ok(i));
+  const ps0=si>=0?P.shots[si]:{cap:"כתובית לדוגמה",cells:[]},sh=si>=0?SD(si):{lay:"full",d:3},real=ps0.cells.some(c=>c.has&&c.kind!=="demo");
+  const ps=real?ps0:{...ps0,cells:[{has:true,kind:"demo",seed:(si>=0?si:0)*3,em:sh.em||(sh.cells&&sh.cells[0][2])}]},live=ps.cells.filter(c=>c.has),seg={kind:"shot",i:Math.max(0,si),sh:real?sh:{...sh,lay:"full",map:false},ps,cells:live,lay:real?liveLay(sh,ps,live.length):"full",t0:0,d:Math.max(2.4,shotD(sh,ps0))};
+  const n=(pjPreview.n=(pjPreview.n||0)+1);await fontsReady;if(real)try{await Player.prep([seg])}catch(e){}if(n!==pjPreview.n)return;drawFrame(cv.getContext("2d"),W,H,[seg],1.4)}
+function drawFrame(ctx,W,H,S,t){ctx.globalAlpha=1;ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);if(!S.length)return;
+  const T=totalOf(S),i=segAt(S,t),s=S[i];
+  if(s.kind==="shot")drawShot(ctx,W,H,s,t-s.t0,true);
+  else{const L=S[i-1];if(L)drawShot(ctx,W,H,L,t-L.t0,false);drawEnd(ctx,W,H,t-s.t0,s.d,P.end)}
+  if(P.noend&&T-t<3)credit(ctx,W,H,clamp((t-T+3)/.3,0,1));
+  /* cuts only: no fade on the footage, just on the end card */
+  const fade=s.kind==="end"?clamp((T-t)/.5,0,1):1;if(fade<1){ctx.fillStyle=`rgba(0,0,0,${1-fade})`;ctx.fillRect(0,0,W,H)}}
+
+/* ============ SOUND ============ */
+let AC=null;function audioCtx(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();return AC}
+function unlockAudio(){try{const a=audioCtx();if(a.state!=="running")a.resume()}catch(e){}}
+const auds=new Map();
+async function audioOf(c){if(!c||!c.has||c.kind!=="video")return null;if(auds.has(c.id))return auds.get(c.id);
+  const b=await getClip(c.id);let buf=null;if(b){try{const ab=await b.arrayBuffer();buf=await new Promise((res,rej)=>{const p=audioCtx().decodeAudioData(ab,res,rej);p&&p.then&&p.catch(()=>{})})}catch(e){buf=null}}
+  auds.set(c.id,buf);return buf}
+/* loudness of the part of a clip we use (RMS dB of 50ms windows, quiet windows ignored, like LUFS gating) */
+function loudOf(buf,t0,len){const sr=buf.sampleRate,a=Math.max(0,Math.floor(t0*sr)),b=Math.min(buf.length,Math.floor((t0+len)*sr)),n=Math.floor(sr*.05),ch=[];for(let i=0;i<buf.numberOfChannels;i++)ch.push(buf.getChannelData(i));
+  const W=[];for(let x=a;x+n<=b;x+=n){let q=0;for(const d of ch)for(let i=x;i<x+n;i++)q+=d[i]*d[i];W.push(q/(n*ch.length))}if(!W.length)return -99;
+  const abs=W.filter(v=>v>1e-7);if(!abs.length)return -99;const m1=abs.reduce((p,v)=>p+v,0)/abs.length,th=m1/10,g=abs.filter(v=>v>=th);return 10*Math.log10(g.reduce((p,v)=>p+v,0)/g.length)}
+/* field sound is brought up to the same level in every shot (iPhone mic without call processing records quietly) */
+const FIELD_DB=-19,FIELD_MAX=16;
+const LGAIN=new Map();function fieldGain(buf,c,s){const k=c.id+"|"+(c.off||0)+"|"+s.d+"|"+(c.rate||1);if(!LGAIN.has(k)){const db=loudOf(buf,c.off||0,s.d*(c.rate||1));LGAIN.set(k,db<-80?1:clamp(Math.pow(10,(FIELD_DB-db)/20),.35,FIELD_MAX))}return LGAIN.get(k)}
+const mid=m=>440*Math.pow(2,(m-69)/12);
+function voice(oc,out,type,f,t,dur,lvl,att,rel,det,lp){const o=oc.createOscillator();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;const g=oc.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+att);g.gain.setValueAtTime(lvl,Math.max(t+att,t+dur-rel));g.gain.linearRampToValueAtTime(0,t+dur);
+  let n=o;if(lp){const fl=oc.createBiquadFilter();fl.type="lowpass";fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05)}
+function pluck(oc,out,f,t,lvl,type,len){const o=oc.createOscillator();o.type=type||"triangle";o.frequency.value=f;const g=oc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+(len||1.4));o.connect(g);g.connect(out);o.start(t);o.stop(t+(len||1.4)+.05)}
+/* upbeat tracks by Kevin MacLeod (incompetech.com), CC BY 4.0: the credit goes on the end card, inside the video.
+   Each file is the first 60 s with a 3 s fade, -16 LUFS. */
+const TRACKS={t1:{n:"קליל",en:"Carefree"},t2:{n:"יום שמח",en:"Life of Riley"},t3:{n:"תופים",en:"Pamgaea"},t4:{n:"השראה",en:"Inspired"},t5:{n:"קצבי",en:"Wallpaper"},t6:{n:"בדרך",en:"Daily Beetle"}};
+const musAB=new Map();
+async function musBytes(k){if(musAB.has(k))return musAB.get(k);let ab=null;
+  if(TRACKS[k]){const r=await fetch("music/"+k+".mp3");if(r.ok)ab=await r.arrayBuffer()}
+  else if(k==="mine"&&P){const b=await getClip("mus-"+P.pid);if(b)ab=await b.arrayBuffer()}
+  if(ab&&k!=="mine")musAB.set(k,ab);return ab}
+async function musBuf(oc){try{const ab=await musBytes(P.music);if(!ab)return null;return await new Promise((res,rej)=>{const p=oc.decodeAudioData(ab.slice(0),res,rej);if(p&&p.then)p.then(res,rej)})}catch(e){console.error("music",e);return null}}
+let prevA=null;async function previewMusic(k){try{if(prevA){prevA.pause();prevA=null}let u=null;
+  if(TRACKS[k])u="music/"+k+".mp3";else if(k==="mine"){const b=await getClip("mus-"+P.pid);if(b)u=URL.createObjectURL(b)}
+  if(!u)return;const a=new Audio(u);prevA=a;a.volume=.8;await a.play();setTimeout(()=>{if(prevA===a){a.pause();prevA=null}},9000)}catch(e){}}
+/* two original tunes, written for the app: no rights issues on Instagram */
+const MUSIC={
+  open(oc,T,out){const CH=[[62,66,69,50],[61,64,69,45],[59,62,66,47],[59,62,67,43]],bar=3;
+    for(let i=0,t=0;t<T;i++,t+=bar){const c=CH[i%4],dur=Math.min(bar+1.2,T-t+.6);
+      c.slice(0,3).forEach(m=>{voice(oc,out,"sawtooth",mid(m),t,dur,.016,1,1.1,-8,1100);voice(oc,out,"sawtooth",mid(m),t,dur,.016,1,1.1,8,1100)});
+      voice(oc,out,"sine",mid(c[3]),t,dur,.11,.4,1,0,0);
+      if(i>=1)for(let j=0;j<8;j++){const tt=t+j*.375;if(tt<T-1)pluck(oc,out,mid([c[0],c[1],c[2],c[1]+12,c[0]+12,c[2],c[1],c[2]+12][j]),tt,.045)}}},
+  morning(oc,T,out){const CH=[[62,69,74],[59,66,71],[55,62,69],[57,64,69]],sc=[74,76,78,81,83,86,88];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    for(let i=0,t=0;t<T;i++,t+=3.2){const c=CH[i%4],dur=Math.min(4.2,T-t+.6);c.forEach(m=>voice(oc,out,"sine",mid(m),t,dur,.035,1.2,1.2,0,0))}
+    for(let t=.6;t<T-1.2;t+=.8){if(rnd()<.72){const m=sc[Math.floor(rnd()*sc.length)];pluck(oc,out,mid(m),t,.07,"sine",1.8);pluck(oc,out,mid(m+12),t,.012,"triangle",.6)}}}};
+/* ---- sound effects: made inside the app (no recordings, no rights issues). One effect per shot, under the field sound. ---- */
+const SFX_LIST=[["","בלי"],["steps","צעדים"],["rain","גשם"],["thunder","ברק ורעם"],["coffee","קפה רותח"],["birds","ציפורים"],["forest","הליכה ביער"],["waves","גלים"],["wind","רוח"]];
+function noiseBuf(oc){if(oc._nb)return oc._nb;const n=oc.sampleRate*2,b=oc.createBuffer(1,n,oc.sampleRate),d=b.getChannelData(0);let br=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;d[i]=w}oc._nb=b;return b}
+function nz(oc,out,t,dur,type,f,q,lvl,att,rel){const s=oc.createBufferSource();s.buffer=noiseBuf(oc);s.loop=true;const fl=oc.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||.7;const g=oc.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+(att||.005));g.gain.setValueAtTime(lvl,Math.max(t+(att||.005),t+dur-(rel||.05)));g.gain.linearRampToValueAtTime(0,t+dur);
+  s.connect(fl);fl.connect(g);g.connect(out);s.start(t,Math.random()*1.5);s.stop(t+dur+.05);return{fl,g}}
+function hit(oc,out,t,f,lvl,len,type){const s=oc.createBufferSource();s.buffer=noiseBuf(oc);const fl=oc.createBiquadFilter();fl.type=type||"bandpass";fl.frequency.value=f;fl.Q.value=1.2;const g=oc.createGain();
+  g.gain.setValueAtTime(lvl,t);g.gain.exponentialRampToValueAtTime(.0005,t+len);s.connect(fl);fl.connect(g);g.connect(out);s.start(t,Math.random()*1.5);s.stop(t+len+.02)}
+function chirp(oc,out,t,f0,f1,len,lvl){const o=oc.createOscillator();o.type="sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len);const g=oc.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+len*.2);g.gain.linearRampToValueAtTime(0,t+len);o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.02)}
+const R01=()=>Math.random();
+const SFX={
+  steps(oc,o,t,d,soft){for(let x=t+.15,i=0;x<t+d-.1;x+=.52+R01()*.06,i++){const l=(i%2?.5:.65)*(soft?.5:1);hit(oc,o,x,220,l*.9,.09,"lowpass");for(let j=0;j<7;j++)hit(oc,o,x+j*.012+R01()*.02,2200+R01()*2500,l*.35,.05)}},
+  rain(oc,o,t,d){nz(oc,o,t,d,"highpass",2500,.5,.22,.4,.4);nz(oc,o,t,d,"lowpass",600,.5,.12,.4,.4);for(let x=t;x<t+d;x+=.01+R01()*.03)hit(oc,o,x,2000+R01()*5000,.08+R01()*.15,.02,"bandpass")},
+  thunder(oc,o,t,d){const c=t+.2;hit(oc,o,c,4000,.9,.25,"highpass");hit(oc,o,c+.02,900,.7,.4,"bandpass");const r=nz(oc,o,c+.05,Math.max(1,d-.25),"lowpass",160,.8,1,.3,1.6);r.fl.frequency.setValueAtTime(400,c);r.fl.frequency.exponentialRampToValueAtTime(90,c+d*.8);for(let j=0;j<5;j++)hit(oc,o,c+.3+R01()*Math.min(2,d-.5),120,.5,.6,"lowpass")},
+  coffee(oc,o,t,d){nz(oc,o,t,d,"bandpass",3500,.6,.08,.3,.3);nz(oc,o,t,d,"lowpass",250,.7,.15,.3,.3);for(let x=t;x<t+d-.1;x+=.015+R01()*.05){const f=250+R01()*700;chirp(oc,o,x,f,f*1.8,.03+R01()*.03,.15+R01()*.15)}},
+  birds(oc,o,t,d){for(let x=t+.1;x<t+d-.3;x+=.25+R01()*.6){const f=2600+R01()*2400,n=2+Math.floor(R01()*4);for(let j=0;j<n;j++)chirp(oc,o,x+j*.09,f*(1+R01()*.15),f*(.7+R01()*.6),.06+R01()*.04,.1+R01()*.08)}},
+  forest(oc,o,t,d){SFX.wind(oc,o,t,d,.45);SFX.steps(oc,o,t,d,true);for(let x=t+.4;x<t+d-.4;x+=.9+R01()*1.2){const f=3000+R01()*1500;chirp(oc,o,x,f,f*1.3,.08,.07);chirp(oc,o,x+.12,f*1.2,f*.8,.08,.06)}},
+  waves(oc,o,t,d){for(let x=t-.5,i=0;x<t+d;x+=3.2,i++){const s0=Math.max(t,x),len=Math.min(t+d,x+3.6)-s0;if(len<.3)continue;const w=nz(oc,o,s0,len,"lowpass",500,.6,.9,len*.55,len*.4);w.fl.frequency.setValueAtTime(350,s0);w.fl.frequency.linearRampToValueAtTime(1600,s0+len*.55);w.fl.frequency.linearRampToValueAtTime(400,s0+len);nz(oc,o,s0+len*.45,len*.55,"highpass",3000,.5,.15,.1,len*.4)}},
+  wind(oc,o,t,d,lv){const a=nz(oc,o,t,d,"bandpass",500,2.5,.8*(lv||1),.6,.8);for(let x=t,i=0;x<t+d;x+=.8,i++){a.fl.frequency.linearRampToValueAtTime(300+R01()*700,Math.min(t+d,x+.8))}nz(oc,o,t,d,"lowpass",200,.7,.35*(lv||1),.6,.8)}
+};
+/* measured loudness of each effect at gain .7 (RMS dB), so every effect plays at the same level; then low / medium / high */
+const SFX_RMS={birds:-31.9,coffee:-22.5,forest:-35,rain:-21.7,steps:-41.8,thunder:-26.9,waves:-22.3,wind:-28.2};
+const SFX_LV={low:-38,mid:-31,high:-25};
+const sfxGain=(k,mus)=>.7*Math.pow(10,((SFX_LV[(P&&P.sfxLv)||"mid"]-(mus?2:0))-(SFX_RMS[k]||-30))/20);
+function limiter(oc){const l=oc.createDynamicsCompressor();l.threshold.value=-6;l.knee.value=0;l.ratio.value=20;l.attack.value=.002;l.release.value=.15;return l}
+async function previewSfx(k){if(!SFX[k])return;unlockAudio();try{const sr=48000,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new OC(2,sr*3,sr),g=oc.createGain();g.gain.value=sfxGain(k,false);const lim=limiter(oc);g.connect(lim);lim.connect(oc.destination);SFX[k](oc,g,0,3);
+  const buf=await new Promise((res,rej)=>{const pr=oc.startRendering();if(pr&&pr.then)pr.then(res,rej);else oc.oncomplete=e=>res(e.renderedBuffer)});const ac=audioCtx();await ac.resume();const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.start()}catch(e){}}
+/* is the sound of this shot in the video? per shot (ps.snd "on"/"off"), else the general switch; voice shots are on unless turned off */
+const sndOn=(ps,sh)=>ps.snd?ps.snd==="on":(VOICE(sh)||P.field!==false);
+async function renderAudio(S,T){const sr=48000,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(2,Math.ceil(sr*(T+.4)),sr);
+  const hasMus=P.music&&P.music!=="none"&&(MUSIC[P.music]||TRACKS[P.music]||P.music==="mine");
+  const fieldBus=limiter(oc);fieldBus.threshold.value=-3;fieldBus.connect(oc.destination);
+  for(const s of S){if(s.kind!=="shot"||!sndOn(s.ps,s.sh))continue;const c=s.ps.cells.find(x=>x.has&&x.kind==="video");const buf=await audioOf(c);if(!buf)continue;
+    const src=oc.createBufferSource();src.buffer=buf;const rate=c.rate||1;src.playbackRate.value=rate;const g=oc.createGain(),lv=fieldGain(buf,c,s)*(VOICE(s.sh)?1.1:hasMus?.55:1),e=s.t0+s.d;
+    /* each shot's sound starts a little early and ends a little late, with soft fades: the shots overlap instead of leaving a gap */
+    const pre=Math.min(.08,s.t0,(c.off||0)/rate),a0=s.t0-pre,post=.12;
+    g.gain.setValueAtTime(0,a0);g.gain.linearRampToValueAtTime(lv,s.t0+.08);g.gain.setValueAtTime(lv,Math.max(s.t0+.08,e-.04));g.gain.linearRampToValueAtTime(0,e+post);
+    g.connect(fieldBus);src.connect(g);try{src.start(a0,Math.max(0,(c.off||0)-pre*rate),(s.d+pre+post)*rate)}catch(e){}}
+  const sfxBus=limiter(oc);sfxBus.connect(oc.destination);
+  for(const s of S){if(s.kind!=="shot"||!s.ps.sfx||!SFX[s.ps.sfx])continue;const g=oc.createGain(),e=s.t0+s.d,lv=sfxGain(s.ps.sfx,hasMus)*(VOICE(s.sh)?.35:1);
+    g.gain.setValueAtTime(0,s.t0);g.gain.linearRampToValueAtTime(lv,s.t0+.08);g.gain.setValueAtTime(lv,e-.15);g.gain.linearRampToValueAtTime(0,e);g.connect(sfxBus);try{SFX[s.ps.sfx](oc,g,s.t0,s.d)}catch(err){console.error(err)}}
+  if(hasMus){const m=oc.createGain();m.gain.setValueAtTime(0,0);m.gain.linearRampToValueAtTime(.9,.8);for(const s of S){if(s.kind!=="shot"||!VOICE(s.sh))continue;const a=Math.max(.85,s.t0-.25),b=s.t0+s.d;m.gain.setValueAtTime(.9,a);m.gain.linearRampToValueAtTime(.22,s.t0+.1);m.gain.setValueAtTime(.22,b-.1);m.gain.linearRampToValueAtTime(.9,b+.35)}m.gain.setValueAtTime(.9,Math.max(.9,T-2.2));m.gain.linearRampToValueAtTime(0,T);m.connect(oc.destination);if(MUSIC[P.music])MUSIC[P.music](oc,T,m);else{const b=await musBuf(oc);if(b){const lv=oc.createGain();lv.gain.value=P.music==="mine"?.7:.8;const src=oc.createBufferSource();src.buffer=b;src.loop=b.duration<T;src.connect(lv);lv.connect(m);src.start(0)}}}
+  return await new Promise((res,rej)=>{const pr=oc.startRendering();if(pr&&pr.then)pr.then(res,rej);else oc.oncomplete=e=>res(e.renderedBuffer)})}
+
+/* ============ PLAYER ============ */
+const Player={vids:new Map(),imgs:new Map(),run:null,
+  vid(id){let v=this.vids.get(id);if(!v){v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";this.vids.set(id,v)}return v},
+  async prep(S){if(S.some(s=>s.kind==="shot"&&s.ps.cells.some(c=>c.map&&c.map.st==="flight")))await loadWorld();for(const s of S){if(s.kind!=="shot")continue;for(const c of s.ps.cells){if(!c.has)continue;
+      if(c.kind==="image"){if(!this.imgs.has(c.id)){const u=await clipURL(c.id);if(u)try{this.imgs.set(c.id,await loadImg(u))}catch(e){}}continue}
+      if(c.kind!=="video")continue;const u=await clipURL(c.id);if(!u)continue;const v=this.vid(c.id);if(v.dataset.u!==u){v.src=u;v.dataset.u=u}await meta(v);
+      const dur=c.dur||5;if(trimLen(c)){c.off=c.tin}else c.off=dur-s.d>.6?.3:0;c.rate=1;v.playbackRate=c.rate;await seek(v,c.off)}}},
+  stop(){if(this.run)this.run.stop()},
+  async play({record=null,cv,onTime,from=0}={}){
+    this.stop();await fontsReady;const S=segs(P),T=totalOf(S);if(!S.length)return{done:false};
+    await this.prep(S);const ac=audioCtx();try{await ac.resume()}catch(e){}
+    const buf=await renderAudio(S,T);const W=cv.width,H=cv.height,ctx=cv.getContext("2d");
+    const master=ac.createGain();master.connect(ac.destination);
+    let rec=null,chunks=[],mime="";
+    from=record?0:clamp(from,0,Math.max(0,T-.2));drawFrame(ctx,W,H,S,from);
+    if(record){const dest=ac.createMediaStreamDestination();master.connect(dest);const vs=cv.captureStream(30);const ms=new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()]);
+      mime=pickMime(true);rec=new MediaRecorder(ms,mime?{mimeType:mime,videoBitsPerSecond:record.bps,audioBitsPerSecond:160000}:{});rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)}}
+    const t0=ac.currentTime+.35;const src=ac.createBufferSource();src.buffer=buf;src.connect(master);src.start(t0,from);
+    if(rec)rec.start(1000);
+    let cur=-1,stopped=false,id=0,playing=[];
+    return new Promise(res=>{
+      const end=done=>{if(stopped)return;stopped=true;cancelAnimationFrame(id);playing.forEach(v=>v.pause());try{src.stop()}catch(e){}setTimeout(()=>{try{master.disconnect()}catch(e){}},200);this.run=null;
+        if(rec){rec.onstop=()=>res({done,blob:done?new Blob(chunks,{type:(rec.mimeType||mime||"video/webm").split(";")[0]}):null});setTimeout(()=>{if(rec.state!=="inactive")rec.stop()},done?300:0)}else res({done})};
+      this.run={stop:()=>end(false)};
+      const loop=()=>{if(stopped)return;const t=ac.currentTime-t0+from;
+        if(t>=T){drawFrame(ctx,W,H,S,T-.001);onTime&&onTime(T,T);end(true);return}
+        if(t<from){drawFrame(ctx,W,H,S,from);id=requestAnimationFrame(loop);return}
+        const i=segAt(S,t),s=S[i];
+        if(i!==cur){cur=i;if(s.kind==="shot"){playing.forEach(v=>v.pause());playing=[];
+            const into=t-s.t0;for(const c of s.ps.cells){if(c.has&&c.kind==="video"){const v=this.vids.get(c.id);if(v){v.playbackRate=c.rate||1;if(into>.12)try{v.currentTime=(c.off||0)+into*(c.rate||1)}catch(e){}v.play().catch(()=>{});playing.push(v)}}}}else playing.forEach(v=>v.pause())}
+        drawFrame(ctx,W,H,S,t);onTime&&onTime(t,T);id=requestAnimationFrame(loop)};
+      id=requestAnimationFrame(loop)})}
+};
+
+/* ============ VIEWS ============ */
+let view="home";
+const MINI={
+work:`<rect width="100" height="125" fill="url(#g)"/><rect x="14" y="14" width="44" height="50" rx="2" fill="#f7e3b4"/><path d="M14 46 h8 v-12 h7 v8 h6 v-16 h9 v12 h6 v-6 h8 V64 H14Z" fill="#3f5766"/><path d="M36 14 V64 M14 38 H58" stroke="#22323b" stroke-width="2"/><rect y="92" width="100" height="33" fill="#22323b"/><path d="M34 62 h40 a3 3 0 0 1 3 3 v25 H31 V65 a3 3 0 0 1 3 -3z" fill="#132026"/><rect x="35" y="66" width="38" height="21" fill="#e9b768"/><path d="M26 90 h56 l3 5 H23z" fill="#dfe6ea"/><path d="M10 78 h14 v12 a4 4 0 0 1 -4 4 h-6 a4 4 0 0 1 -4 -4z" fill="#fff6ec"/><path d="M24 81 q6 0 6 4 t-6 4" stroke="#fff6ec" stroke-width="2" fill="none"/><path d="M14 74 q-3 -4 0 -7 M19 74 q-3 -4 0 -7" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/>`,
+home:`<rect width="100" height="125" fill="url(#g)"/><path d="M50 18 L92 54 V112 H8 V54Z" fill="#3b2a1c"/><path d="M50 10 L98 52 L92 58 L50 22 L8 58 L2 52Z" fill="#241810"/><rect x="20" y="62" width="26" height="26" rx="1.5" fill="#ffe2a0"/><path d="M33 62 V88 M20 75 H46" stroke="#3b2a1c" stroke-width="2"/><rect x="58" y="66" width="22" height="46" rx="1.5" fill="#8a5a34"/><circle cx="75" cy="90" r="1.6" fill="#ffe2a0"/><rect y="112" width="100" height="13" fill="#241810"/><path d="M24 88 q0 -8 6 -8 l1 -4 2 3 h3 l2 -3 1 4 q4 2 3 8z" fill="#241810"/>`,
+solo:`<rect width="100" height="125" fill="url(#g)"/><circle cx="70" cy="34" r="12" fill="#fff0cf"/><path d="M0 82 V52 h12 V40 h14 v18 h10 V46 h12 v22 h14 V56 h14 v12 h10 V50 h14 V82Z" fill="#6d5690"/><rect y="82" width="100" height="43" fill="#33274a"/><path d="M0 96 H100" stroke="#fff0cf" stroke-width="1.4" stroke-dasharray="8 6" opacity=".5"/><g fill="#1a1326"><circle cx="42" cy="66" r="5"/><path d="M36 73 h12 l3 20 h-4 l2 22 h-5 l-2 -18 l-3 18 h-5 l2 -22 h-3z"/></g><path d="M44 115 L86 122 L80 125 H38Z" fill="#1a1326" opacity=".45"/>`,
+kids:`<rect width="100" height="125" fill="url(#g)"/><circle cx="20" cy="24" r="9" fill="#fff1d6"/><path d="M0 92 Q50 78 100 92 V125 H0Z" fill="#6a3b35"/><path d="M66 18 q10 0 10 12 q0 9 -8 14 q-10 -4 -11 -14 q0 -12 9 -12z" fill="#e5574b"/><path d="M67 44 q4 16 -8 26" stroke="#3a1f1c" stroke-width="1.2" fill="none"/><g fill="#2e1815"><circle cx="54" cy="68" r="5.5"/><path d="M48 75 h12 l2 16 h-4 l1 14 h-4 l-2 -11 l-2 11 h-4 l1 -14 h-3z"/><path d="M59 76 l3 -7" stroke="#2e1815" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="78" r="4.6"/><path d="M25 84 h10 l5 10 h-5 l6 10 l-4 2 l-8 -10 l-5 10 l-4 -2 l5 -11z"/></g>`,
+fatherson:`<rect width="100" height="125" fill="url(#g)"/><circle cx="68" cy="30" r="10" fill="#fff6d8"/><path d="M0 66 L22 46 L42 60 L66 38 L100 62 V125 H0Z" fill="#5b7c66"/><path d="M0 92 Q40 78 100 90 V125 H0Z" fill="#2c4636"/><path d="M36 125 Q42 104 54 96 Q62 90 60 84 L64 84 Q68 92 62 100 Q56 110 62 125Z" fill="#d9c59a"/><g fill="#16241c"><circle cx="42" cy="58" r="5"/><path d="M36 65 h12 l2 20 h-4 l1 20 h-5 v-18 h-1 l-1 18 h-5 l1 -20 h-2z"/><rect x="33" y="67" width="7" height="13" rx="2" fill="#a0552f"/><circle cx="60" cy="74" r="4"/><path d="M55 80 h10 l1 12 h-3 v13 h-3 v-11 h-1 v11 h-3 v-13 h-2z"/><rect x="61" y="81" width="5" height="8" rx="1.6" fill="#e9b768"/></g><path d="M48 76 L55 84" stroke="#16241c" stroke-width="2.4" stroke-linecap="round"/>`,
+movie:`<rect width="100" height="125" fill="#1a1014"/><path d="M50 4 L18 30 H82Z" fill="#fff" opacity=".07"/><rect x="12" y="18" width="76" height="42" rx="2" fill="url(#g)"/><circle cx="62" cy="34" r="6" fill="#fff0cf"/><path d="M12 60 V50 L30 38 L46 52 L60 44 L88 56 V60Z" fill="#3a1a20"/><g fill="#5b2429"><rect x="6" y="84" width="20" height="18" rx="5"/><rect x="30" y="84" width="20" height="18" rx="5"/><rect x="54" y="84" width="20" height="18" rx="5"/><rect x="78" y="84" width="20" height="18" rx="5"/></g><circle cx="40" cy="80" r="6" fill="#0c0709"/><circle cx="62" cy="80" r="6" fill="#0c0709"/><path d="M0 104 H100 V125 H0Z" fill="#3a1a20"/><path d="M42 98 h20 l-3 25 h-14z" fill="#fff6ec"/><path d="M47 98 l1.5 25 h3 V98z M56 98 l-.6 25 h2.6 l2 -25z" fill="#e5574b"/><g fill="#ffe2a0"><circle cx="45" cy="95" r="4"/><circle cx="52" cy="92" r="4.6"/><circle cx="59" cy="95" r="4"/></g>`,
+morning:`<rect width="100" height="125" fill="url(#g)"/><circle cx="50" cy="66" r="17" fill="#fff3cf"/><g stroke="#fff3cf" stroke-width="2.4" stroke-linecap="round" opacity=".8"><path d="M50 40 V30 M31 48 L24 41 M69 48 L76 41 M23 64 H13 M77 64 H87"/></g><path d="M0 70 H20 V58 h10 v12 h10 V62 h14 v8 h12 V52 h12 v18 H100 V125 H0Z" fill="#6b4a2b"/><rect x="6" y="8" width="88" height="90" fill="none" stroke="#2b1c10" stroke-width="5"/><path d="M50 8 V98" stroke="#2b1c10" stroke-width="3"/><rect y="98" width="100" height="27" fill="#2b1c10"/><path d="M60 84 h18 v14 a5 5 0 0 1 -5 5 h-8 a5 5 0 0 1 -5 -5z" fill="#fff6ec"/><path d="M78 87 q7 0 7 5 t-7 5" stroke="#fff6ec" stroke-width="2.4" fill="none"/><path d="M65 80 q-3 -5 0 -9 M72 80 q-3 -5 0 -9" stroke="#fff" stroke-width="1.8" fill="none" opacity=".85"/>`,
+friends:`<rect width="100" height="125" fill="url(#g)"/><path d="M0 16 Q25 30 50 18 T100 18" stroke="#2a2746" stroke-width="1.4" fill="none"/><g fill="#ffe2a0"><circle cx="14" cy="23" r="3"/><circle cx="32" cy="26" r="3"/><circle cx="50" cy="20" r="3"/><circle cx="68" cy="16" r="3"/><circle cx="86" cy="18" r="3"/></g><g fill="#2a2746"><circle cx="18" cy="60" r="8"/><path d="M6 96 q0 -24 12 -24 t12 24z"/><circle cx="40" cy="54" r="8"/><path d="M28 96 q0 -30 12 -30 t12 30z"/><circle cx="62" cy="56" r="8"/><path d="M50 96 q0 -28 12 -28 t12 28z"/><circle cx="83" cy="61" r="8"/><path d="M71 96 q0 -23 12 -23 t12 23z"/></g><rect y="94" width="100" height="31" fill="#6b4a3a"/><path d="M42 78 l8 2 l-2 12 l-8 -2z M60 80 l-8 2 l2 12 l8 -2z" fill="#f3c57d"/><ellipse cx="22" cy="106" rx="13" ry="4" fill="#fff6ec"/><ellipse cx="76" cy="108" rx="13" ry="4" fill="#fff6ec"/>`};
+function miniFrame(t){const c=t.color;
+  return `<div class="mini"><svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><defs><linearGradient id="g-${t.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}55"/></linearGradient></defs>${(MINI[t.id]||MINI.during).replaceAll("url(#g)",`url(#g-${t.id})`)}</svg></div>`}
+/* the trips you can go back to: named ones, and unnamed ones that already have a real shot. Newest first. */
+const tripList=()=>Object.values(PR).filter(p=>p.info||realShots(p)).sort((a,b)=>(b.at||0)-(a.at||0));
+const tripThumb=p=>(p.shots.flatMap(s=>s.cells).find(c=>c.has&&c.thumb&&c.kind!=="demo")||p.shots.flatMap(s=>s.cells).find(c=>c.has&&c.thumb)||{}).thumb;
+const tripDone=p=>p.shots.filter(s=>s.cells.every(c=>c.has)).length;
+function offPage(v){view=v;P=null;$("#dock").hidden=true;document.body.classList.remove("hz");document.body.classList.toggle("atgate",v==="home");setTimeout(rememberSpot,0)}
+const BACK=`<button class="back" data-gate>→ חזרה</button>`;
+function bindGate(){document.querySelectorAll("[data-gate]").forEach(b=>b.onclick=renderHome)}
+/* gate: continue a trip, or a new trip */
+function renderHome(){offPage("home");const l=tripList(),n=l.length,x=l[0],th=x&&tripThumb(x),h=Math.ceil(TEMPLATES.length/2);
+  $("#view").innerHTML=`<section class="gate"><div class="reel" aria-hidden="true">${[TEMPLATES.slice(0,h),TEMPLATES.slice(h)].map(r=>`<div class="strip">${[...r,...r].map(t=>`<div class="fr">${miniFrame(t)}</div>`).join("")}</div>`).join("")}</div>
+    <div class="gatein"><div class="lockup"><h1 class="mark">DAY<b>LAB</b></h1><div class="soon">LET&#39;S REEL</div></div>
+      <p class="gtag">מצלמים את היום, <em>יוצאים עם סרטון</em></p>
+      <div class="doors">
+        ${n?`<button class="door main" id="goCont"><span class="dic${th?" pic":""}" ${th?`style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(${th})"`:""}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dtx"><b>המשך סרטון</b><small>${n===1?esc(tripName(x)+(x.info?"":" · בלי שם"))+"\nצולמו "+tripDone(x)+" מתוך "+x.shots.length+" שוטים":n+" סרטונים מחכים לכם"}</small></span></button>`:""}
+        <button class="door${n?"":" main"}" id="goNew"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="dtx"><b>סרטון חדש</b><small>בוחרים תבנית ומתחילים לצלם</small></span></button>
+        ${n===1?'<button class="gatelink" id="goAll">שינוי שם או מחיקה</button>':""}
+      </div>
+      <footer class="sig"><span class="gz">G.Z <span class="a">a</span>LAB</span><span class="line">APPS BY GAL ZIV MOTION LAB · v${VERSION}</span><span class="cr">© כל הזכויות שמורות</span></footer></div></section>`;
+  const c=$("#goCont");if(c)c.onclick=()=>{const l=tripList();if(l.length===1)openProj(l[0].pid);else renderTrips()};
+  $("#goNew").onclick=renderTpls;const a=$("#goAll");if(a)a.onclick=renderTrips;
+  scrollTo(0,0)}
+/* new trip: pick a template */
+function renderTpls(){offPage("tpls");
+  $("#view").innerHTML=`${BACK}<h1 class="ptitle">סרטון חדש</h1>
+    <p class="small" style="color:var(--dim);font-size:15px;margin:6px 4px 0">בוחרים תבנית, מצלמים כל שוט עד 15 שניות לפי הרשימה, ומקבלים סרטון של כחצי דקה. לא מתאים שוט או כתובית? מסירים. הכול נשמר לבד.</p>
+    <div class="tcards">${TEMPLATES.map(t=>`<button class="tcard" data-t="${t.id}">${miniFrame(t)}<div class="tx"><h2>${esc(t.name)}</h2><span class="tag">${esc(t.tag)}</span><p>${esc(t.desc)}</p>
+      <div class="meta"><span>${t.shots.length} שוטים · ${mmss(tplDur(t))}</span></div></div></button>`).join("")}</div>
+    <div class="note warm"><b>מצלמים אנשים?</b> רק מי שיודע שמצלמים ומסכים. ילדים של אחרים: רק באישור ההורים.</div>`;
+  bindGate();scrollTo(0,0)}
+/* all saved trips */
+function renderTrips(){const l=tripList();if(!l.length){renderHome();return}offPage("trips");
+  $("#view").innerHTML=`${BACK}<h1 class="ptitle">המשך סרטון</h1><p class="small" style="color:var(--dim);font-size:15px;margin:6px 4px 14px">בוחרים סרטון וממשיכים בדיוק איפה שעצרתם.</p>
+    ${l.map(p=>{const th=tripThumb(p);return `<div class="trip"><button data-open="${esc(p.pid)}" style="display:contents">${th?`<img src="${th}" alt="">`:'<span class="ph"></span>'}<span class="tx"><b>${esc(p.info?tripName(p):"סרטון בלי שם")}</b><small>${esc([p.info&&fmtDate(p.info.date),TPL[p.tid].name].filter(Boolean).join(" · "))}</small><span class="pr">צולמו ${tripDone(p)} מתוך ${p.shots.length}</span></span></button>
+      <span class="acts"><button data-name="${esc(p.pid)}">${p.info?"✎ שם":"שמירה"}</button><button data-kill="${esc(p.pid)}">מחיקה</button></span></div>`}).join("")}`;
+  bindGate();
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openProj(b.dataset.open));
+  document.querySelectorAll("[data-name]").forEach(b=>b.onclick=()=>tripSheet(false,renderTrips,PR[b.dataset.name]));
+  document.querySelectorAll("[data-kill]").forEach(b=>b.onclick=()=>{const p=PR[b.dataset.kill];ask("למחוק את הסרטון?","כל הצילומים והכתוביות של \""+(p.info?tripName(p):"סרטון בלי שם")+"\" יימחקו מהטלפון.","מחיקת הסרטון",async()=>{for(const s of p.shots)for(const c of s.cells)if(c.kind!=="demo")await delClip(c.id);await delClip("mus-"+p.pid);delete PR[p.pid];saveAll();renderTrips()})});
+  scrollTo(0,0)}
+function cellBtn(t,si,ci,c,lay){const r=LAYOF(lay)[ci];const st=`left:${r[0]*100}%;top:${r[1]*100}%;width:${r[2]*100}%;height:${r[3]*100}%`;
+  const sd=SD(si),lab=sd.map?(sd.graph?"הוספת הגרף":"הוספת המפה"):lay==="full"?"צילום":SD(si).cells[ci][0];
+  return `<button class="cell${c.has?" has":""}" style="${st}" data-si="${si}" data-ci="${ci}" aria-label="${esc(lab)}">${c.has?(c.thumb?`<img src="${c.thumb}" alt="">`:"")+(c.kind==="demo"?'<span class="demo">דוגמה</span>':""):`<span class="plus">+</span>${lay==="split4"?"":`<span>${esc(lab)}</span>`}`}</button>`}
+function renderProj(){view="proj";document.body.classList.remove("atgate");const t=TPL[P.tid];$("#dock").hidden=false;document.body.classList.toggle("hz",HZ());
+  const n=P.shots.length,done=P.shots.filter(s=>s.cells.every(c=>c.has)).length,S=segs(P);
+  $("#view").innerHTML=`<button class="back" id="backHome">→ חזרה</button>
+    <div class="phead"><h1>${esc(t.name)}</h1><div class="sub">${esc(t.tag)} · ${n} שוטים · סרטון של ${mmss(projDur(P))}${t.temp?" · תבנית זמנית":""}</div><div class="seg raproj" style="margin-top:10px"><button data-ra="v" class="${HZ()?"":"on"}">▯ לאורך · אינסטגרם</button><button data-ra="h" class="${HZ()?"on":""}">▭ לרוחב · יוטיוב</button></div><div class="tinfo">${P.info?`<span><b>${esc(tripName(P))}</b>${P.info.date?" · "+fmtDate(P.info.date):""}</span><button class="linkbtn" id="tripEdit">✎ שינוי</button>`:`<button class="linkbtn" id="tripEdit">שמירת הסרטון: שם, תאריך ומקום</button>`}</div><div class="prog"><i style="width:${n?done/n*100:0}%"></i></div>
+    <div class="design"><div class="dhead">הכתוביות בסרטון</div><div class="dgrid"><div class="dprev${HZ()?" hz":""}"><canvas id="pjPrev" width="360" height="640"></canvas><span>ככה זה ייראה</span></div><div class="dctl">
+      <label class="cap"><span>גופן</span><select id="pjFont">${Object.entries(FONTS).map(([k,f])=>`<option value="${k}"${k===FONT()?" selected":""}>${f.n}</option>`).join("")}</select></label>
+      <label class="cap"><span>מראה</span><select id="pjStyle">${Object.entries(TSTYLES).map(([k,n])=>`<option value="${k}"${k===(P.tstyle||"clean")?" selected":""}>${n}</option>`).join("")}</select></label>
+      <label class="cap"><span>מיקום</span><select id="pjPos">${Object.entries(TPOS).map(([k,n])=>`<option value="${k}"${k===(P.tpos||"mid")?" selected":""}>${n}</option>`).join("")}</select></label></div></div><button class="btn allcap" id="pjAll">${P.tstyle==="none"?"החזרת הכתוביות":"הסרת כל הכתוביות"}</button></div>
+    <div class="small" style="margin-top:6px">צולמו ${done} מתוך ${n}. אפשר לצלם בכל סדר. לוחצים על המסגרת כדי לצלם, ועל 💡 טיפ כדי לראות מה כדאי לצלם.</div></div>
+    ${localStorage.getItem("daylab.privacyOk")?"":`<div class="note warm"><button class="x" id="privOk">הבנתי</button><b>לפני שמצלמים אנשים:</b> רק מי שיודע שמצלמים ומסכים. ילדים של אחרים: רק באישור ההורים.</div>`}
+    ${P.shots.map((ps,i)=>{const sh=SD(i);return `<article class="shot${sh.extra?" extra":""}"><div class="shead"><div><span class="num">${String(i+1).padStart(2,"0")}${sh.extra?" · נוסף":""}</span><h3>${esc(sh.name)}</h3></div><button class="tipb" data-tip aria-label="טיפ: מה לצלם">💡 טיפ</button></div><div class="tipbox"><div class="lay" style="margin:0 0 6px">${sh.tl?"טיימלאפס":sh.selfie?"סלפי עם קול":sh.talk?"מדברים, עם קול":LAYNAME[sh.lay]} · ${VOICE(sh)?(ps.cells[0].has?shotD(sh,ps).toFixed(1)+" שנ׳ בסרטון":"עד 15 שנ׳ בסרטון"):shotD(sh,ps).toFixed(1)+" שנ׳ בסרטון"}</div>
+      ${sh.lay==="full"?`<p class="what">${esc(sh.what)}</p>`:`<ul class="parts">${sh.cells.map((c,ci)=>`<li><b>${PN(sh.lay,ci)}, ${esc(c[0])}:</b> ${esc(c[1])}</li>`).join("")}</ul><p class="what">חלק שלא צולם לא משאיר חור: המסך מסתדר לפי מה שיש.</p>`}
+      ${sh.people?`<p class="priv">אנשים בשוט: רק מי שיודע ומסכים.</p>`:""}</div>
+      <div class="side"><div class="frame">${ps.cells.map((c,ci)=>cellBtn(t,i,ci,c,sh.lay)).join("")}</div></div>
+      <label class="cap capt${ps.nocap||P.tstyle==="none"?" off":""}"><span>${i===0?"כתובית ראשית":"כתובית"} ✎</span><input data-cap="${i}" value="${esc(ps.cap)}" placeholder="בלי כתובית · נוגעים כדי לכתוב" maxlength="60" style="font:${esc(FONTS[FONT()].css(20*FONTS[FONT()].k))}"><button type="button" class="capx" data-capx="${i}"${ps.cap?"":" hidden"}>${ps.nocap?"החזרה":"הסרה"}</button></label>
+      <div class="cap lenrow"><span>אורך בסרטון</span><button data-len="${i}" data-d="-0.5" aria-label="קצר יותר">−</button><b>${shotD(sh,ps).toFixed(1)} שנ׳${trimLen(soloOf(ps))?" ✂️":""}</b><button data-len="${i}" data-d="0.5" aria-label="ארוך יותר">+</button></div>
+      ${sh.map&&ps.cells[0].has?mapFields(i,ps.cells[0].map||{}):""}
+      <label class="cap"><span>אפקט סאונד</span><select data-sfx="${i}">${SFX_LIST.map(([k,n])=>`<option value="${k}"${(ps.sfx||"")===k?" selected":""}>${n}</option>`).join("")}</select><button class="sfxplay" data-sfxp="${i}" aria-label="השמעה">▶</button></label>
+      <div class="xctl"><button data-mv="${i}" data-dir="-1" ${i===0?"disabled":""}>↑ למעלה</button><button data-mv="${i}" data-dir="1" ${i===P.shots.length-1?"disabled":""}>↓ למטה</button><button class="rm" data-del="${i}">✕ הסרת השוט</button></div></article>`}).join("")}
+    <button class="btn addshot" id="addShot">+ הוספת שוט</button>
+    ${projDur(P)>36?`<div class="note warm">הסרטון המלא יוצא ${Math.round(projDur(P))} שניות. לאינסטגרם עדיף בערך 30: אפשר להסיר שוט, לקצר, או להשאיר אותו ריק (שוט ריק לא נכנס לסרטון).</div>`:""}
+    <section class="endc${P.noend?" off":""}"><div class="shead"><h3>הסיום</h3><button class="capx" id="endX">${P.noend?"החזרת הסיום":"הסרת הסיום"}</button></div><div class="small">שלוש השורות בסוף הסרטון. שורה ריקה לא מופיעה.</div>
+      ${P.end.map((v,i)=>`<label class="cap"><span>${["משפט","חתימה","אתר"][i]}</span><input data-end="${i}" value="${esc(v)}" maxlength="50" ${i===2?'dir="ltr"':""} placeholder="${["בלי משפט","השם שלכם. לא חובה","לא חובה"][i]}"></label>`).join("")}
+      <div class="logorow">${Player.logo?`<img src="${Player.logo.src}" alt="הלוגו">`:""}<div><b>הלוגו</b><div class="small">מופיע בסוף, ליד האתר. לכל התבניות.</div></div>
+        <button class="btn" id="logoBtn">${Player.logo?"החלפה":"העלאת לוגו"}</button>${Player.logo?'<button class="btn ghost" id="logoDel">הסרה</button>':""}</div></section>
+    <div class="note"><b>רוצים לראות איך זה ייראה לפני שמצלמים?</b><br>${P.shots.some(s=>s.cells.some(c=>c.kind==="demo"))?`<button class="linkbtn" id="demoOff">מחיקת הדוגמאות</button>`:`<button class="linkbtn" id="demoOn">מילוי השוטים החסרים בציורי דוגמה</button>`}
+      · <button class="linkbtn" id="resetProj">התחלה מחדש</button>${P.info?' · <button class="linkbtn" id="tripDel">מחיקת הסרטון</button>':""}</div>`;
+  $("#playBtn").disabled=!S.length;
+  const keepY=()=>{const y=scrollY;renderProj();scrollTo(0,y)};
+  $("#logoBtn").onclick=()=>{const f=$("#logoFile");f.value="";f.click()};
+  const ld=$("#logoDel");if(ld)ld.onclick=async()=>{await delClip("logo");Player.logo=null;renderProj()};
+  $("#backHome").onclick=()=>leaveProj(renderHome);
+  $("#tripEdit").onclick=()=>tripSheet(false,renderProj);
+  const td=$("#tripDel");if(td)td.onclick=()=>ask("למחוק את הסרטון?","כל הצילומים והכתוביות של הסרטון הזה יימחקו מהטלפון.","מחיקת הסרטון",async()=>{for(const s of P.shots)for(const c of s.cells)if(c.kind!=="demo")await delClip(c.id);await delClip("mus-"+P.pid);delete PR[P.pid];saveAll();renderHome()});
+  const po=$("#privOk");if(po)po.onclick=()=>{try{localStorage.setItem("daylab.privacyOk","1")}catch(e){}po.parentNode.remove()};
+  document.querySelectorAll(".cell").forEach(b=>b.onclick=()=>{const si=+b.dataset.si;if(SD(si).map){const c=P.shots[si].cells[0];if(c.has){toast(SD(si).graph?"הגרף מוכן. משנים את השורות מתחת לו.":"המפה מוכנה. משנים את השמות מתחת לה.");return}mapOn(si);saveAll();keepY();return}cellSheet(si,+b.dataset.ci)});
+  document.querySelectorAll("[data-mapst]").forEach(sel=>sel.onchange=async()=>{const i=+sel.dataset.mapst,c=P.shots[i].cells[0],m=c.map;m.st=sel.value;
+    if(m.st==="flight"){if(!m.pa)m.pa="il";if(!m.pb)m.pb="np";if(/ק״מ|קמ/.test(m.km||""))m.km="";m.a=m.b=m.c="";await loadWorld()}
+    if(m.st==="flight")P.shots[i].len=4.6;else delete P.shots[i].len;delete m.demo;c.thumb=mapThumb(m);saveAll();renderProj()});
+  document.querySelectorAll("[data-mpl]").forEach(sel=>sel.onchange=async()=>{const c=P.shots[+sel.dataset.mpl].cells[0];c.map[sel.dataset.f]=sel.value;await loadWorld();c.thumb=mapThumb(c.map);saveAll();renderProj()});
+  document.querySelectorAll("[data-map]").forEach(inp=>{inp.oninput=()=>{const c=P.shots[+inp.dataset.map].cells[0];c.map[inp.dataset.f]=inp.value;delete c.map.demo;saveAll()};inp.onchange=()=>{const c=P.shots[+inp.dataset.map].cells[0];c.thumb=mapThumb(c.map);saveAll();renderProj()}});
+  document.querySelectorAll("[data-g]").forEach(inp=>{const c=P.shots[+inp.dataset.g].cells[0],m=c.map;inp.oninput=()=>{m.g=m.g||[];for(let r=0;r<4;r++)m.g[r]=m.g[r]||["",""];m.g[+inp.dataset.r][+inp.dataset.k]=inp.value;delete m.demo;c.thumb=mapThumb(m);const im=inp.closest(".shot").querySelector(".cell img");if(im)im.src=c.thumb;saveAll()}});
+  document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mv,j=i+(+b.dataset.dir);if(j<0||j>=P.shots.length)return;const a=P.shots;[a[i],a[j]]=[a[j],a[i]];saveAll();renderProj();const el=document.querySelectorAll(".shot")[j];if(el)el.scrollIntoView({block:"center"})});
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.del,real=P.shots[i].cells.some(c=>c.has&&c.kind!=="demo"&&c.kind!=="map");
+    const go=async()=>{const s=P.shots[i];for(const c of s.cells)if(c.has&&c.kind!=="demo"&&c.kind!=="map")await delClip(c.id);P.shots.splice(i,1);saveAll();keepY();toast(typeof s.def==="number"?"השוט הוסר. להחזיר אותו: + הוספת שוט":"השוט הוסר")};
+    if(real)ask("להסיר את השוט?","הצילום שבשוט הזה יימחק מהאפליקציה.","הסרת השוט",go);else go()});
+  $("#pjFont").onchange=async e=>{P.font=e.target.value;saveAll();await fontsReady;keepY()};
+  $("#pjStyle").onchange=e=>{P.tstyle=e.target.value;saveAll();keepY()};
+  $("#pjPos").onchange=e=>{P.tpos=e.target.value;saveAll();pjPreview()};
+  pjPreview();
+  document.querySelectorAll("[data-len]").forEach(b=>b.onclick=e=>{e.preventDefault();const i=+b.dataset.len,ps=P.shots[i],sh=SD(i),c=soloOf(ps)||ps.cells[0],mx=lenMax(sh,ps),cur=shotD(sh,ps);
+    let nv=Math.round((cur+ +b.dataset.d)*2)/2;if(nv>mx+.01){nv=Math.floor(mx*2)/2;toast(`הצילום של השוט הזה ארוך ${mx.toFixed(1)} שנ׳. לשוט ארוך יותר מצלמים שוב, עד 15 שנ׳.`,4000)}nv=Math.max(1,nv);if(Math.abs(nv-cur)<.01&&nv>=mx)return keepY();
+    if(trimLen(soloOf(ps)))c.tout=+(c.tin+nv).toFixed(2);else ps.len=nv;saveAll();keepY()});
+  document.querySelectorAll("[data-sfx]").forEach(sel=>sel.onchange=()=>{P.shots[+sel.dataset.sfx].sfx=sel.value;saveAll();if(sel.value)previewSfx(sel.value)});
+  document.querySelectorAll("[data-sfxp]").forEach(b=>b.onclick=()=>{const k=P.shots[+b.dataset.sfxp].sfx;if(k)previewSfx(k);else toast("בוחרים קודם אפקט מהרשימה")});
+  $("#addShot").onclick=addShotSheet;
+  document.querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>b.closest(".shot").classList.toggle("open"));
+  document.querySelectorAll("[data-cap]").forEach(inp=>inp.oninput=()=>{const ps=P.shots[+inp.dataset.cap],x=inp.parentNode.querySelector(".capx");ps.cap=inp.value;if(ps.nocap){delete ps.nocap;x.textContent="הסרה"}if(P.tstyle!=="none")inp.parentNode.classList.remove("off");x.hidden=!inp.value;saveAll();clearTimeout(pjPreview.t);pjPreview.t=setTimeout(()=>pjPreview(+inp.dataset.cap),250)});
+  document.querySelectorAll("[data-capx]").forEach(b=>b.onclick=e=>{e.preventDefault();const ps=P.shots[+b.dataset.capx];if(ps.nocap)delete ps.nocap;else ps.nocap=true;saveAll();keepY();toast(ps.nocap?"הכתובית הוסרה מהסרטון":"הכתובית חזרה")});
+  $("#pjAll").onclick=()=>{if(P.tstyle==="none")P.tstyle=P.tprev||"clean";else{P.tprev=P.tstyle||"clean";P.tstyle="none"}saveAll();keepY();toast(P.tstyle==="none"?"כל הכתוביות הוסרו. את הסיום מסירים בנפרד, בתחתית הדף.":"הכתוביות חזרו",4000)};
+  $("#endX").onclick=()=>{if(P.noend)delete P.noend;else P.noend=true;saveAll();keepY();toast(P.noend?"הסרטון נגמר בשוט האחרון":"הסיום חזר")};
+  document.querySelectorAll("[data-end]").forEach(inp=>inp.oninput=()=>{P.end[+inp.dataset.end]=inp.value;saveAll()});
+  const dOn=$("#demoOn");if(dOn)dOn.onclick=()=>{P.shots.forEach((s,i)=>{const sh=SD(i);if(sh.map){if(!s.cells[0].has)mapOn(i,true);return}s.cells.forEach((c,ci)=>{const em=sh.em||(sh.cells&&sh.cells[ci][2]);if(!c.has)Object.assign(c,{has:true,kind:"demo",seed:i*3+ci,em,dur:5,thumb:demoThumb(i*3+ci,em)})})});saveAll();renderProj();toast("השוטים החסרים מולאו בציורים. עכשיו ▶ צפייה וייצוא.")};
+  const dOff=$("#demoOff");if(dOff)dOff.onclick=()=>{P.shots.forEach(s=>s.cells.forEach(c=>{if(c.kind==="demo"||(c.map&&c.map.demo))Object.assign(c,{has:false,kind:null,thumb:null,map:null})}));saveAll();renderProj()};
+  $("#resetProj").onclick=()=>ask("להתחיל את התבנית מחדש?","כל השוטים והכתוביות של התבנית הזו יימחקו מהטלפון.","מחיקה והתחלה מחדש",async()=>{for(const s of P.shots)for(const c of s.cells)await delClip(c.id);const np=newProj(P.tid);np.pid=P.pid;if(P.info)np.info=P.info;PR[P.pid]=np;P=np;saveAll();renderProj()})}
+/* asked when leaving a trip that has real shots and no details yet (and from "שמירת הסרטון") */
+let tripAsked=new Set();
+function leaveProj(then){if(P&&!P.info&&realShots(P)&&!tripAsked.has(P.pid)){tripSheet(true,then);return}then()}
+function tripSheet(leaving,then,tp){const p=tp||P,i=p.info||{},today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  $("#sheetBox").innerHTML=`<h2>${leaving?"לשמור את הסרטון?":"פרטי הסרטון"}</h2><p>${leaving?"הצילומים כבר שמורים בטלפון. כדי למצוא את הסרטון אחר כך, תנו לו שם.":"כך הסרטון נשמר ב\"הסרטונים שלי\", ואפשר לחזור אליו."}</p>
+    <label class="cap"><span>שם</span><input id="tiG" value="${esc(i.group||"")}" maxlength="40" placeholder="למשל: שבת עם הילדים"></label>
+    <label class="cap"><span>תאריך</span><input id="tiD" type="date" value="${esc(i.date||today)}"></label>
+    <label class="cap"><span>מקום</span><input id="tiP" value="${esc(i.dest||"")}" maxlength="40" placeholder="למשל: תל אביב. לא חובה"></label>
+    <div class="pick"><button class="btn pri" id="tiOk">שמירה</button><button class="btn ghost" id="tiNo">${leaving?"אחר כך":"ביטול"}</button></div>`;
+  $("#sheet").hidden=false;
+  $("#tiOk").onclick=()=>{const g=$("#tiG").value.trim(),d=$("#tiD").value,pl=$("#tiP").value.trim();
+    if(!g&&!pl){toast("כתבו לפחות שם או מקום");return}
+    p.info={group:g,date:d,dest:pl};p.at=Date.now();saveAll();$("#sheet").hidden=true;toast("הסרטון נשמר ב\"הסרטונים שלי\" ✓");then()};
+  $("#tiNo").onclick=()=>{$("#sheet").hidden=true;if(leaving){tripAsked.add(p.pid);then()}}}
+function mapFields(i,m){if(m.st==="graph")return `<div class="small">עד ארבע שורות. שורה ריקה לא מופיעה.</div>`+[0,1,2,3].map(r=>{const q=(m.g||[])[r]||["",""];return `<div class="cap grow"><input data-g="${i}" data-r="${r}" data-k="0" value="${esc(q[0])}" maxlength="18" placeholder="מה ספרתם" aria-label="שורה ${r+1}: מה ספרתם"><input data-g="${i}" data-r="${r}" data-k="1" value="${esc(q[1])}" maxlength="7" inputmode="decimal" placeholder="כמה" aria-label="שורה ${r+1}: כמה"></div>`}).join("");const st=m.st||"mount",fl=st==="flight";
+  const sel=(f,l,opt)=>`<label class="cap"><span>${l}</span><select data-mpl="${i}" data-f="${f}">${opt?'<option value="">בלי עצירה</option>':""}${PLACES.map(p=>`<option value="${p[0]}"${m[f]===p[0]?" selected":""}>${p[1]}</option>`).join("")}</select></label>`;
+  const txt=(f,l,ph)=>`<label class="cap"><span>${l}</span><input data-map="${i}" data-f="${f}" value="${esc(m[f]||"")}" maxlength="28"${ph?` placeholder="${ph}"`:""}></label>`;
+  return `<label class="cap"><span>סוג המפה</span><select data-mapst="${i}">${MAPST.map(([v,n])=>`<option value="${v}"${v===st?" selected":""}>${n}</option>`).join("")}</select></label>`+
+    (fl?sel("pa","ממריאים מ")+sel("pc","עצירה בדרך",true)+sel("pb","נוחתים ב")+txt("km","שורה בסוף","למשל: 6 שעות טיסה"):txt("a","מאיפה","למשל: הבית")+txt("b","לאן","למשל: הירקון")+txt("km","מרחק","למשל: 6 ק״מ"))}
+/* turn on a drawn shot (map or graph): it enters the video only after the user asked for it */
+function mapOn(i,demo){const sh=SD(i),m=JSON.parse(JSON.stringify(sh.m||{a:"הבית",b:"",km:""}));m.seed=1+Math.floor(Math.random()*20);if(demo)m.demo=true;Object.assign(P.shots[i].cells[0],{has:true,kind:"map",map:m,thumb:mapThumb(m)})}
+function partLabel(sh,ci){return sh.lay==="full"?"":PN(sh.lay,ci)+", "+sh.cells[ci][0]}
+function cellSheet(si,ci){const sh=SD(si),c=P.shots[si].cells[ci];
+  $("#sheetBox").innerHTML=`<h2>${esc(sh.name)}</h2>${sh.lay==="full"?"":`<p><b>${esc(partLabel(sh,ci))}</b></p>`}<p>${c.has?"כבר יש כאן צילום. אפשר להחליף אותו.":"איך להכניס את השוט?"}</p>
+    <div class="pick"><button class="btn pri" id="pkCam">📷 צילום עכשיו</button><button class="btn" id="pkGal">🖼 מהגלריה: סרטון או תמונה</button>${c.has&&c.kind==="video"?`<button class="btn" id="pkTrim">✂️ קיצור השוט${trimLen(c)?` · עכשיו ${trimLen(c).toFixed(1)} שנ׳`:""}</button>`:""}${c.has?'<button class="btn ghost" id="pkClr">ריקון המסגרת</button>':""}<button class="btn ghost" id="pkNo">ביטול</button></div>`;
+  $("#sheet").hidden=false;
+  $("#pkCam").onclick=()=>{$("#sheet").hidden=true;Cam.open(si,ci)};
+  $("#pkGal").onclick=()=>{$("#sheet").hidden=true;GAL={si,ci};const f=$("#file");f.value="";f.click()};
+  $("#pkNo").onclick=()=>{$("#sheet").hidden=true};const tb=$("#pkTrim");if(tb)tb.onclick=()=>trimSheet(si,ci);
+  const cl=$("#pkClr");if(cl)cl.onclick=async()=>{$("#sheet").hidden=true;if(c.kind!=="demo")await delClip(c.id);Object.assign(c,{has:false,kind:null,thumb:null});delete c.tin;delete c.tout;saveAll();renderProj()}}
+/* ============ TRIM: choose where a shot starts and ends ============ */
+async function trimSheet(si,ci,after){const sh=SD(si),c=P.shots[si].cells[ci];const u=await clipURL(c.id);if(!u){toast("הצילום לא נמצא בטלפון.");return}
+  const maxL=ps=>VOICE(sh)?SELFIE_MAX:TRIM_MAX;
+  $("#sheetBox").innerHTML=`<h2>✂️ קיצור השוט</h2><p>${esc(sh.name)}${sh.lay==="full"?"":" · "+esc(partLabel(sh,ci))}. מזיזים את הידיות: <b>שמאל = התחלה</b>, <b>ימין = סוף</b>.</p>
+    <div class="trimv"><video id="trV" playsinline webkit-playsinline preload="auto"></video></div>
+    <div class="trim" id="trBar"><canvas id="trTh" width="480" height="60"></canvas><i class="trOut l"></i><i class="trOut r"></i><i class="trSel"></i><i class="trPh"></i><b class="trH l" data-h="a"></b><b class="trH r" data-h="b"></b></div>
+    <p class="trInfo" id="trInfo"></p>
+    <div class="pick"><button class="btn" id="trPlay">▶ ניגון הקטע</button><button class="btn pri" id="trOk">שמירה</button><button class="btn ghost" id="trReset">בלי קיצור (כל הצילום)</button><button class="btn ghost" id="trNo">ביטול</button></div>`;
+  $("#sheet").hidden=false;const v=$("#trV");v.src=u;v.muted=false;await meta(v);
+  let D=isFinite(v.duration)&&v.duration>0?v.duration:(c.dur||5);if(!isFinite(v.duration)){try{v.currentTime=1e6;await new Promise(r=>setTimeout(r,300));if(isFinite(v.duration))D=v.duration;v.currentTime=0}catch(e){}}
+  let A=c.tin!=null?c.tin:Math.min(D,c.off&&c.off<D?c.off:0),B=c.tout!=null?Math.min(D,c.tout):Math.min(D,A+Math.max(1,shotD(sh,P.shots[si])));if(B-A<.5)B=Math.min(D,A+1);
+  const bar=$("#trBar"),MIN=Math.min(1,D);
+  const draw=()=>{const pa=A/D*100,pb=B/D*100;bar.querySelector(".trH.l").style.left=pa+"%";bar.querySelector(".trH.r").style.left=pb+"%";bar.querySelector(".trSel").style.cssText=`left:${pa}%;width:${pb-pa}%`;
+    bar.querySelector(".trOut.l").style.width=pa+"%";bar.querySelector(".trOut.r").style.cssText=`left:${pb}%;width:${100-pb}%`;
+    const L=B-A,mx=maxL();$("#trInfo").innerHTML=`מתחיל ב-<b>${A.toFixed(1)}</b> · נגמר ב-<b>${B.toFixed(1)}</b> · אורך <b>${L.toFixed(1)} שנ׳</b>${L>mx+.05?` · בסרטון ייכנסו ${mx} השניות הראשונות`:""}`};
+  draw();await seek(v,A);
+  /* filmstrip under the handles */
+  (async()=>{const th=$("#trTh"),x=th.getContext("2d"),n=8,w=th.width/n,tv=document.createElement("video");tv.muted=true;tv.playsInline=true;tv.src=u;await meta(tv);
+    for(let i=0;i<n;i++){if($("#trTh")!==th)return;await seek(tv,Math.min(D-.05,(i+.5)*D/n));try{coverDraw(x,tv,tv.videoWidth,tv.videoHeight,i*w,0,w,th.height,1)}catch(e){}}tv.removeAttribute("src");tv.load()})();
+  let drag=null,stopAt=null;
+  const tAt=ev=>{const r=bar.getBoundingClientRect();return clamp((ev.clientX-r.left)/r.width,0,1)*D};
+  bar.onpointerdown=ev=>{ev.preventDefault();v.pause();const t=tAt(ev),h=ev.target.dataset&&ev.target.dataset.h;drag=h||(Math.abs(t-A)<Math.abs(t-B)?"a":"b");bar.setPointerCapture(ev.pointerId);bar.onpointermove(ev)};
+  bar.onpointermove=ev=>{if(!drag)return;const t=tAt(ev);if(drag==="a")A=clamp(t,0,B-MIN);else B=clamp(t,A+MIN,D);draw();seek(v,drag==="a"?A:B)};
+  bar.onpointerup=bar.onpointercancel=()=>{drag=null};
+  const ph=bar.querySelector(".trPh");let raf=0;const tick=()=>{ph.style.left=(v.currentTime/D*100)+"%";if(stopAt!=null&&v.currentTime>=stopAt){v.pause();stopAt=null}if(!v.paused)raf=requestAnimationFrame(tick)};
+  /* the sound in this screen goes through the same level-up as the video (quiet iPhone mic) */
+  let bg=null;const boost=async()=>{try{const ac=audioCtx();await ac.resume();if(!bg){const src=ac.createMediaElementSource(v);bg=ac.createGain();const lim=limiter(ac);src.connect(bg);bg.connect(lim);lim.connect(ac.destination);v._g=bg}const buf=await audioOf(c);if(buf){const db=loudOf(buf,A,B-A);bg.gain.value=db<-80?1:clamp(Math.pow(10,(FIELD_DB-db)/20),.35,FIELD_MAX)}}catch(e){}};
+  $("#trPlay").onclick=async()=>{unlockAudio&&unlockAudio();await boost();await seek(v,A);stopAt=Math.min(B,A+maxL());try{await v.play()}catch(e){v.muted=true;try{await v.play()}catch(e2){}}cancelAnimationFrame(raf);tick()};
+  const close=()=>{v.pause();cancelAnimationFrame(raf);$("#sheet").hidden=true;if(after)after();else renderProj()};
+  $("#trNo").onclick=close;
+  $("#trReset").onclick=()=>{delete c.tin;delete c.tout;saveAll();toast("השוט חזר לאורך הרגיל");close()};
+  $("#trOk").onclick=()=>{c.full=+D.toFixed(2);if(A<.05&&B>D-.05){delete c.tin;delete c.tout}else{c.tin=+A.toFixed(2);c.tout=+B.toFixed(2)}saveAll();toast(`✂️ השוט נשמר: ${(B-A).toFixed(1)} שנ׳`);close()}}
+function addShotSheet(){const gone=TPL[P.tid].shots.map((_,i)=>i).filter(i=>!P.shots.some(s=>s.def===i));$("#sheetBox").innerHTML=`<h2>הוספת שוט</h2>
+  ${gone.length?`<p class="small">שוטים שהסרתם. לחיצה מחזירה למקום:</p><div class="pick">${gone.map(i=>`<button class="btn" data-back="${i}">↩ ${esc(TPL[P.tid].shots[i].name)}</button>`).join("")}</div><p class="small" style="margin-top:14px">או שוט חדש:</p>`:""}
+  <label class="cap" style="margin-top:6px"><span>איפה?</span><select id="addPos"><option value="0">בהתחלה, לפני שוט 1</option>${P.shots.map((x,i)=>`<option value="${i+1}"${i===P.shots.length-1?" selected":""}>${i===P.shots.length-1?"בסוף, ":""}אחרי ${i+1}. ${esc(SD(i).name)}</option>`).join("")}</select></label>
+  <p class="small">ואיזה שוט?</p>
+  <div class="pick">${["full","selfie","talk","split2","split4","timelapse","map","graph"].map(l=>`<button class="btn" data-add="${l}">${LAYNAME[l]||{selfie:"🤳 סלפי: מדברים למצלמה",talk:"🎤 מישהו מספר (עם קול)",timelapse:"טיימלאפס (עננים, צל, תנועה)",map:"🗺 מפת הדרך (בלי צילום)",graph:"📊 היום במספרים (גרף, בלי צילום)"}[l]}</button>`).join("")}<button class="btn ghost" id="pkNo">ביטול</button></div>`;
+  $("#sheet").hidden=false;$("#pkNo").onclick=()=>{$("#sheet").hidden=true};
+  document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{const i=+b.dataset.back;let at=P.shots.findIndex(s=>typeof s.def==="number"&&s.def>i);if(at<0)at=P.shots.length;P.shots.splice(at,0,newShot(P.tid,i,Date.now().toString(36)));saveAll();$("#sheet").hidden=true;renderProj();const el=document.querySelectorAll(".shot")[at];if(el)el.scrollIntoView({block:"center"});toast("השוט חזר")});
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const def=JSON.parse(JSON.stringify(EXTRA[b.dataset.add])),st=Date.now().toString(36);
+    const at=+$("#addPos").value,cells=LAY[def.lay].map((_,ci)=>({id:P.tid+"-x"+st+"-"+ci,has:false}));
+    
+    P.shots.splice(at,0,{def,cap:def.graph?"היום שלי במספרים":def.map?"הדרך של היום":"",cells});if(def.map)mapOn(at);saveAll();$("#sheet").hidden=true;renderProj();
+    const el=document.querySelectorAll(".shot")[at];if(el)el.scrollIntoView({block:"center"});toast(def.map?"נוסף. כותבים את הפרטים מתחת למסגרת.":"נוסף שוט. לוחצים על המסגרת כדי לצלם.")})}
+/* ---- logo: one for all templates, drawn next to the website on the end card ---- */
+async function loadLogo(){const b=await getClip("logo");if(!b){Player.logo=null;return}try{Player.logo=await loadImg(URL.createObjectURL(b))}catch(e){Player.logo=null}}
+function demoThumb(seed,em){const c=document.createElement("canvas");c.width=90;c.height=160;drawDemo(c.getContext("2d"),0,0,90,160,seed,0,em);return c.toDataURL("image/jpeg",.7)}
+function openTpl(tid){P=proj(tid);saveAll();renderProj();scrollTo(0,0);rememberSpot()}
+function openProj(pid){if(!PR[pid])return renderHome();P=fix(PR[pid]);renderProj();scrollTo(0,0);rememberSpot()}
+$("#view").addEventListener("click",e=>{const b=e.target.closest(".tcard");if(b)openTpl(b.dataset.t);});
+$("#brandBtn").onclick=()=>{Player.stop();if(view==="proj")leaveProj(renderHome);else renderHome()};
+
+/* ============ CAMERA ============ */
+const Cam={si:0,ci:0,stream:null,facing:"environment",rec:null,take:null,audio:true,
+  async open(si,ci,noCam){Player.stop();this.si=si;this.ci=ci;this.take=null;this.gallery=!!noCam;const sh=SD(si);this.max=VOICE(sh)?SELFIE_MAX:SHOT_MAX;if(sh.selfie)this.facing="user";else if(this.wasSelfie)this.facing="environment";this.wasSelfie=!!sh.selfie;
+    $("#camEyebrow").textContent=`${HZ()?"לרוחב · ":""}שוט ${si+1} מתוך ${P.shots.length} · ${sh.tl?"טיימלאפס":sh.selfie?"סלפי":sh.talk?"מדברים":LAYNAME[sh.lay]}`;
+    $("#camLen").innerHTML=sh.tl?`<span>טיימלאפס</span><span class="tlseg">${[15,30,60].map(n=>`<button data-tl="${n}"${n===TL_SEC?' class="on"':""}>${n}</button>`).join("")}</span><span>שניות</span>`:sh.selfie?"עד 15 שנ׳ · מצלמה קדמית<br>לחיצה שנייה עוצרת":sh.talk?"עד 15 שנ׳ · עם קול<br>לחיצה שנייה עוצרת":"עד 15 שנ׳<br>לחיצה שנייה עוצרת";
+    $("#camTitle").textContent=sh.lay==="full"?sh.name:`${sh.name}: ${sh.cells[ci][0]}`;
+    $("#camHint").innerHTML=(sh.lay==="full"?`<b>${esc(sh.name)}:</b> ${esc(sh.what)}`:`<b>${PN(sh.lay,ci)}, ${esc(sh.cells[ci][0])}:</b> ${esc(sh.cells[ci][1])}`)+(sh.selfie?`<span class="pv">אתם בפריים. מי שמצטרף לסלפי: רק באישור שלו.</span>`:sh.talk?`<span class="pv">מצלמים פנים: רק באישור של מי שמדבר. ילדים של אחרים: רק באישור ההורים.</span>`:sh.people?`<span class="pv">אנשים: רק מי שיודע ומסכים.</span>`:"");
+    this.layout();this.mode("shoot");$("#cam").hidden=false;document.body.style.overflow="hidden";if(noCam){this.stopStream();$("#camCtl").hidden=true;return}await this.start()},
+  layout(){const sh=SD(this.si),ps=P.shots[this.si],st=$("#stage");document.body.appendChild($("#camVideo"));
+    const land=innerWidth>innerHeight&&innerHeight<560,topH=land?48:70,botH=land?40:220,aw=innerWidth-24-(land?130:0),ah=innerHeight-topH-botH,RA=HZ()?16/9:9/16;
+    let h=Math.min(ah,aw/RA);h=Math.max(h,land?150:200);st.style.setProperty("--sh",h+"px");st.style.setProperty("--sw",h*RA+"px");
+    let html="";
+    if(sh.lay==="split2"){LAYOF("split2").forEach((r,ci)=>{const pos=`left:${r[0]*100}%;top:${r[1]*100}%;width:${r[2]*100}%;height:${r[3]*100}%`;
+        if(ci===this.ci)html+=`<div class="sc live" id="slot" style="${pos}"></div>`;
+        else{const c=ps.cells[ci];html+=`<div class="sc" style="${pos}">${c.has&&c.thumb?`<img src="${c.thumb}" alt="">`:""}<span>${esc(sh.cells[ci][0])}${c.has?"":" (עוד לא צולם)"}</span></div>`}})}
+    else html=`<div class="sc live" id="slot" style="inset:0"></div>`+(sh.lay==="split4"?`<div class="minimap">${[0,1,2,3].map(i=>`<i class="${i===this.ci?"on":""}"></i>`).join("")}</div>`:"");
+    st.innerHTML=html+`<div class="rotwarn" id="rotWarn" hidden></div><div class="recbadge" id="recBadge">0.0 / ${this.max||5}</div>`;
+    const v=$("#camVideo");v.hidden=false;$("#slot").appendChild(v);$("#slot").insertAdjacentHTML("beforeend",`<div class="err" id="camErr" hidden></div>`)},
+  rot(){const w=$("#rotWarn");if(!w)return;const land=innerWidth>innerHeight,bad=matchMedia("(pointer:coarse)").matches&&!$("#camCtl").hidden&&(HZ()?!land:land);w.hidden=!bad;if(!bad)return;w.innerHTML=(HZ()?"↻ סובבו את הטלפון לרוחב":"↻ סובבו את הטלפון לאורך")+`<button id="rotFlip">או: כל הסרטון ${HZ()?"לאורך · אינסטגרם":"לרוחב · יוטיוב"}</button>`;
+    $("#rotFlip").onclick=()=>{P.ratio=HZ()?"v":"h";saveAll();document.body.classList.toggle("hz",HZ());this.layout();this.rot();toast(HZ()?"הסרטון לרוחב. מצלמים את כל השוטים כשהטלפון לרוחב.":"הסרטון לאורך. מצלמים כשהטלפון לאורך.",4000)}},
+  mode(m){$("#camCtl").hidden=m!=="shoot";setTimeout(()=>this.rot(),0);$("#camReview").hidden=m!=="review";$("#camFlip").style.visibility=m==="shoot"?"visible":"hidden"},
+  async start(){this.stopStream();const v=$("#camVideo");v.classList.toggle("mirror",this.facing==="user");
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return this.fail("הדפדפן לא מאפשר גישה למצלמה. אפשר להביא סרטון מהגלריה.");
+    const vc={facingMode:{ideal:this.facing},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}};
+    /* field sound, not a phone call: echo cancelling, noise suppression and auto volume make iPhone use the call mic and squash the sound */
+    const mic={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2},sampleRate:{ideal:48000}};
+    try{try{try{this.stream=await navigator.mediaDevices.getUserMedia({video:vc,audio:mic})}catch(e0){if(e0&&e0.name==="NotAllowedError")throw e0;this.stream=await navigator.mediaDevices.getUserMedia({video:vc,audio:true})}this.audio=true}
+      catch(e){if(e&&(e.name==="NotAllowedError"||e.name==="NotFoundError"||e.name==="NotReadableError")){this.stream=await navigator.mediaDevices.getUserMedia({video:vc,audio:false});this.audio=false;toast("מצלמים בלי קול: אין גישה למיקרופון.")}else throw e}
+      v.srcObject=this.stream;await v.play().catch(()=>{})}
+    catch(e){this.fail(e&&e.name==="NotAllowedError"?"אין הרשאה למצלמה. מאשרים גישה בהגדרות, או מביאים סרטון מהגלריה.":"המצלמה לא נפתחה. אפשר להביא סרטון או תמונה מהגלריה.")}},
+  fail(m){const e=$("#camErr");if(!e)return;e.hidden=false;e.textContent=m},
+  stopStream(){if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null}},
+  close(){if(this.rec)return;if(this.tl)this.tl.stop();this.stopStream();const v=$("#camVideo");v.srcObject=null;v.hidden=true;document.body.appendChild(v);this.clearReview();$("#cam").hidden=true;document.body.style.overflow="";if(P)renderProj()},
+  record(){if(this.tl){if(performance.now()-this.t0>2000)this.tl.stop();return}if(SD(this.si).tl&&!this.rec)return this.recordTL();if(this.rec){if(performance.now()-this.t0>800)this.rec.stop();return}
+    if(!this.stream)return;const mime=pickMime(this.audio);if(mime===null){this.fail("הדפדפן לא יודע להקליט וידאו.");return}
+    const v=$("#camVideo"),chunks=[];let thumb=null;
+    const mr=new MediaRecorder(this.stream,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{});this.rec=mr;mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    this.t0=performance.now();const sh=$("#shutter"),badge=$("#recBadge");sh.classList.add("on");badge.classList.add("on");$("#camGallery").style.visibility="hidden";
+    let id=0;const tick=()=>{const t=(performance.now()-this.t0)/1000;const M=this.max||5;sh.style.setProperty("--p",clamp(t/M,0,1));badge.textContent=Math.min(M,t).toFixed(1)+" / "+M;
+      if(!thumb&&t>.6&&v.videoWidth){const c=document.createElement("canvas");c.width=HZ()?320:180;c.height=HZ()?180:320;const x=c.getContext("2d");if(this.facing==="user"){x.translate(c.width,0);x.scale(-1,1)}coverDraw(x,v,v.videoWidth,v.videoHeight,0,0,c.width,c.height);thumb=c.toDataURL("image/jpeg",.72)}
+      if(t<M+.2&&this.rec)id=requestAnimationFrame(tick)};tick();
+    mr.onstop=()=>{cancelAnimationFrame(id);const dur=Math.min(this.max||5,(performance.now()-this.t0)/1000);this.rec=null;sh.classList.remove("on");badge.classList.remove("on");sh.style.setProperty("--p",0);$("#camGallery").style.visibility="visible";
+      const blob=new Blob(chunks,{type:(mr.mimeType||mime||"video/webm").split(";")[0]});this.review({blob,kind:"video",dur,thumb})};
+    mr.start(250);this.autoStop=setTimeout(()=>{if(mr.state!=="inactive")mr.stop()},(this.max||5)*1000+50)},
+  review(take){clearTimeout(this.autoStop);this.take=take;this.mode("review");$("#redo").textContent=this.gallery?"בחירה אחרת":"↻ שוב";const er=$("#camErr");if(er)er.hidden=true;const slot=$("#slot");const old=$("#camVideo");old.style.visibility="hidden";
+    const u=URL.createObjectURL(take.blob);take.url=u;let el;
+    if(take.kind==="image"){el=document.createElement("img");el.src=u;el.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"}
+    else{el=document.createElement("video");el.src=u;el.muted=false;el.loop=true;el.playsInline=true;el.setAttribute("playsinline","");el.autoplay=true;el.onclick=()=>{el.muted=false;el.play().catch(()=>{})};el.play().catch(()=>{el.muted=true;el.play().catch(()=>{});toast("🔇 נגעו בסרטון כדי לשמוע את הקול",3500)})}
+    el.id="takeEl";slot.appendChild(el);$("#recBadge").textContent=take.kind==="image"?"תמונה":take.dur.toFixed(1)+" שנ׳"},
+  clearReview(){const el=$("#takeEl");if(el){if(el.pause)el.pause();el.remove()}if(this.take&&this.take.url)URL.revokeObjectURL(this.take.url);const v=$("#camVideo");v.style.visibility="visible"},
+  async keep(){const tk=this.take;if(!tk)return;const c=P.shots[this.si].cells[this.ci];
+    if(!tk.thumb)tk.thumb=await thumbOf(tk.blob,tk.kind);
+    const dm=await dimsOf(tk.blob,tk.kind);
+    await putClip(c.id,tk.blob);Object.assign(c,{has:true,kind:tk.kind,dur:tk.dur||5,thumb:tk.thumb,w:dm.w||0,h:dm.h||0});delete c.seed;delete c.tin;delete c.tout;delete c.full;
+    const pv=Player.vids.get(c.id);if(pv)delete pv.dataset.u;Player.imgs.delete(c.id);saveAll();this.clearReview();this.take=null;
+    const sh=SD(this.si),next=P.shots[this.si].cells.findIndex(x=>!x.has);
+    if(sh.lay!=="full"&&next>=0&&!this.gallery){toast("עכשיו החלק הבא של המסך המפוצל");this.stopStream();await this.open(this.si,next)}else{this.close();toast(!P.info&&realShots(P)===1?"נשמר ✓ הצילומים נשמרים בטלפון גם אם יוצאים":"נשמר ✓")}},
+  redo(){this.clearReview();this.take=null;if(this.gallery){const si=this.si,ci=this.ci;this.close();GAL={si,ci};const f=$("#file");f.value="";f.click();return}this.mode("shoot");if(!this.stream)this.start()}
+};
+$("#shutter").onclick=()=>Cam.record();
+/* timelapse: a still from the camera every (seconds/90); the frames then become a 3-second clip at 30 fps */
+let TL_SEC=30;try{TL_SEC=+localStorage.getItem("daylab.tl")||30}catch(e){}
+$("#camLen").onclick=e=>{const b=e.target.closest("[data-tl]");if(!b||Cam.tl)return;TL_SEC=+b.dataset.tl;try{localStorage.setItem("daylab.tl",TL_SEC)}catch(x){}document.querySelectorAll("#camLen [data-tl]").forEach(x=>x.classList.toggle("on",x===b))};
+Cam.recordTL=async function(){if(!this.stream)return;const v=$("#camVideo");if(!v.videoWidth)return;const N=90,iv=TL_SEC*1000/N,frames=[];let thumb=null,stopped=false;
+  const c=document.createElement("canvas");c.width=HZ()?1280:720;c.height=HZ()?720:1280;const x=c.getContext("2d");
+  const sh=$("#shutter"),badge=$("#recBadge");sh.classList.add("on");badge.classList.add("on");$("#camGallery").style.visibility="hidden";await wakeOn();
+  this.t0=performance.now();let raf=0;const tick=()=>{const t=(performance.now()-this.t0)/1000;sh.style.setProperty("--p",clamp(t/TL_SEC,0,1));badge.textContent=`טיימלאפס ${Math.min(TL_SEC,t).toFixed(0)} / ${TL_SEC}`;if(!stopped)raf=requestAnimationFrame(tick)};tick();
+  await new Promise(res=>{const finish=()=>{if(stopped)return;stopped=true;clearTimeout(this.tlT);setTimeout(res,400)};this.tl={stop:finish};
+    const grab=()=>{if(stopped)return;if(this.facing==="user")x.setTransform(-1,0,0,1,c.width,0);else x.setTransform(1,0,0,1,0,0);coverDraw(x,v,v.videoWidth,v.videoHeight,0,0,c.width,c.height);x.setTransform(1,0,0,1,0,0);
+      if(!thumb){const t=document.createElement("canvas");t.width=c.width/4;t.height=c.height/4;t.getContext("2d").drawImage(c,0,0,t.width,t.height);thumb=t.toDataURL("image/jpeg",.72)}
+      c.toBlob(b=>{if(b)frames.push(b)},"image/jpeg",.86);if(frames.length>=N-1||performance.now()-this.t0>=TL_SEC*1000){finish();return}this.tlT=setTimeout(grab,iv)};
+    grab()});
+  cancelAnimationFrame(raf);this.tl=null;sh.classList.remove("on");badge.classList.remove("on");sh.style.setProperty("--p",0);$("#camGallery").style.visibility="visible";
+  if($("#cam").hidden){wakeOff();return}
+  if(frames.length<8){wakeOff();toast("קצר מדי לטיימלאפס. מצלמים לפחות כמה שניות.");return}
+  badge.textContent="מחבר את הפריימים…";const blob=await framesToClip(frames,c);wakeOff();
+  if(!blob){toast("הדפדפן לא הצליח לחבר את הטיימלאפס.");return}this.review({blob,kind:"video",dur:frames.length/30,thumb})};
+async function framesToClip(frames,c){const mime=pickMime(false);if(mime===null||!c.captureStream)return null;const x=c.getContext("2d"),st=c.captureStream(30),chunks=[];
+  const mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{});mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const dec=i=>i<frames.length?createImageBitmap(frames[i]):null;const q=[dec(0),dec(1),dec(2),dec(3)];
+  let bm=await q[0];x.drawImage(bm,0,0,c.width,c.height);mr.start(250);const t0=performance.now();
+  for(let i=0;i<frames.length;i++){if(i>0){bm=await q[i];if(bm){x.drawImage(bm,0,0,c.width,c.height);if(bm.close)bm.close()}}q[i+4]=dec(i+4);
+    const due=t0+(i+1)*1000/30;await new Promise(r=>setTimeout(r,Math.max(0,due-performance.now())))}
+  await new Promise(r=>{mr.onstop=r;mr.stop()});return new Blob(chunks,{type:(mr.mimeType||mime||"video/webm").split(";")[0]})}
+$("#camClose").onclick=()=>{if(Cam.take)Cam.clearReview();Cam.take=null;Cam.close()};
+$("#camFlip").onclick=()=>{if(Cam.rec)return;Cam.facing=Cam.facing==="environment"?"user":"environment";Cam.start()};
+$("#keep").onclick=()=>Cam.keep();$("#redo").onclick=()=>Cam.redo();
+$("#camGallery").onclick=()=>{if(Cam.rec)return;const f=$("#file");f.value="";f.click()};
+let GAL=null;
+$("#file").onchange=async e=>{const file=e.target.files&&e.target.files[0];e.target.value="";const g=GAL;GAL=null;if(!file)return;
+  if(g&&$("#cam").hidden)await Cam.open(g.si,g.ci,true);
+  if(file.type.startsWith("image/")){Cam.review({blob:file,kind:"image",dur:5});return}
+  const d=await clipDur(file),M=Cam.max||5;if(d&&d>M+.5)toast(`הסרטון ארוך ${Math.round(d)} שניות. נכנסות ${M} השניות הראשונות. כדי לבחור קטע אחר: נוגעים במסגרת ← ✂️ קיצור השוט.`,6000);
+  Cam.review({blob:file,kind:"video",dur:Math.min(M,d||M)})};
+addEventListener("resize",()=>{if(!$("#cam").hidden)Cam.rot();if(!$("#cam").hidden&&!Cam.rec){const v=$("#camVideo"),tk=$("#takeEl");Cam.layout();if(tk){v.style.visibility="hidden";$("#slot").appendChild(tk)}}});
+
+/* ============ PLAYER + EXPORT UI ============ */
+const scr=$("#screen");
+/* how most real clips were shot: "h", "v" or null when unknown */
+function shotWay(p){let h=0,v=0;for(const s of p.shots)for(const c of s.cells){if(!c.has||c.kind==="demo"||c.kind==="map"||!c.w||!c.h)continue;if(c.w>c.h*1.1)h++;else if(c.h>c.w*1.1)v++}return h>v?"h":v>h?"v":null}
+function openPlay(force){const S=segs(P);if(!S.length){toast("עוד אין שוטים. מצלמים לפחות אחד.");return}
+  const way=shotWay(P),cur=HZ()?"h":"v";
+  if(!force&&way&&way!==cur&&P.raAsk!==way+cur){P.raAsk=way+cur;saveAll();
+    $("#sheetBox").innerHTML=`<h2>${way==="h"?"צילמתם לרוחב":"צילמתם לאורך"}</h2><p>רוב השוטים צולמו ${way==="h"?"כשהטלפון לרוחב":"כשהטלפון לאורך"}, והסרטון מוגדר ${cur==="h"?"לרוחב":"לאורך"}. לעשות את הסרטון ${way==="h"?"לרוחב":"לאורך"}, כמו שצילמתם?</p>
+      <div class="pick"><button class="btn pri" id="raYes">${way==="h"?"▭ כן, סרטון לרוחב · יוטיוב":"▯ כן, סרטון לאורך · אינסטגרם"}</button><button class="btn ghost" id="raNo">להשאיר ${cur==="h"?"לרוחב":"לאורך"}</button></div>`;
+    $("#sheet").hidden=false;
+    $("#raYes").onclick=()=>{$("#sheet").hidden=true;P.ratio=way;saveAll();renderProj();openPlay(true)};
+    $("#raNo").onclick=()=>{$("#sheet").hidden=true;openPlay(true)};return}
+  sizeScreen();
+  $("#play").hidden=false;document.body.style.overflow="hidden";$("#playEyebrow").textContent=tripName(P);$("#playDur").textContent=mmss(totalOf(S));syncOpts();fitScreen();
+  $("#bigPlay").hidden=false;$("#pbarI").style.width="0";PT=0;shotNav();fitScreen();
+  (async()=>{await fontsReady;await Player.prep(S);drawFrame(scr.getContext("2d"),scr.width,scr.height,S,Math.min(1.6,totalOf(S)/2))})()}
+$("#logoFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;await putClip("logo",f);await loadLogo();if(!Player.logo){toast("הקובץ הזה לא נפתח כתמונה. נסו PNG או JPG.");return}toast("הלוגו נשמר. הוא יופיע בסוף, ליד האתר.");if(P)renderProj()};
+$("#fontSeg").innerHTML=Object.entries(FONTS).map(([k,f])=>`<button data-v="${k}" style="font:${f.css(15*f.k,false)}">${f.n}</button>`).join("");
+$("#styleSeg").innerHTML=Object.entries(TSTYLES).map(([k,n])=>`<button data-v="${k}">${n}</button>`).join("");
+function stillPreview(){if(Player.run)return;const S=segs(P);if(!S.length)return;const t=S.find(s=>s.kind==="shot"&&(s.ps.cap||"").trim());drawFrame(scr.getContext("2d"),scr.width,scr.height,S,t?t.t0+Math.min(1.4,t.d-.3):1.4)}
+$("#fontSeg").onclick=async e=>{const b=e.target.closest("button");if(!b)return;P.font=b.dataset.v;saveAll();syncOpts();await fontsReady;stillPreview()};
+$("#styleSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;P.tstyle=b.dataset.v;saveAll();syncOpts();stillPreview()};
+$("#posSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;P.tpos=b.dataset.v;saveAll();syncOpts();stillPreview()};
+$("#lookSeg").innerHTML=Object.entries(LOOKS).map(([v,n])=>`<button data-v="${v}">${n}</button>`).join("");
+$("#lookSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;P.look=b.dataset.v;saveAll();syncOpts();if(!Player.run)showAt(PT||1.4)};
+$("#bgSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;P.bg=b.dataset.v;saveAll();syncOpts();if(!Player.run)showAt(PT||1.4)};
+$("#lvSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;P.sfxLv=b.dataset.v;saveAll();syncOpts();const f=P.shots.find(x=>x.sfx);if(f)previewSfx(f.sfx)};
+function syncOpts(){document.querySelectorAll("#lookSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(P.look||"none")));document.querySelectorAll("#bgSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(P.bg||"black")));document.querySelectorAll("#lvSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(P.sfxLv||"mid")));document.querySelectorAll("#fontSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===FONT()));
+  document.querySelectorAll("#styleSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(P.tstyle||"clean")));document.querySelectorAll("#posSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(P.tpos||"mid")));musButtons();document.querySelectorAll("#musSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(P.music||"none")));
+  document.querySelectorAll("#qSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(P.q||"sd")));document.querySelectorAll("#raSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(HZ()?"h":"v")));$("#fieldChk").checked=P.field!==false;sndButtons();trimButtons();$("#exportBtn").textContent=HZ()?"ייצוא סרטון ליוטיוב":"ייצוא סרטון לאינסטגרם"}
+$("#playBtn").onclick=()=>{unlockAudio();openPlay()};
+$("#playClose").onclick=()=>{Player.stop();if(prevA){prevA.pause();prevA=null}$("#play").hidden=true;document.body.style.overflow=""};
+function musButtons(){$("#musSeg").innerHTML=[["none","בלי"],...Object.entries(TRACKS).map(([k,t])=>[k,"♪ "+t.n]),["open","אוויר פתוח"],["morning","בוקר שקט"],["mine",P&&P.music==="mine"&&P.mineName?"📱 "+P.mineName.replace(/\.[^.]+$/,"").slice(0,16):"📱 מהטלפון"]].map(([v,n])=>`<button data-v="${v}">${esc(n)}</button>`).join("")}
+$("#musSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;
+  if(v==="mine"&&(P.music==="mine"||!P.mineName)){const f=$("#musFile");f.value="";f.click();return}
+  P.music=v;saveAll();syncOpts();previewMusic(v)};
+$("#musFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f||!P)return;
+  await putClip("mus-"+P.pid,f);musAB.delete("mine");P.music="mine";P.mineName=f.name;saveAll();syncOpts();toast("השיר נשמר לסרטון הזה. באינסטגרם שיר מוכר יכול להיחסם: אם כן, מוסיפים אותו שם.",6000);previewMusic("mine")};
+function sizeScreen(){const h=HZ();if(scr.width!==(h?1280:720)){scr.width=h?1280:720;scr.height=h?720:1280}document.body.classList.toggle("hz",h);fitScreen()}
+/* the preview fills the free space between the top bar and the options strip */
+function fitScreen(){const st=$("#pstage"),w=$("#pwrap");if(!st||$("#play").hidden)return;const r=h=>h?16/9:9/16,a=r(HZ());
+  const W=st.clientWidth-16,H=st.clientHeight;if(W<=0||H<=0)return;let pw=W,ph=W/a;if(ph>H){ph=H;pw=H*a}
+  w.style.width=Math.floor(pw)+"px";w.style.height=Math.floor(ph)+"px";$("#play").style.setProperty("--pw",Math.floor(pw)+"px")}
+addEventListener("resize",fitScreen);
+$("#view").addEventListener("click",e=>{const b=e.target.closest("[data-ra]");if(!b||!P)return;P.ratio=b.dataset.ra;saveAll();renderProj();toast(P.ratio==="h"?"לרוחב: מחזיקים את הטלפון לרוחב בכל השוטים.":"לאורך: מחזיקים את הטלפון לאורך.",3500)});
+$("#raSeg").onclick=e=>{const b=e.target.closest("button");if(!b||Player.run)return;P.ratio=b.dataset.v==="h"?"h":"v";saveAll();syncOpts();sizeScreen();stillPreview();toast(P.ratio==="h"?"לרוחב: מחזיקים את הטלפון לרוחב בכל השוטים.":"לאורך: מחזיקים את הטלפון לאורך.",3500)};
+$("#qSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;P.q=b.dataset.v;saveAll();syncOpts()};
+$("#fieldChk").onchange=e=>{P.field=e.target.checked;P.shots.forEach(ps=>delete ps.snd);saveAll();syncOpts()};
+function trimButtons(){const el=$("#trimSeg");if(!el||!P)return;el.innerHTML=P.shots.map((ps,i)=>{const sh=SD(i);if(sh.map)return"";const ci=ps.cells.findIndex(c=>c.has&&c.kind==="video");if(ci<0)return"";const t=trimLen(ps.cells[ci]);
+  return `<button data-trim="${i}" data-ci="${ci}" class="${t?"on":""}" title="${esc(sh.name)}">${i+1}${t?" ✂️":""}</button>`}).join("")||'<span class="small">אין עדיין שוטים מצולמים</span>'}
+$("#trimSeg").onclick=e=>{const b=e.target.closest("[data-trim]");if(!b)return;if(Player.run)Player.stop();trimSheet(+b.dataset.trim,+b.dataset.ci,async()=>{trimButtons();const S=segs(P);await Player.prep(S);if(typeof fitScreen==="function")fitScreen();stillPreview()})};
+function sndButtons(){const el=$("#sndSeg");if(!el||!P)return;el.innerHTML=P.shots.map((ps,i)=>{const sh=SD(i),v=ps.cells.some(c=>c.has&&c.kind==="video");if(!v)return"";const on=sndOn(ps,sh);
+  return `<button data-snd="${i}" class="${on?"on":""}" title="${esc(sh.name)}">${i+1} ${on?"🔊":"🔇"}</button>`}).join("")||'<span class="small">אין עדיין שוטים עם קול</span>'}
+$("#sndSeg").onclick=e=>{const b=e.target.closest("[data-snd]");if(!b)return;const i=+b.dataset.snd,ps=P.shots[i];ps.snd=sndOn(ps,SD(i))?"off":"on";saveAll();sndButtons();toast(`שוט ${i+1}: ${ps.snd==="on"?"עם קול":"בלי קול"}`)};
+/* ---- moving around the preview: shot buttons, dragging the bar, swiping the screen ---- */
+let PT=0;
+function navMark(t){const S=segs(P),i=segAt(S,t);document.querySelectorAll("#shotNav button").forEach(b=>{const on=+b.dataset.k===i;if(on&&!b.classList.contains("on"))b.scrollIntoView({block:"nearest",inline:"center"});b.classList.toggle("on",on)})}
+function shotNav(){const el=$("#shotNav");if(!el||!P)return;const S=segs(P);el.innerHTML=S.map((s,k)=>`<button data-k="${k}" title="${s.kind==="shot"?esc(s.sh.name):"סוף"}">${s.kind==="shot"?s.i+1:"סוף"}</button>`).join("");navMark(PT)}
+async function showAt(t){const S=segs(P),T=totalOf(S);t=clamp(t,0,T-.001);PT=t;$("#pbarI").style.width=(t/T*100)+"%";navMark(t);const s=S[segAt(S,t)];
+  if(s&&s.kind==="shot")for(const c of s.ps.cells){if(c.has&&c.kind==="video"){const v=Player.vids.get(c.id);if(v)await seek(v,(c.off||0)+(t-s.t0)*(c.rate||1))}}
+  if(PT===t)drawFrame(scr.getContext("2d"),scr.width,scr.height,S,t)}
+async function playFrom(t){unlockAudio();if(Player.run){Player.stop();await new Promise(r=>setTimeout(r,60))}const S=segs(P),T=totalOf(S);if(t>=T-.3)t=0;$("#bigPlay").hidden=true;
+  await Player.play({cv:scr,from:t,onTime:(x,T)=>{PT=x;$("#pbarI").style.width=(x/T*100)+"%";navMark(x)}});if(!Player.run)$("#bigPlay").hidden=false;if(PT>=T-.05)PT=0}
+/* a shot: jump to where its title shows */
+const shotT=s=>s.t0+Math.min(1.1,s.d*.45);
+function jumpShot(k){const S=segs(P);k=clamp(k,0,S.length-1);const t=shotT(S[k]);if(Player.run)playFrom(S[k].t0);else showAt(t)}
+$("#shotNav").onclick=e=>{const b=e.target.closest("[data-k]");if(b)jumpShot(+b.dataset.k)};
+{const bar=$("#pbar");let on=false,was=false;const tAt=ev=>{const r=bar.getBoundingClientRect();return clamp((ev.clientX-r.left)/r.width,0,1)*totalOf(segs(P))};
+  bar.onpointerdown=ev=>{ev.preventDefault();on=true;was=!!Player.run;if(was)Player.stop();bar.setPointerCapture(ev.pointerId);showAt(tAt(ev))};
+  bar.onpointermove=ev=>{if(on)showAt(tAt(ev))};
+  bar.onpointerup=bar.onpointercancel=ev=>{if(!on)return;on=false;if(was)playFrom(PT);else $("#bigPlay").hidden=false}}
+{let x0=null,y0=0,swiped=false;scr.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;swiped=false});
+  scr.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;const S=segs(P);jumpShot(segAt(S,PT)+(dx<0?1:-1))}});
+  scr.addEventListener("click",e=>{if(swiped){e.stopImmediatePropagation();swiped=false}},true)}
+$("#bigPlay").onclick=async()=>{if(Player.run){Player.stop();return}playFrom(PT)};
+scr.onclick=()=>{if(Player.run)Player.stop()};
+
+let last=null,awayAt=0,wake=null;
+document.addEventListener("visibilitychange",()=>{if(document.hidden){awayAt=Date.now();if(Cam.rec)Cam.rec.stop()}});
+async function wakeOn(){try{wake=await navigator.wakeLock.request("screen")}catch(e){wake=null}}
+function wakeOff(){try{wake&&wake.release()}catch(e){}wake=null}
+function busy(on,o={}){$("#busy").hidden=!on;if(!on)return;$("#busyEyebrow").textContent=o.eyebrow||"";$("#busyTitle").textContent=o.title||"";$("#busyNote").textContent=o.note||"";$("#busyBar").style.width="0";const b=$("#busyCancel");b.hidden=!o.cancel;b.textContent="ביטול";b.onclick=()=>Player.stop()}
+const SIZES={sd:{w:720,h:1280,bps:6e6},hd:{w:1080,h:1920,bps:12e6}};
+$("#exportBtn").onclick=async()=>{unlockAudio();
+  if(pickMime(true)===null||!HTMLCanvasElement.prototype.captureStream){info("אי אפשר לייצא כאן","<p>הדפדפן הזה לא יודע להקליט וידאו. באייפון פותחים ב-Safari, ובאנדרואיד ב-Chrome.</p>");return}
+  Player.stop();const q0=SIZES[P.q||"sd"],q=HZ()?{...q0,w:q0.h,h:q0.w}:q0,from=Date.now(),S=segs(P),T=totalOf(S);
+  busy(true,{eyebrow:"ייצוא",title:"מכין את הסרטון",note:"משאירים את המסך דלוק ואת האפליקציה פתוחה, עד הסוף.",cancel:true});await wakeOn();
+  const cv=document.createElement("canvas");cv.width=q.w;cv.height=q.h;
+  const r=await Player.play({record:q,cv,onTime:t=>{$("#busyBar").style.width=(t/T*100)+"%";$("#busyNote").textContent=`${mmss(t)} / ${mmss(T)} · משאירים את המסך דלוק`}});
+  wakeOff();
+  if(!r.done||!r.blob){busy(false);if(awayAt>from)info("הייצוא נעצר","<p>יצאתם מהאפליקציה באמצע. מייצאים שוב ומשאירים אותה פתוחה עד הסוף.</p>");return}
+  $("#busyNote").textContent="מסדר את הקובץ";$("#busyCancel").hidden=true;
+  const cover=document.createElement("canvas");cover.width=HZ()?640:360;cover.height=HZ()?360:640;await fontsReady;drawFrame(cover.getContext("2d"),cover.width,cover.height,S,Math.min(1.6,T/2));const jpg=cover.toDataURL("image/jpeg",.8);
+  let blob=r.blob,dur=T,phone=false;
+  if(blob.type.includes("mp4"))try{const m=await tidyMp4(blob,Uint8Array.from(atob(jpg.split(",")[1]),c=>c.charCodeAt(0)));if(m){blob=m.blob;dur=m.dur;phone=m.phone}else phone=true}catch(e){console.error("tidyMp4",e);phone=true}
+  const ext=blob.type.includes("mp4")?"mp4":"webm",d=new Date(),stamp=`${d.getDate()}-${d.getMonth()+1}`;
+  last={blob,name:`${tripName(P).replace(/[\\/:*?"<>|·]+/g," ").replace(/\s+/g," ").trim()} ${stamp}.${ext}`,ext,dur,phone,w:q.w,h:q.h,cover:jpg};
+  busy(false);openDone()};
+function openDone(){if(!last)return;const v=$("#doneVideo");if(v.src)URL.revokeObjectURL(v.src);v.poster=last.cover;v.src=URL.createObjectURL(last.blob);
+  $("#doneInfo").textContent=[mmss(last.dur),"⁦"+last.w+"×"+last.h+"⁩",(last.blob.size/1048576).toFixed(1)+" MB",last.ext.toUpperCase()].join(" · ");
+  $("#doneMsg").textContent=last.ext!=="mp4"?"הדפדפן הזה יצר WEBM ולא MP4. אינסטגרם והאייפון צריכים MP4: מייצאים מ-Safari באייפון או מ-Chrome מעודכן.":IS_IOS?"באייפון: שיתוף ← \"שמירת סרטון\" שומר לגלריה. משם מעלים לרילס.":"";
+  $("#done").hidden=false}
+$("#doneClose").onclick=()=>{const v=$("#doneVideo");v.pause();$("#done").hidden=true};
+const coarse=()=>matchMedia("(pointer:coarse)").matches;
+async function saveFile(blob,name,msg,mode){msg.textContent="";
+  if(mode==="share"){try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});msg.textContent="נשלח.";return}}catch(e){if(e&&e.name==="AbortError"){msg.textContent="השיתוף בוטל.";return}if(e&&e.name==="NotAllowedError"){msg.textContent="השיתוף לא נפתח. לחצו שוב על שיתוף.";return}}
+    msg.textContent="השיתוף לא נתמך בדפדפן הזה, אז שומרים במקום זה."}
+  if(window.showSaveFilePicker&&!coarse()){try{const ext=(name.split(".").pop()||"").toLowerCase(),mime=blob.type.split(";")[0]||"video/mp4";
+      const h=await showSaveFilePicker({suggestedName:name,types:[{description:"וידאו",accept:{[mime]:["."+ext]}}]});const w=await h.createWritable();await w.write(blob);await w.close();msg.textContent="נשמר בתיקייה שבחרתם: "+h.name;return}
+    catch(e){if(e&&e.name==="AbortError"){msg.textContent="השמירה בוטלה.";return}}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  msg.innerHTML=IS_IOS?"נשמר באפליקציית <b>הקבצים</b> (הורדות). לגלריה עדיף כפתור השיתוף ← <b>\"שמירת סרטון\"</b>.":"נשמר בתיקיית <b>ההורדות (Downloads)</b> בטלפון.<br>מוצאים אותו באפליקציית <b>הקבצים</b> או בגלריה, בשם: "+esc(name)}
+$("#shareBtn").onclick=()=>{if(last)saveFile(last.blob,last.name,$("#doneMsg"),"share")};
+$("#saveBtn").onclick=()=>{if(last)saveFile(last.blob,last.name,$("#doneMsg"),"save")};
+
+/* ============ SHEET, MENU, INSTALL ============ */
+function info(title,html){$("#sheetBox").innerHTML=`<h2>${title}</h2>${html}<button class="btn" id="sheetOk" style="width:100%;margin-top:14px">סגירה</button>`;$("#sheet").hidden=false;$("#sheetOk").onclick=()=>{$("#sheet").hidden=true}}
+function ask(title,text,yes,fn){$("#sheetBox").innerHTML=`<h2>${title}</h2><p>${text}</p><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="askNo" style="flex:1">ביטול</button><button class="btn pri" id="askYes" style="background:var(--red);border-color:var(--red);color:#fff">${yes}</button></div>`;$("#sheet").hidden=false;$("#askNo").onclick=()=>{$("#sheet").hidden=true};$("#askYes").onclick=()=>{$("#sheet").hidden=true;fn()}}
+$("#sheet").onclick=e=>{if(e.target.id==="sheet")$("#sheet").hidden=true};
+let installEvt=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e});
+addEventListener("appinstalled",()=>{installEvt=null;toast("הותקן. מעכשיו פותחים מהאייקון.")});
+const isInstalled=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+const ico=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const MI={add:ico('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'),update:ico('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),home:ico('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),share:ico('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'),
+  install:ico('<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/>'),news:ico('<path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/>'),about:ico('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>')};
+function renderMenu(){const it=(go,ic,b,s)=>`<button class="mi" data-go="${go}">${ic}<span><b>${b}</b>${s?`<small>${s}</small>`:""}</span></button>`;
+  $("#drawer").innerHTML=it("home",MI.home,"בית","כל התבניות")+it("share",MI.share,"שיתוף","שליחת הקישור לאפליקציה")
+    +it("install",MI.install,"הורדת האייקון לטלפון",isInstalled()?"כבר מותקן כאן. ככה מוסיפים למכשיר נוסף":"או לטאבלט. נפתח כמו אפליקציה")
+    +it("add",MI.add,"הוספת שוט",view==="proj"?"סלפי, מישהו מספר, מפה, גרף, טיימלאפס ועוד":"קודם פותחים תבנית")
+    +it("update",MI.update,"עדכון האפליקציה","גרסה "+VERSION+". לוחצים, והיא מתעדכנת לבד")
+    +it("news",MI.news,"מה חדש","")+it("about",MI.about,"אודות ופרטיות","")+`<div class="mfoot">גרסה ${VERSION} · ${APP_DATE} · אב-טיפוס<br>© כל הזכויות שמורות · <span style="direction:ltr;display:inline-block">G.Z aLAB</span></div>`}
+function menu(on){if(on)renderMenu();$("#drawer").classList.toggle("on",on);$("#scrim").hidden=!on}
+$("#menuBtn").onclick=()=>menu(true);$("#scrim").onclick=()=>menu(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"){menu(false);$("#sheet").hidden=true}});
+const SHARE_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5aa2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px" aria-label="כפתור השיתוף"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+function installSheet(){const here=isInstalled(),other=[`פותחים את הקישור במכשיר השני:<br><b dir="ltr">${esc(APP_URL.replace(/^https?:\/\//,""))}</b>`,"<b>אייפון ואייפד:</b> ב-Safari, כפתור השיתוף "+SHARE_ICON+", ואז \"הוסף למסך הבית\".","<b>אנדרואיד:</b> ב-Chrome, שלוש הנקודות ⋮, ואז \"התקנת האפליקציה\"."];
+  const steps=here?other:IS_IOS&&!IOS_SAFARI?["פותחים את הקישור ב-<b>Safari</b> (המצפן הכחול).","לוחצים על כפתור השיתוף "+SHARE_ICON+".","בוחרים <b>\"הוסף למסך הבית\"</b>, ואז <b>\"הוסף\"</b>."]
+    :IS_IOS?["לוחצים על כפתור השיתוף "+SHARE_ICON+". באייפון הוא בתחתית המסך.","גוללים מעט ובוחרים <b>\"הוסף למסך הבית\"</b>.","לוחצים <b>\"הוסף\"</b>. האייקון מופיע ליד שאר האפליקציות."]
+    :IS_ANDROID?["לוחצים על <b>שלוש הנקודות ⋮</b> למעלה ב-Chrome.","בוחרים <b>\"התקנת האפליקציה\"</b> או <b>\"הוספה למסך הבית\"</b>.","לוחצים <b>\"התקנה\"</b>."]:other;
+  info("האייקון במסך הבית",`<img class="appicon" src="icons/icon-192.png" alt=""><p style="text-align:center">${here?"האייקון כבר במכשיר הזה. ככה מוסיפים אותו למכשיר נוסף:":"ככה האפליקציה נפתחת מהאייקון, על כל המסך, כמו כל אפליקציה."}</p><ol class="steps">${steps.map((s,i)=>`<li><span class="n">${i+1}</span><span>${s}</span></li>`).join("")}</ol>`)}
+$("#drawer").addEventListener("click",async e=>{const b=e.target.closest("[data-go]");if(!b)return;const go=b.dataset.go;menu(false);
+  if(go==="home"){Player.stop();if(view==="proj")leaveProj(renderHome);else renderHome();return}
+  if(go==="add"){if(view==="proj"&&P){addShotSheet();return}toast("קודם פותחים תבנית, ואז מוסיפים לה שוט.");return}
+  if(go==="update"){checkUpdate();return}
+  if(go==="share"){try{if(navigator.share){await navigator.share({title:"Day Lab",text:"מצלמים את היום לפי רשימת שוטים, ויוצאים עם סרטון לאינסטגרם.",url:APP_URL});return}}catch(err){if(err&&err.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(APP_URL);toast("הקישור הועתק")}catch(err){toast(APP_URL,5000)}return}
+  if(go==="install"){if(installEvt&&!isInstalled()){const p=installEvt;installEvt=null;p.prompt();return}installSheet();return}
+  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
+  if(go==="about"){info("אודות ופרטיות",`<p><b>DAY LAB</b> היא מצלמה ליום רגיל: בוחרים נושא, מצלמים לפי הרשימה, ויוצאים עם סרטון אנכי גמור לאינסטגרם.</p>
+    <p><b>פרטיות:</b> הצילומים נשמרים רק בטלפון. שום דבר לא נשלח לשרת. מצלמים רק מי שיודע ומסכים, וילדים של אחרים רק באישור ההורים.</p><p><b>הצילום נשאר כמו שצולם:</b> בלי פילטר, בלי רעידות, בלי זום ובלי הילוך איטי. פילטר צבע נכנס רק אם בוחרים אותו במסך הצפייה.</p>
+    <p><b>מוזיקה:</b> "אוויר פתוח" ו"בוקר שקט" נכתבו בתוך האפליקציה. מפת העולם בטיסה: Natural Earth (נחלת הכלל). השירים עם ♪ הם של Kevin MacLeod (<span dir="ltr">incompetech.com</span>), ברישיון <span dir="ltr">Creative Commons: By Attribution 4.0</span>, והקרדיט שלהם נכנס לבד לסוף הסרטון. שיר מהטלפון: באחריותכם, ובאינסטגרם שיר מוכר יכול להיחסם.</p>
+    <p class="small">גרסה ${VERSION} · ${APP_DATE}<br><span dir="ltr">© 2026 G.Z aLAB</span></p>`);return}
+});
+function checkUpdate(){
+  if(!navigator.onLine){toast("אין חיבור לאינטרנט. נסו שוב כשיש קליטה או וויי-פיי.");return}
+  if(Cam.rec||Cam.tl||!$("#busy").hidden){toast("מסיימים קודם את הצילום או הייצוא, ואז מעדכנים.");return}
+  toast("בודקים עדכון…");
+  fetch("index.html?check="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
+    const m=t.match(/const VERSION="([^"]+)"/);if(!m)throw new Error("noversion");
+    if(m[1]===VERSION){toast("יש לכם את הגרסה הכי חדשה ("+VERSION+") ✓");return}
+    toast("נמצאה גרסה "+m[1]+". מעדכנים… הצילומים נשמרים.",4000);
+    const done=()=>setTimeout(()=>location.reload(),1200);
+    try{navigator.serviceWorker?navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).then(done,done):done()}catch(e){done()}
+  }).catch(()=>toast("לא הצלחתי לבדוק. נסו שוב בעוד רגע."))}
+if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+/* ---- resume where we stopped: the screen, the scroll, the shot ---- */
+const SPOT="daylab.spot";
+function rememberSpot(){try{const play=!$("#play").hidden,cam=!$("#cam").hidden;
+  localStorage.setItem(SPOT,JSON.stringify({v:P?(play?"play":"proj"):"home",pid:P?P.pid:null,tid:P?P.tid:null,y:Math.round(scrollY),si:cam?Cam.si:null,at:Date.now()}))}catch(e){}}
+let spotT=0;addEventListener("scroll",()=>{clearTimeout(spotT);spotT=setTimeout(rememberSpot,400)},{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)rememberSpot()});addEventListener("pagehide",rememberSpot);
+function restoreSpot(){let sp=null;try{sp=JSON.parse(localStorage.getItem(SPOT)||"null")}catch(e){}
+  const pid=sp&&(sp.pid||sp.tid);
+  if(!sp||sp.v==="home"||!PR[pid]){renderHome();return}
+  openProj(pid);
+  requestAnimationFrame(()=>{const arts=document.querySelectorAll("article.shot");
+    if(sp.si!=null&&arts[sp.si]){arts[sp.si].scrollIntoView({block:"center"});toast("חזרתם לשוט "+(sp.si+1)+". לוחצים על המסגרת כדי להמשיך לצלם.",4000)}
+    else scrollTo(0,sp.y||0);
+    if(sp.v==="play")openPlay()})}
+
+/* ============ START ============ */
+function hideSplash(){const s=$("#splash");if(s.classList.contains("out"))return;s.classList.add("out");setTimeout(()=>s.hidden=true,550)}
+$("#splash").onclick=hideSplash;setTimeout(hideSplash,3800);
+(async()=>{for(const k in PR){const p=PR[k];if(!p.pid)p.pid=k;if(!p.tid)p.tid=k;if(!TPL[p.tid]){delete PR[k];continue}if(p.pid!==k){delete PR[k];PR[p.pid]=p}for(const s of p.shots)for(const c of s.cells)if(c.has&&c.kind!=="demo"&&!(await getClip(c.id))){c.has=false;c.thumb=null}}saveAll();await loadLogo();restoreSpot()})();
+</script>
+</body>
+</html>
