@@ -388,7 +388,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-x,3);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const VERSION="0.2",APP_DATE="12/12/2026";
+const VERSION="0.3",APP_DATE="12/12/2026";
 const APP_URL=location.origin+location.pathname;
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
@@ -502,13 +502,13 @@ const TEMPLATES=[
    {lay:"split4",d:3.6,people:true,name:"ארבעה חברים",cells:[["הראשון","פנים מקרוב, שלוש שניות בלי לדבר.","😀"],["השני","אותה זווית, אותו מרחק.","😎"],["השלישי","אותה זווית, אותו מרחק.","🤓"],["הרביעי","ומי שלא מפסיק לצחוק.","😂"]],cap:""},
    {lay:"full",d:4,talk:true,people:true,em:"🎤",name:"הסיפור הקבוע",what:"מישהו מספר את הסיפור שכולם כבר מכירים. עומדים קרוב. עד 15 שניות, והקול נכנס חזק.",cap:""},
    {lay:"full",d:3,em:"🍾",name:"אחרי",what:"אותו שולחן, אותה זווית כמו בשוט 2, בסוף הערב.",cap:"אחרי"}]},
- {id:"bday",name:"ברכה ליום הולדת",tag:"שלושה שוטים, ושולחים",color:"#d98a5f",desc:"סרטון קצר לחבר או לחברה: כרטיס עם השם, נר, ברכה שלכם ותמונה ביחד.",
+ {id:"bday",music:"bday",name:"ברכה ליום הולדת",tag:"שוט, ברכה ותמונה",color:"#d98a5f",desc:"סרטון קצר לחבר או לחברה: כרטיס עם השם, שוט מגניב, ברכה שלכם ותמונה ביחד.",
   end:["חוגגים כשנפגשים","",""],
   shots:[
-   {lay:"full",d:3,map:true,bday:true,em:"🎈",name:"כרטיס הברכה",what:"כרטיס שהאפליקציה מציירת, בלי צילום. לוחצים על המסגרת וכותבים את השם. אפשר להוסיף גיל.",m:{st:"bday",t:"מזל טוב",n:"",age:""},cap:""},
-   {lay:"full",d:2.6,em:"🎂",name:"הנר",what:"מקרוב: נר אחד נדלק. על עוגה, על מאפין, או על פרוסת לחם. מתחילים לצלם לפני ההדלקה.",cap:"היום זה היום שלך"},
+   {lay:"full",d:3.6,map:true,bday:true,sfx:"confetti",em:"🎈",name:"כרטיס הברכה",what:"כרטיס שהאפליקציה מציירת, בלי צילום. לוחצים על המסגרת, וכותבים למי הברכה ומה מאחלים. אפשר להוסיף גיל.",m:{st:"bday",t:"מזל טוב",n:"",age:""},cap:"אוהבים אותך המון, מכולנו"},
+   {lay:"full",d:2.6,em:"🎉",name:"שוט לפני הברכה",what:"משהו קצר ומגניב שפותח את הברכה. בוחרים רעיון אחד: קופצים פתאום לתוך הפריים · זורקים קונפטי אל העדשה · יד מכסה את העדשה ומתרחקת · מרימים שלט עם השם · כולם צועקים את השם מרחוק.",cap:"מוכנים?"},
    {lay:"full",d:4,selfie:true,em:"🤳",name:"הברכה",what:"המצלמה הקדמית נפתחת לבד. אומרים את השם, רגע אחד שעברתם ביחד ואיחול אחד. עד 15 שניות, והקול נכנס חזק.",cap:""},
-   {lay:"full",d:2.4,em:"🌬️",name:"מכבים",what:"אותה זווית כמו בנר. מישהו נושף, ומחכים לעשן.",cap:"משאלה אחת. בשקט."},
+   {gone:true,lay:"full",d:2.4,em:"🌬️",name:"מכבים",what:"אותה זווית כמו בנר. מישהו נושף, ומחכים לעשן.",cap:"משאלה אחת. בשקט."},
    {lay:"full",d:3,em:"📸",name:"תמונה ביחד",what:"לוחצים על המסגרת ובוחרים מהגלריה תמונה שלכם ביחד. כמה שיותר ישנה, יותר טוב. אין תמונה? משאירים ריק והיא לא נכנסת.",cap:"מאז ועד היום"}]}
 ];
 const TPL=Object.fromEntries(TEMPLATES.map(t=>[t.id,t]));
@@ -522,7 +522,7 @@ function PN(l,ci){return HZ()&&l==="split2"?["מימין","משמאל"][ci]:PART
 const LAY={full:[[0,0,1,1]],split2:[[0,0,1,.5],[0,.5,1,.5]],split3:[[0,0,1,.5],[.5,.5,.5,.5],[0,.5,.5,.5]],split4:[[.5,0,.5,.5],[0,0,.5,.5],[.5,.5,.5,.5],[0,.5,.5,.5]]};
 const LAYNAME={full:"מסך מלא",split2:"מסך מפוצל לשניים",split4:"מסך מפוצל לארבעה"};
 const PARTNAME={split2:["למעלה","למטה"],split4:["ימין למעלה","שמאל למעלה","ימין למטה","שמאל למטה"]};
-const tplDur=t=>t.shots.reduce((a,s)=>a+s.d,0)+END_D;
+const tplDur=t=>t.shots.reduce((a,s)=>a+(s.gone?0:s.d),0)+END_D;
 /* each project keeps its own shot list: def = index of a template shot, or an object for a shot you added */
 function SD(i,p){p=p||P;const s=p.shots[i];return s.def&&typeof s.def==="object"?s.def:TPL[p.tid].shots[s.def!=null?s.def:i]}
 const SELFIE_MAX=15,SHOT_MAX=15;
@@ -553,9 +553,9 @@ const LS="daylab.projects";
 let PR={};try{PR=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){PR={}}
 let P=null;
 function saveAll(){if(P)P.at=Date.now();try{localStorage.setItem(LS,JSON.stringify(PR))}catch(e){toast("אין מקום לשמור בטלפון.")}}
-function newShot(tid,i,st){const sh=TPL[tid].shots[i];return{def:i,cap:sh.cap||"",cells:LAY[sh.lay].map((_,ci)=>({id:`${tid}-${i}-${ci}-${st}`,has:false}))}}
+function newShot(tid,i,st){const sh=TPL[tid].shots[i];return{def:i,cap:sh.cap||"",...(sh.sfx?{sfx:sh.sfx}:{}),cells:LAY[sh.lay].map((_,ci)=>({id:`${tid}-${i}-${ci}-${st}`,has:false}))}}
 function newProj(tid){const t=TPL[tid],st=Date.now().toString(36);
-  return{pid:tid+"-"+st,at:Date.now(),tid,shots:t.shots.map((_,i)=>newShot(tid,i,st)),end:[...t.end],music:"none",field:true,q:"sd"}}
+  return{pid:tid+"-"+st,at:Date.now(),tid,shots:t.shots.map((s,i)=>s.gone?null:newShot(tid,i,st)).filter(Boolean),end:[...t.end],music:t.music||"none",field:true,q:"sd"}}
 /* a trip = one project. A template keeps one unnamed draft; once the trip gets a group, date and place it is saved under "הסרטונים שלי" */
 const draftOf=tid=>Object.values(PR).find(p=>p.tid===tid&&!p.info&&!realShots(p));
 const realShots=p=>p.shots.reduce((a,s)=>a+s.cells.filter(c=>c.has&&c.kind!=="demo"&&c.kind!=="map").length,0);
@@ -654,7 +654,9 @@ async function tidyMp4(blob,cover){
   return{blob:new Blob([ftyp,build(head),be(size+8),asc("mdat"),...chunks.map(c=>u8.subarray(c.off,c.off+c.size))],{type:"video/mp4"}),dur,phone:T.every(t=>t.video?/^avc/.test(codec(t)):codec(t)==="mp4a")}}
 
 /* ============ DRAWING ============ */
-function segs(p){const t=TPL[p.tid];let t0=0;const out=[];
+/* the wish on a birthday card is the shot's caption: it is drawn inside the card, big and light */
+function syncCards(p){for(const s of p.shots){const m=s.cells[0]&&s.cells[0].map;if(m&&m.st==="bday")m.msg=s.nocap||p.tstyle==="none"?"":(s.cap||"").trim()}}
+function segs(p){syncCards(p);const t=TPL[p.tid];let t0=0;const out=[];
   p.shots.forEach((ps,i)=>{const sh=SD(i,p);if(!ps.cells.some(c=>c.has))return;const d=shotD(sh,ps);const cells=ps.cells.filter(c=>c.has);out.push({kind:"shot",i,sh,ps,cells,lay:liveLay(sh,ps,cells.length),t0,d});t0+=d});
   if(out.length&&!p.noend)out.push({kind:"end",t0,d:END_D});return out}
 const totalOf=S=>S.length?S[S.length-1].t0+S[S.length-1].d:0;
@@ -707,11 +709,16 @@ function drawBday(ctx,x,y,w,h,lt,d,m,rnd){const k=Math.min(w,h)/720,tall=h>w,g=c
   const bal=(bx,by,r,c,dl,txt)=>{const e=ease(clamp((lt-dl)/1.1,0,1)),cy=by+(1-e)*(y+h+r*2-by)+Math.sin(lt*1.5+dl*9)*5*k;ctx.strokeStyle="rgba(255,241,214,.5)";ctx.lineWidth=2.5*k;ctx.beginPath();ctx.moveTo(bx,cy+r*1.2);ctx.quadraticCurveTo(bx+r*.35,cy+r*2,bx,cy+r*2.9);ctx.stroke();
     ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(bx,cy,r,r*1.18,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(bx-r*.12,cy+r*1.28);ctx.lineTo(bx+r*.12,cy+r*1.28);ctx.lineTo(bx,cy+r*1.12);ctx.fill();ctx.fillStyle="rgba(255,255,255,.28)";ctx.beginPath();ctx.ellipse(bx-r*.38,cy-r*.5,r*.15,r*.28,.5,0,7);ctx.fill();
     if(txt){ctx.fillStyle="#2c1a2c";ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`900 ${r*(txt.length>2?.72:.95)}px Heebo,sans-serif`;ctx.fillText(txt,bx,cy+r*.06)}};
-  const U=tall?w:w*.5,by=y+h*(tall?.27:.34),c0=x+w*(tall?.5:.24),age=(m.age||"").trim();
+  const msg=(m.msg||"").trim(),U=tall?w:w*.5,by=y+h*(tall?(msg?.18:.25):.34),c0=x+w*(tall?.5:.22),age=(m.age||"").trim();
   bal(c0-U*.27,by+U*.06,U*.12,"#e2907a",.15);bal(c0+U*.27,by+U*.04,U*.125,"#93b99a",.3);bal(c0,by,U*(age?.18:.15),"#f3c57d",0,age);
-  const tx=x+w*(tall?.5:.66),mw=w*(tall?.84:.56),t=(m.t||"").trim(),n=(m.n||"").trim(),ty=y+h*(tall?.6:.42);
-  const line=(s,cy,size,col,dl)=>{if(!s)return;const a=clamp((lt-dl)/.45,0,1);if(a<=0)return;ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`900 ${size}px Heebo,sans-serif`;const q=Math.min(1,mw/ctx.measureText(s).width);ctx.font=`900 ${size*q}px Heebo,sans-serif`;ctx.globalAlpha=a;ctx.fillStyle=col;ctx.fillText(s,tx,cy);ctx.globalAlpha=1};
-  line(t?(n?t+",":t+"!"):"",n?ty:ty+50*k,(n?74:108)*k,"#fff1d6",.5);line(n?n+"!":"",t?ty+118*k:ty+50*k,128*k,"#f3c57d",.85)}
+  const tx=x+w*(tall?.5:.67),mw=w*(tall?.88:.58),t=(m.t||"").trim(),n=(m.n||"").trim(),L=[];
+  const F=s=>`900 ${s}px Heebo,sans-serif`,one=(s,size,col,dl)=>{if(!s)return;ctx.font=F(size);const z=size*Math.min(1,mw/ctx.measureText(s).width);L.push([s,z,col,dl,z*1.12])};
+  one(t?(n?t+",":t+"!"):"",(n?84:124)*k,"#fff1d6",.4);one(n?n+"!":"",156*k,"#f3c57d",.65);
+  if(msg){const z=(msg.length>34?62:74)*k;ctx.font=F(z);wrap(ctx,msg,mw).slice(0,4).forEach((s,i)=>L.push([s,z,"#ffffff",1,z*1.22,!i&&L.length?34*k:0]))}
+  /* the block sits in the middle of the frame, under the balloons */
+  const tot=L.reduce((s,l)=>s+l[4]+(l[5]||0),0);let cy=y+h*(tall?(msg?.54:.6):.5)-tot/2;
+  ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(30,10,30,.55)";ctx.shadowBlur=14*k;
+  for(const [s,z,col,dl,lh,gap] of L){cy+=(gap||0)+lh/2;const al=clamp((lt-dl)/.45,0,1);if(al>0){ctx.font=F(z);ctx.globalAlpha=al;ctx.fillStyle=col;ctx.fillText(s,tx,cy)}cy+=lh/2}ctx.globalAlpha=1;ctx.shadowBlur=0}
 /* "the day in numbers": bars that grow from the right, up to 4 rows the user writes. m.g = [[label, number], ...] */
 const graphRows=m=>(m.g||[]).map(([l,v])=>[(l||"").trim(),parseFloat(String(v).replace(",","."))]).filter(r=>r[0]&&isFinite(r[1])&&r[1]>=0).slice(0,4);
 function drawGraph(ctx,x,y,w,h,lt,d,m){const k=Math.min(w,h)/720,R=graphRows(m),g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,"#f4ecdb");g.addColorStop(1,"#e6d9bd");ctx.fillStyle=g;ctx.fillRect(x,y,w,h);if(!R.length)return;
@@ -820,7 +827,7 @@ function drawShot(ctx,W,H,s,lt,withCap){const k=Math.min(W,H)/720,split=s.lay!==
   LAYOF(s.lay).forEach((r,ci)=>drawCell(ctx,s.cells[ci],r[0]*W+g,r[1]*H+g,r[2]*W-2*g,r[3]*H-2*g,lt,s.d,k,split));
   if(P.look&&LOOKS[P.look]&&P.look!=="none"&&!s.sh.map)tint(ctx,W,H,P.look);
   if(withCap)caption(ctx,W,H,s,lt)}
-function caption(ctx,W,H,s,lt){const txt=(s.ps.cap||"").trim();if(!txt||s.ps.nocap||P.tstyle==="none")return;const k=Math.min(W,H)/720,big=s.i===0&&!s.sh.map,full=s.lay==="full",onMap=!!s.sh.map;
+function caption(ctx,W,H,s,lt){if(s.sh.bday)return;const txt=(s.ps.cap||"").trim();if(!txt||s.ps.nocap||P.tstyle==="none")return;const k=Math.min(W,H)/720,big=s.i===0&&!s.sh.map,full=s.lay==="full",onMap=!!s.sh.map;
   const a=clamp((lt-.25)/.5,0,1)*clamp((s.d-lt)/.25,0,1);if(a<=0)return;
   const st=P.tstyle||"clean",fo=FONTS[FONT()],size=(big?74:54)*k*fo.k;ctx.save();ctx.font=fo.css(size,false);ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
   const lines=wrap(ctx,txt,W*.8),lh=size*1.2,cy=s.sh.map?H*.14:P.tpos==="low"?H-(lines.length-1)*lh/2-Math.min(W,H)*(HZ()?.13:.42):full?H*(big?.45:.68):H*.5,y0=cy-(lines.length-1)*lh/2+(1-ease(a))*16*k;
@@ -939,6 +946,16 @@ let prevA=null;async function previewMusic(k){try{if(prevA){prevA.pause();prevA=
   if(!u)return;const a=new Audio(u);prevA=a;a.volume=.8;await a.play();setTimeout(()=>{if(prevA===a){a.pause();prevA=null}},9000)}catch(e){}}
 /* two original tunes, written for the app: no rights issues on Instagram */
 const MUSIC={
+  /* Happy Birthday to You: the tune is in the public domain, this recording is made inside the app */
+  bday(oc,T,out){const B=.54,M=[[74,.75],[74,.25],[76,1],[74,1],[79,1],[78,2],[74,.75],[74,.25],[76,1],[74,1],[81,1],[79,2],[74,.75],[74,.25],[86,1],[83,1],[79,1],[78,1],[76,1],[84,.75],[84,.25],[83,1],[79,1],[81,1],[79,3]],
+      G=[55,62,67,71],D=[50,62,66,69],C=[48,64,67,72],H=[G,D,D,G,G,C,[G,G,D],G],run=(H.length+1)*3*B;
+    const box=(f,t,l)=>{pluck(oc,out,f,t,l,"sine",1.7);pluck(oc,out,f*2,t,l*.28,"sine",.9);pluck(oc,out,f*4.01,t,l*.09,"sine",.35)};
+    for(let r=0,t0=.25;t0<T-2;r++,t0+=run){let t=t0;
+      for(const [m,b] of M){if(t<T-.3){box(mid(m),t,.15);if(r%2)box(mid(m+12),t+.012,.05)}t+=b*B}
+      H.forEach((c,i)=>{for(let q=0;q<3;q++){const tt=t0+(1+i*3+q)*B,ch=Array.isArray(c[0])?c[q]:c;if(tt>T-.3)return;
+        if(!q)voice(oc,out,"triangle",mid(ch[0]-(ch[0]>52?12:0)),tt,B*1.7,.12,.012,.25,0,700);
+        else [1,2,3].forEach((x,n)=>pluck(oc,out,mid(ch[x]),tt+n*.014,.05,"triangle",.5));
+        hit(oc,out,tt,q?7500:180,q?.03:.1,q?.05:.12,q?"highpass":"lowpass")}})}},
   open(oc,T,out){const CH=[[62,66,69,50],[61,64,69,45],[59,62,66,47],[59,62,67,43]],bar=3;
     for(let i=0,t=0;t<T;i++,t+=bar){const c=CH[i%4],dur=Math.min(bar+1.2,T-t+.6);
       c.slice(0,3).forEach(m=>{voice(oc,out,"sawtooth",mid(m),t,dur,.016,1,1.1,-8,1100);voice(oc,out,"sawtooth",mid(m),t,dur,.016,1,1.1,8,1100)});
@@ -948,7 +965,7 @@ const MUSIC={
     for(let i=0,t=0;t<T;i++,t+=3.2){const c=CH[i%4],dur=Math.min(4.2,T-t+.6);c.forEach(m=>voice(oc,out,"sine",mid(m),t,dur,.035,1.2,1.2,0,0))}
     for(let t=.6;t<T-1.2;t+=.8){if(rnd()<.72){const m=sc[Math.floor(rnd()*sc.length)];pluck(oc,out,mid(m),t,.07,"sine",1.8);pluck(oc,out,mid(m+12),t,.012,"triangle",.6)}}}};
 /* ---- sound effects: made inside the app (no recordings, no rights issues). One effect per shot, under the field sound. ---- */
-const SFX_LIST=[["","בלי"],["steps","צעדים"],["rain","גשם"],["thunder","ברק ורעם"],["coffee","קפה רותח"],["birds","ציפורים"],["forest","הליכה ביער"],["waves","גלים"],["wind","רוח"]];
+const SFX_LIST=[["","בלי"],["steps","צעדים"],["rain","גשם"],["thunder","ברק ורעם"],["coffee","קפה רותח"],["birds","ציפורים"],["forest","הליכה ביער"],["waves","גלים"],["wind","רוח"],["confetti","🎉 קונפטי"]];
 function noiseBuf(oc){if(oc._nb)return oc._nb;const n=oc.sampleRate*2,b=oc.createBuffer(1,n,oc.sampleRate),d=b.getChannelData(0);let br=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;d[i]=w}oc._nb=b;return b}
 function nz(oc,out,t,dur,type,f,q,lvl,att,rel){const s=oc.createBufferSource();s.buffer=noiseBuf(oc);s.loop=true;const fl=oc.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||.7;const g=oc.createGain();
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+(att||.005));g.gain.setValueAtTime(lvl,Math.max(t+(att||.005),t+dur-(rel||.05)));g.gain.linearRampToValueAtTime(0,t+dur);
@@ -959,6 +976,9 @@ function chirp(oc,out,t,f0,f1,len,lvl){const o=oc.createOscillator();o.type="sin
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+len*.2);g.gain.linearRampToValueAtTime(0,t+len);o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.02)}
 const R01=()=>Math.random();
 const SFX={
+  confetti(oc,o,t,d){hit(oc,o,t+.12,1400,1.5,.09);hit(oc,o,t+.12,240,1.3,.16,"lowpass");hit(oc,o,t+.14,5200,.5,.3,"highpass");
+    for(let i=0;i<46;i++){const x=.22+Math.pow(R01(),1.5)*Math.min(1.9,d-.4);hit(oc,o,t+x,3200+R01()*5200,.17*(1-x/2.6),.025+R01()*.04)}
+    [79,83,86,91,95].forEach((m,i)=>pluck(oc,o,mid(m+12),t+.2+i*.07,.07,"sine",.9))},
   steps(oc,o,t,d,soft){for(let x=t+.15,i=0;x<t+d-.1;x+=.52+R01()*.06,i++){const l=(i%2?.5:.65)*(soft?.5:1);hit(oc,o,x,220,l*.9,.09,"lowpass");for(let j=0;j<7;j++)hit(oc,o,x+j*.012+R01()*.02,2200+R01()*2500,l*.35,.05)}},
   rain(oc,o,t,d){nz(oc,o,t,d,"highpass",2500,.5,.22,.4,.4);nz(oc,o,t,d,"lowpass",600,.5,.12,.4,.4);for(let x=t;x<t+d;x+=.01+R01()*.03)hit(oc,o,x,2000+R01()*5000,.08+R01()*.15,.02,"bandpass")},
   thunder(oc,o,t,d){const c=t+.2;hit(oc,o,c,4000,.9,.25,"highpass");hit(oc,o,c+.02,900,.7,.4,"bandpass");const r=nz(oc,o,c+.05,Math.max(1,d-.25),"lowpass",160,.8,1,.3,1.6);r.fl.frequency.setValueAtTime(400,c);r.fl.frequency.exponentialRampToValueAtTime(90,c+d*.8);for(let j=0;j<5;j++)hit(oc,o,c+.3+R01()*Math.min(2,d-.5),120,.5,.6,"lowpass")},
@@ -969,7 +989,7 @@ const SFX={
   wind(oc,o,t,d,lv){const a=nz(oc,o,t,d,"bandpass",500,2.5,.8*(lv||1),.6,.8);for(let x=t,i=0;x<t+d;x+=.8,i++){a.fl.frequency.linearRampToValueAtTime(300+R01()*700,Math.min(t+d,x+.8))}nz(oc,o,t,d,"lowpass",200,.7,.35*(lv||1),.6,.8)}
 };
 /* measured loudness of each effect at gain .7 (RMS dB), so every effect plays at the same level; then low / medium / high */
-const SFX_RMS={birds:-31.9,coffee:-22.5,forest:-35,rain:-21.7,steps:-41.8,thunder:-26.9,waves:-22.3,wind:-28.2};
+const SFX_RMS={confetti:-34,birds:-31.9,coffee:-22.5,forest:-35,rain:-21.7,steps:-41.8,thunder:-26.9,waves:-22.3,wind:-28.2};
 const SFX_LV={low:-38,mid:-31,high:-25};
 const sfxGain=(k,mus)=>.7*Math.pow(10,((SFX_LV[(P&&P.sfxLv)||"mid"]-(mus?2:0))-(SFX_RMS[k]||-30))/20);
 function limiter(oc){const l=oc.createDynamicsCompressor();l.threshold.value=-6;l.knee.value=0;l.ratio.value=20;l.attack.value=.002;l.release.value=.15;return l}
@@ -1068,7 +1088,7 @@ function renderTpls(){offPage("tpls");
   $("#view").innerHTML=`${BACK}<h1 class="ptitle">סרטון חדש</h1>
     <p class="small" style="color:var(--dim);font-size:15px;margin:6px 4px 0">בוחרים תבנית, מצלמים כל שוט עד 15 שניות לפי הרשימה, ומקבלים סרטון של כחצי דקה. לא מתאים שוט או כתובית? מסירים. הכול נשמר לבד.</p>
     <div class="tcards">${TEMPLATES.map(t=>`<button class="tcard" data-t="${t.id}">${miniFrame(t)}<div class="tx"><h2>${esc(t.name)}</h2><span class="tag">${esc(t.tag)}</span><p>${esc(t.desc)}</p>
-      <div class="meta"><span>${t.shots.length} שוטים · ${mmss(tplDur(t))}</span></div></div></button>`).join("")}</div>
+      <div class="meta"><span>${t.shots.filter(s=>!s.gone).length} שוטים · ${mmss(tplDur(t))}</span></div></div></button>`).join("")}</div>
     <div class="note warm"><b>מצלמים אנשים?</b> רק מי שיודע שמצלמים ומסכים. ילדים של אחרים: רק באישור ההורים.</div>`;
   bindGate();scrollTo(0,0)}
 /* all saved trips */
@@ -1085,7 +1105,7 @@ function cellBtn(t,si,ci,c,lay){const r=LAYOF(lay)[ci];const st=`left:${r[0]*100
   const sd=SD(si),lab=sd.map?(sd.bday?"כתיבת הברכה":sd.graph?"הוספת הגרף":"הוספת המפה"):lay==="full"?"צילום":SD(si).cells[ci][0];
   return `<button class="cell${c.has?" has":""}" style="${st}" data-si="${si}" data-ci="${ci}" aria-label="${esc(lab)}">${c.has?(c.thumb?`<img src="${c.thumb}" alt="">`:"")+(c.kind==="demo"?'<span class="demo">דוגמה</span>':""):`<span class="plus">+</span>${lay==="split4"?"":`<span>${esc(lab)}</span>`}`}</button>`}
 function renderProj(){view="proj";document.body.classList.remove("atgate");const t=TPL[P.tid];$("#dock").hidden=false;document.body.classList.toggle("hz",HZ());
-  const n=P.shots.length,done=P.shots.filter(s=>s.cells.every(c=>c.has)).length,S=segs(P);
+  const n=P.shots.length,done=P.shots.filter(s=>s.cells.every(c=>c.has)).length,S=segs(P);for(const s of P.shots){const m=s.cells[0].map;if(s.cells[0].has&&m&&m.st==="bday")s.cells[0].thumb=mapThumb(m)}
   $("#view").innerHTML=`<button class="back" id="backHome">→ חזרה</button>
     <div class="phead"><h1>${esc(t.name)}</h1><div class="sub">${esc(t.tag)} · ${n} שוטים · סרטון של ${mmss(projDur(P))}${t.temp?" · תבנית זמנית":""}</div><div class="seg raproj" style="margin-top:10px"><button data-ra="v" class="${HZ()?"":"on"}">▯ לאורך · אינסטגרם</button><button data-ra="h" class="${HZ()?"on":""}">▭ לרוחב · יוטיוב</button></div><div class="tinfo">${P.info?`<span><b>${esc(tripName(P))}</b>${P.info.date?" · "+fmtDate(P.info.date):""}</span><button class="linkbtn" id="tripEdit">✎ שינוי</button>`:`<button class="linkbtn" id="tripEdit">שמירת הסרטון: שם, תאריך ומקום</button>`}</div><div class="prog"><i style="width:${n?done/n*100:0}%"></i></div>
     <div class="design"><div class="dhead">הכתוביות בסרטון</div><div class="dgrid"><div class="dprev${HZ()?" hz":""}"><canvas id="pjPrev" width="360" height="640"></canvas><span>ככה זה ייראה</span></div><div class="dctl">
@@ -1098,9 +1118,10 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
       ${sh.lay==="full"?`<p class="what">${esc(sh.what)}</p>`:`<ul class="parts">${sh.cells.map((c,ci)=>`<li><b>${PN(sh.lay,ci)}, ${esc(c[0])}:</b> ${esc(c[1])}</li>`).join("")}</ul><p class="what">חלק שלא צולם לא משאיר חור: המסך מסתדר לפי מה שיש.</p>`}
       ${sh.people?`<p class="priv">אנשים בשוט: רק מי שיודע ומסכים.</p>`:""}</div>
       <div class="side"><div class="frame">${ps.cells.map((c,ci)=>cellBtn(t,i,ci,c,sh.lay)).join("")}</div></div>
-      <label class="cap capt${ps.nocap||P.tstyle==="none"?" off":""}"><span>${i===0?"כתובית ראשית":"כתובית"} ✎</span><input data-cap="${i}" value="${esc(ps.cap)}" placeholder="בלי כתובית · נוגעים כדי לכתוב" maxlength="60" style="font:${esc(FONTS[FONT()].css(20*FONTS[FONT()].k))}"><button type="button" class="capx" data-capx="${i}"${ps.cap?"":" hidden"}>${ps.nocap?"החזרה":"הסרה"}</button></label>
-      <div class="cap lenrow"><span>אורך בסרטון</span><button data-len="${i}" data-d="-0.5" aria-label="קצר יותר">−</button><b>${shotD(sh,ps).toFixed(1)} שנ׳${trimLen(soloOf(ps))?" ✂️":""}</b><button data-len="${i}" data-d="0.5" aria-label="ארוך יותר">+</button></div>
-      ${sh.map&&ps.cells[0].has?mapFields(i,ps.cells[0].map||{}):""}
+      ${sh.bday&&ps.cells[0].has?mapFields(i,ps.cells[0].map||{}):""}
+      <label class="cap capt${ps.nocap||P.tstyle==="none"?" off":""}"><span>${sh.bday?"מה מאחלים?":i===0?"כתובית הפתיחה (הגדולה)":"כתובית"} ✎</span><input data-cap="${i}" value="${esc(ps.cap)}" placeholder="${sh.bday?"כותבים כאן את הברכה":"בלי כתובית · נוגעים כדי לכתוב"}" maxlength="60" style="font:${esc(FONTS[FONT()].css(20*FONTS[FONT()].k))}"><button type="button" class="capx" data-capx="${i}"${ps.cap?"":" hidden"}>${ps.nocap?"החזרה":"הסרה"}</button></label>
+      <div class="cap lenrow"><span>כמה זמן על המסך</span><button data-len="${i}" data-d="-0.5" aria-label="קצר יותר">−</button><b>${shotD(sh,ps).toFixed(1)} שנ׳${trimLen(soloOf(ps))?" ✂️":""}</b><button data-len="${i}" data-d="0.5" aria-label="ארוך יותר">+</button></div>
+      ${sh.map&&!sh.bday&&ps.cells[0].has?mapFields(i,ps.cells[0].map||{}):""}
       <label class="cap"><span>אפקט סאונד</span><select data-sfx="${i}">${SFX_LIST.map(([k,n])=>`<option value="${k}"${(ps.sfx||"")===k?" selected":""}>${n}</option>`).join("")}</select><button class="sfxplay" data-sfxp="${i}" aria-label="השמעה">▶</button></label>
       <div class="xctl"><button data-mv="${i}" data-dir="-1" ${i===0?"disabled":""}>↑ למעלה</button><button data-mv="${i}" data-dir="1" ${i===P.shots.length-1?"disabled":""}>↓ למטה</button><button class="rm" data-del="${i}">✕ הסרת השוט</button></div></article>`}).join("")}
     <button class="btn addshot" id="addShot">+ הוספת שוט</button>
@@ -1141,7 +1162,7 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
   document.querySelectorAll("[data-sfxp]").forEach(b=>b.onclick=()=>{const k=P.shots[+b.dataset.sfxp].sfx;if(k)previewSfx(k);else toast("בוחרים קודם אפקט מהרשימה")});
   $("#addShot").onclick=addShotSheet;
   document.querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>b.closest(".shot").classList.toggle("open"));
-  document.querySelectorAll("[data-cap]").forEach(inp=>inp.oninput=()=>{const ps=P.shots[+inp.dataset.cap],x=inp.parentNode.querySelector(".capx");ps.cap=inp.value;if(ps.nocap){delete ps.nocap;x.textContent="הסרה"}if(P.tstyle!=="none")inp.parentNode.classList.remove("off");x.hidden=!inp.value;saveAll();clearTimeout(pjPreview.t);pjPreview.t=setTimeout(()=>pjPreview(+inp.dataset.cap),250)});
+  document.querySelectorAll("[data-cap]").forEach(inp=>inp.oninput=()=>{const ps=P.shots[+inp.dataset.cap],x=inp.parentNode.querySelector(".capx");ps.cap=inp.value;if(ps.nocap){delete ps.nocap;x.textContent="הסרה"}if(P.tstyle!=="none")inp.parentNode.classList.remove("off");x.hidden=!inp.value;const cm=ps.cells[0].map;if(cm&&cm.st==="bday"){syncCards(P);ps.cells[0].thumb=mapThumb(cm);const im=inp.closest(".shot").querySelector(".cell img");if(im)im.src=ps.cells[0].thumb}saveAll();clearTimeout(pjPreview.t);pjPreview.t=setTimeout(()=>pjPreview(+inp.dataset.cap),250)});
   document.querySelectorAll("[data-capx]").forEach(b=>b.onclick=e=>{e.preventDefault();const ps=P.shots[+b.dataset.capx];if(ps.nocap)delete ps.nocap;else ps.nocap=true;saveAll();keepY();toast(ps.nocap?"הכתובית הוסרה מהסרטון":"הכתובית חזרה")});
   $("#pjAll").onclick=()=>{if(P.tstyle==="none")P.tstyle=P.tprev||"clean";else{P.tprev=P.tstyle||"clean";P.tstyle="none"}saveAll();keepY();toast(P.tstyle==="none"?"כל הכתוביות הוסרו. את הסיום מסירים בנפרד, בתחתית הדף.":"הכתוביות חזרו",4000)};
   $("#endX").onclick=()=>{if(P.noend)delete P.noend;else P.noend=true;saveAll();keepY();toast(P.noend?"הסרטון נגמר בשוט האחרון":"הסיום חזר")};
@@ -1163,7 +1184,7 @@ function tripSheet(leaving,then,tp){const p=tp||P,i=p.info||{},today=new Date(Da
     if(!g&&!pl){toast("כתבו לפחות שם או מקום");return}
     p.info={group:g,date:d,dest:pl};p.at=Date.now();saveAll();$("#sheet").hidden=true;toast("הסרטון נשמר ב\"הסרטונים שלי\" ✓");then()};
   $("#tiNo").onclick=()=>{$("#sheet").hidden=true;if(leaving){tripAsked.add(p.pid);then()}}}
-function mapFields(i,m){if(m.st==="bday")return [["t","ברכה","מזל טוב",22],["n","שם","למי שולחים?",18],["age","גיל","לא חובה",3]].map(([f,l,ph,mx])=>`<label class="cap"><span>${l}</span><input data-map="${i}" data-f="${f}" value="${esc(m[f]||"")}" maxlength="${mx}" placeholder="${ph}"${f==="age"?' inputmode="numeric"':""}></label>`).join("");if(m.st==="graph")return `<div class="small">עד ארבע שורות. שורה ריקה לא מופיעה.</div>`+[0,1,2,3].map(r=>{const q=(m.g||[])[r]||["",""];return `<div class="cap grow"><input data-g="${i}" data-r="${r}" data-k="0" value="${esc(q[0])}" maxlength="18" placeholder="מה ספרתם" aria-label="שורה ${r+1}: מה ספרתם"><input data-g="${i}" data-r="${r}" data-k="1" value="${esc(q[1])}" maxlength="7" inputmode="decimal" placeholder="כמה" aria-label="שורה ${r+1}: כמה"></div>`}).join("");const st=m.st||"mount",fl=st==="flight";
+function mapFields(i,m){if(m.st==="bday")return [["n","למי הברכה?","כותבים שם",18],["t","פתיחה","מזל טוב",22],["age","גיל","לא חובה",3]].map(([f,l,ph,mx])=>`<label class="cap"><span>${l}</span><input data-map="${i}" data-f="${f}" value="${esc(m[f]||"")}" maxlength="${mx}" placeholder="${ph}"${f==="age"?' inputmode="numeric"':""}></label>`).join("");if(m.st==="graph")return `<div class="small">עד ארבע שורות. שורה ריקה לא מופיעה.</div>`+[0,1,2,3].map(r=>{const q=(m.g||[])[r]||["",""];return `<div class="cap grow"><input data-g="${i}" data-r="${r}" data-k="0" value="${esc(q[0])}" maxlength="18" placeholder="מה ספרתם" aria-label="שורה ${r+1}: מה ספרתם"><input data-g="${i}" data-r="${r}" data-k="1" value="${esc(q[1])}" maxlength="7" inputmode="decimal" placeholder="כמה" aria-label="שורה ${r+1}: כמה"></div>`}).join("");const st=m.st||"mount",fl=st==="flight";
   const sel=(f,l,opt)=>`<label class="cap"><span>${l}</span><select data-mpl="${i}" data-f="${f}">${opt?'<option value="">בלי עצירה</option>':""}${PLACES.map(p=>`<option value="${p[0]}"${m[f]===p[0]?" selected":""}>${p[1]}</option>`).join("")}</select></label>`;
   const txt=(f,l,ph)=>`<label class="cap"><span>${l}</span><input data-map="${i}" data-f="${f}" value="${esc(m[f]||"")}" maxlength="28"${ph?` placeholder="${ph}"`:""}></label>`;
   return `<label class="cap"><span>סוג המפה</span><select data-mapst="${i}">${MAPST.map(([v,n])=>`<option value="${v}"${v===st?" selected":""}>${n}</option>`).join("")}</select></label>`+
@@ -1211,7 +1232,7 @@ async function trimSheet(si,ci,after){const sh=SD(si),c=P.shots[si].cells[ci];co
   $("#trNo").onclick=close;
   $("#trReset").onclick=()=>{delete c.tin;delete c.tout;saveAll();toast("השוט חזר לאורך הרגיל");close()};
   $("#trOk").onclick=()=>{c.full=+D.toFixed(2);if(A<.05&&B>D-.05){delete c.tin;delete c.tout}else{c.tin=+A.toFixed(2);c.tout=+B.toFixed(2)}saveAll();toast(`✂️ השוט נשמר: ${(B-A).toFixed(1)} שנ׳`);close()}}
-function addShotSheet(){const gone=TPL[P.tid].shots.map((_,i)=>i).filter(i=>!P.shots.some(s=>s.def===i));$("#sheetBox").innerHTML=`<h2>הוספת שוט</h2>
+function addShotSheet(){const gone=TPL[P.tid].shots.map((_,i)=>i).filter(i=>!TPL[P.tid].shots[i].gone&&!P.shots.some(s=>s.def===i));$("#sheetBox").innerHTML=`<h2>הוספת שוט</h2>
   ${gone.length?`<p class="small">שוטים שהסרתם. לחיצה מחזירה למקום:</p><div class="pick">${gone.map(i=>`<button class="btn" data-back="${i}">↩ ${esc(TPL[P.tid].shots[i].name)}</button>`).join("")}</div><p class="small" style="margin-top:14px">או שוט חדש:</p>`:""}
   <label class="cap" style="margin-top:6px"><span>איפה?</span><select id="addPos"><option value="0">בהתחלה, לפני שוט 1</option>${P.shots.map((x,i)=>`<option value="${i+1}"${i===P.shots.length-1?" selected":""}>${i===P.shots.length-1?"בסוף, ":""}אחרי ${i+1}. ${esc(SD(i).name)}</option>`).join("")}</select></label>
   <p class="small">ואיזה שוט?</p>
@@ -1359,7 +1380,7 @@ function syncOpts(){document.querySelectorAll("#lookSeg button").forEach(b=>b.cl
   document.querySelectorAll("#qSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(P.q||"sd")));document.querySelectorAll("#raSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(HZ()?"h":"v")));$("#fieldChk").checked=P.field!==false;sndButtons();trimButtons();$("#exportBtn").textContent=HZ()?"ייצוא סרטון ליוטיוב":"ייצוא סרטון לאינסטגרם"}
 $("#playBtn").onclick=()=>{unlockAudio();openPlay()};
 $("#playClose").onclick=()=>{Player.stop();if(prevA){prevA.pause();prevA=null}$("#play").hidden=true;document.body.style.overflow=""};
-function musButtons(){$("#musSeg").innerHTML=[["none","בלי"],...Object.entries(TRACKS).map(([k,t])=>[k,"♪ "+t.n]),["open","אוויר פתוח"],["morning","בוקר שקט"],["mine",P&&P.music==="mine"&&P.mineName?"📱 "+P.mineName.replace(/\.[^.]+$/,"").slice(0,16):"📱 מהטלפון"]].map(([v,n])=>`<button data-v="${v}">${esc(n)}</button>`).join("")}
+function musButtons(){$("#musSeg").innerHTML=[["none","בלי"],...Object.entries(TRACKS).map(([k,t])=>[k,"♪ "+t.n]),["open","אוויר פתוח"],["morning","בוקר שקט"],["bday","🎂 יום הולדת"],["mine",P&&P.music==="mine"&&P.mineName?"📱 "+P.mineName.replace(/\.[^.]+$/,"").slice(0,16):"📱 מהטלפון"]].map(([v,n])=>`<button data-v="${v}">${esc(n)}</button>`).join("")}
 $("#musSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;
   if(v==="mine"&&(P.music==="mine"||!P.mineName)){const f=$("#musFile");f.value="";f.click();return}
   P.music=v;saveAll();syncOpts();previewMusic(v)};
@@ -1474,7 +1495,7 @@ $("#drawer").addEventListener("click",async e=>{const b=e.target.closest("[data-
   if(go==="share"){try{if(navigator.share){await navigator.share({title:"Day Lab",text:"מצלמים את היום לפי רשימת שוטים, ויוצאים עם סרטון לאינסטגרם.",url:APP_URL});return}}catch(err){if(err&&err.name==="AbortError")return}
     try{await navigator.clipboard.writeText(APP_URL);toast("הקישור הועתק")}catch(err){toast(APP_URL,5000)}return}
   if(go==="install"){if(installEvt&&!isInstalled()){const p=installEvt;installEvt=null;p.prompt();return}installSheet();return}
-  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
+  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.3 · ${APP_DATE}</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
   if(go==="about"){info("אודות ופרטיות",`<p><b>DAY LAB</b> היא מצלמה ליום רגיל: בוחרים נושא, מצלמים לפי הרשימה, ויוצאים עם סרטון אנכי גמור לאינסטגרם.</p>
     <p><b>פרטיות:</b> הצילומים נשמרים רק בטלפון. שום דבר לא נשלח לשרת. מצלמים רק מי שיודע ומסכים, וילדים של אחרים רק באישור ההורים.</p><p><b>הצילום נשאר כמו שצולם:</b> בלי פילטר, בלי רעידות, בלי זום ובלי הילוך איטי. פילטר צבע נכנס רק אם בוחרים אותו במסך הצפייה.</p>
     <p><b>מוזיקה:</b> "אוויר פתוח" ו"בוקר שקט" נכתבו בתוך האפליקציה. מפת העולם בטיסה: Natural Earth (נחלת הכלל). השירים עם ♪ הם של Kevin MacLeod (<span dir="ltr">incompetech.com</span>), ברישיון <span dir="ltr">Creative Commons: By Attribution 4.0</span>, והקרדיט שלהם נכנס לבד לסוף הסרטון. שיר מהטלפון: באחריותכם, ובאינסטגרם שיר מוכר יכול להיחסם.</p>
