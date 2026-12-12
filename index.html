@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DAY LAB · LET&#39;S REEL</title>
+<title>DAY LAB · MAKE MY DAY REEL</title>
 <meta name="description" content="מצלמים את היום לפי רשימת שוטים, ומקבלים סרטון אנכי גמור לאינסטגרם, בלי לערוך.">
 <meta name="theme-color" content="#0f1210">
 <link rel="manifest" href="manifest.webmanifest">
@@ -314,12 +314,12 @@ body.atgate .brand{visibility:hidden}
 </head>
 <body>
 <div class="splash" id="splash" aria-label="Day Lab">
-  <div class="lockup"><div class="mark">DAY<b>LAB</b></div><div class="soon">LET&#39;S REEL</div></div>
+  <div class="lockup"><div class="mark">DAY<b>LAB</b></div><div class="soon">MAKE MY DAY REEL</div></div>
   <div class="tagline">מצלמים את היום, <em>יוצאים עם סרטון</em></div>
   <div class="copy">© כל הזכויות שמורות · <span>G.Z aLAB</span></div>
 </div>
 <header class="top">
-  <button class="brand" id="brandBtn" aria-label="מסך הבית"><i></i><span class="bw"><span>DAY<b>LAB</b></span><small>LET&#39;S REEL</small></span></button>
+  <button class="brand" id="brandBtn" aria-label="מסך הבית"><i></i><span class="bw"><span>DAY<b>LAB</b></span><small>MAKE MY DAY REEL</small></span></button>
   <button class="tbtn" id="menuBtn" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
 </header>
 <main id="view"></main>
@@ -388,7 +388,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-x,3);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const VERSION="0.1",APP_DATE="12/12/2026";
+const VERSION="0.2",APP_DATE="12/12/2026";
 const APP_URL=location.origin+location.pathname;
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
@@ -401,7 +401,7 @@ function toast(t,ms){const el=$("#toast");el.textContent=t;el.classList.add("on"
    d = seconds the shot stays on screen. cap = the title on that shot (you can change it). people = a privacy note in the camera. */
 const END_D=4.6;
 const TEMPLATES=[
- {id:"work",name:"יום עבודה רגיל",tag:"מהקפה ועד כיבוי האור",color:"#7fa7b8",desc:"השעון, הדרך, השולחן והערב. יום רגיל, מצולם כאילו הוא לא.",
+ {id:"work",name:"יום עבודה",tag:"מהקפה ועד כיבוי האור",color:"#7fa7b8",desc:"השעון, הדרך, השולחן והערב. יום רגיל, מצולם כאילו הוא לא.",
   end:["מחר שוב","",""],
   shots:[
    {lay:"full",d:2.6,em:"⏰",name:"השעון המעורר",what:"מקרוב: השעון או הטלפון ליד המיטה מצלצל, ויד מכבה אותו. מתחילים לצלם לפני הצלצול.",cap:"עוד חמש דקות"},
@@ -422,6 +422,16 @@ const TEMPLATES=[
    {lay:"full",d:2.8,em:"🧺",name:"מה שדחיתי",what:"הכביסה, הכלים או המדף שצריך לתקן. שוט ארוך ושקט, כמו דיוקן.",cap:"זה יחכה"},
    {lay:"full",d:3,em:"🎧",name:"הדבר שלי",what:"מה שעושים כשאף אחד לא מסתכל: מוזיקה, משחק, ספר, סדרה. ידיים או גב.",cap:"עסוקים מאוד"},
    {lay:"full",d:3.2,em:"🕯️",name:"מנורה אחת",what:"ערב: כל האורות כבויים חוץ מאחד. מצלמים מהקצה השני של החדר.",cap:"הבית הכי יפה בערב"}]},
+ {id:"evening",name:"ערב בבית",tag:"צוות אחד, סט סגור",color:"#7d86b8",desc:"ערב משפחתי רגיל: הדלת, האוכל, הספה והאור האחרון. מתאים גם לזוג או לשותפים.",
+  end:["ומי שוטף כלים?","",""],
+  shots:[
+   {lay:"full",d:2.8,people:true,em:"🚪",name:"מי שחוזר",what:"מבפנים: הדלת נפתחת ומישהו נכנס הביתה. הטלפון כבר עומד ומצלם.",cap:"כולם בבית. סוף סוף."},
+   {lay:"full",d:2.8,em:"🍲",name:"מה אוכלים",what:"מקרוב: יד מרימה מכסה של סיר, או פותחת קופסת פיצה. מחכים לאדים.",cap:"הוויכוח הקבוע: מה אוכלים"},
+   {lay:"split4",d:3.6,people:true,name:"איפה כולם?",cells:[["על הספה","מי שתפס את המקום הטוב.","🛋️"],["במטבח","מי שעובד, או מי שמנשנש.","🧑‍🍳"],["עם הטלפון","מאחור, בלי לצלם את המסך.","📱"],["הדלת הסגורה","רק הדלת. דופקים לפני.","🚪"]],cap:"ארבעה חדרים, בית אחד"},
+   {lay:"full",d:3,em:"🎲",name:"משהו ביחד",what:"משחק, קלפים או פאזל. מלמעלה, רק הידיים על השולחן.",cap:"מישהו כאן מרמה"},
+   {lay:"full",d:4,talk:true,people:true,em:"🎤",name:"משפט אחד מהיום",what:"הטלפון עובר בין כולם, וכל אחד אומר משפט אחד: מה היה היום. עד 15 שניות ביחד, והקול נכנס חזק.",cap:""},
+   {lay:"full",d:2.8,people:true,em:"📺",name:"כולם על הספה",what:"הטלפון עומד ליד הטלוויזיה ומצלם את הפנים של מי שצופה. את המסך עצמו לא מצלמים.",cap:"עוד פרק אחד. באמת אחד."},
+   {lay:"full",d:3,em:"🌙",name:"האור האחרון",what:"מהמסדרון, יציב: האור בסלון נכבה. ממשיכים לצלם עוד שנייה בחושך.",cap:"לילה טוב לכולם"}]},
  {id:"solo",name:"יום כיף לבד",tag:"רק אני",color:"#b49ad0",desc:"יוצאים לבד, בלי תיאומים. הולכים לאן שבא, ומצלמים את מה שאף אחד לא ראה.",
   end:["נהניתי מהחברה","",""],
   shots:[
@@ -452,6 +462,16 @@ const TEMPLATES=[
    {lay:"full",d:2.8,em:"🥪",name:"עוצרים לאכול",what:"הסנדוויץ׳ על אבן או על הברכיים. ידיים, נייר, פירורים.",cap:"בבית הוא לא אוכל את זה"},
    {lay:"full",d:4,selfie:true,people:true,em:"🤳",name:"סלפי של שנינו",what:"המצלמה הקדמית נפתחת לבד. כל אחד אומר משפט אחד על השני. עד 15 שניות.",cap:""},
    {lay:"full",d:3.4,people:true,em:"🌄",name:"מהגב",what:"משעינים את הטלפון על תיק או אבן, לוחצים, והולכים שניכם קדימה אל תוך הנוף. הפריים האחרון של הסרט.",cap:"עוד מעט הוא יהיה גבוה ממני"}]},
+ {id:"momgirls",name:"אמא והבנות",tag:"כל אחת והזווית שלה",color:"#cf8fa6",desc:"מראה אחת, צלחת אחת, ושאלה שעוד לא שאלו את אמא. מתאים גם לאמא ובת אחת.",
+  end:["בפעם הבאה הן בוחרות לאן","",""],
+  shots:[
+   {lay:"full",d:2.8,people:true,em:"🪞",name:"מול המראה",what:"מתארגנות יחד. מצלמים מאחור, או את ההשתקפות, בלי לעמוד בדרך.",cap:"זה שלי. וגם זה שלי."},
+   {lay:"full",d:2.8,em:"👟",name:"יוצאות",what:"הטלפון נמוך, ליד הרצפה: כל הנעליים עוברות בפריים ויוצאות ממנו.",cap:"אותו קצב. כמעט."},
+   {lay:"split2",d:3.6,people:true,name:"מי מצלמת",cells:[["אמא מצלמת","את הבנות, כשהן עסוקות במשהו אחר.","👧"],["הבנות מצלמות","נותנים להן את הטלפון. מה שיוצא, נכנס לסרט.","👩"]],cap:"כל אחת והזווית שלה"},
+   {lay:"full",d:2.8,em:"🍰",name:"מתחלקות",what:"מלמעלה: צלחת אחת וכמה כפיות. מתחילים לצלם לפני הביס הראשון.",cap:"חצי־חצי. בערך."},
+   {lay:"full",d:3,people:true,em:"💁",name:"אותה תנועה",what:"תנועה שאמא והבנות עושות אותו דבר: אוספות שיער, צוחקות, מחזיקות כוס. שתיהן יחד בפריים.",cap:"ממי היא קיבלה את זה?"},
+   {lay:"full",d:4,talk:true,people:true,em:"🎤",name:"שאלה לאמא",what:"אחת הבנות שואלת את אמא משהו שעוד לא שאלה. מצלמים את אמא, קרוב. עד 15 שניות, והקול נכנס חזק.",cap:""},
+   {lay:"full",d:3.2,people:true,em:"🌇",name:"מהגב",what:"משעינים את הטלפון, לוחצים, והולכות כולן קדימה. הפריים האחרון של הסרט.",cap:"לא צריך סיבה"}]},
  {id:"movie",name:"הולכים לסרט",tag:"מהבית ועד הכתוביות",color:"#c9656b",desc:"הפוסטר, הפופקורן, האורות שכבים, וביקורת של משפט אחד ביציאה.",
   end:["הספר היה יותר טוב","",""],
   shots:[
@@ -481,7 +501,15 @@ const TEMPLATES=[
    {lay:"full",d:2.6,em:"🥂",name:"לחיים",what:"מקרוב: הכוסות נפגשות באמצע הפריים. רק ידיים.",cap:"לחיים"},
    {lay:"split4",d:3.6,people:true,name:"ארבעה חברים",cells:[["הראשון","פנים מקרוב, שלוש שניות בלי לדבר.","😀"],["השני","אותה זווית, אותו מרחק.","😎"],["השלישי","אותה זווית, אותו מרחק.","🤓"],["הרביעי","ומי שלא מפסיק לצחוק.","😂"]],cap:""},
    {lay:"full",d:4,talk:true,people:true,em:"🎤",name:"הסיפור הקבוע",what:"מישהו מספר את הסיפור שכולם כבר מכירים. עומדים קרוב. עד 15 שניות, והקול נכנס חזק.",cap:""},
-   {lay:"full",d:3,em:"🍾",name:"אחרי",what:"אותו שולחן, אותה זווית כמו בשוט 2, בסוף הערב.",cap:"אחרי"}]}
+   {lay:"full",d:3,em:"🍾",name:"אחרי",what:"אותו שולחן, אותה זווית כמו בשוט 2, בסוף הערב.",cap:"אחרי"}]},
+ {id:"bday",name:"ברכה ליום הולדת",tag:"שלושה שוטים, ושולחים",color:"#d98a5f",desc:"סרטון קצר לחבר או לחברה: כרטיס עם השם, נר, ברכה שלכם ותמונה ביחד.",
+  end:["חוגגים כשנפגשים","",""],
+  shots:[
+   {lay:"full",d:3,map:true,bday:true,em:"🎈",name:"כרטיס הברכה",what:"כרטיס שהאפליקציה מציירת, בלי צילום. לוחצים על המסגרת וכותבים את השם. אפשר להוסיף גיל.",m:{st:"bday",t:"מזל טוב",n:"",age:""},cap:""},
+   {lay:"full",d:2.6,em:"🎂",name:"הנר",what:"מקרוב: נר אחד נדלק. על עוגה, על מאפין, או על פרוסת לחם. מתחילים לצלם לפני ההדלקה.",cap:"היום זה היום שלך"},
+   {lay:"full",d:4,selfie:true,em:"🤳",name:"הברכה",what:"המצלמה הקדמית נפתחת לבד. אומרים את השם, רגע אחד שעברתם ביחד ואיחול אחד. עד 15 שניות, והקול נכנס חזק.",cap:""},
+   {lay:"full",d:2.4,em:"🌬️",name:"מכבים",what:"אותה זווית כמו בנר. מישהו נושף, ומחכים לעשן.",cap:"משאלה אחת. בשקט."},
+   {lay:"full",d:3,em:"📸",name:"תמונה ביחד",what:"לוחצים על המסגרת ובוחרים מהגלריה תמונה שלכם ביחד. כמה שיותר ישנה, יותר טוב. אין תמונה? משאירים ריק והיא לא נכנסת.",cap:"מאז ועד היום"}]}
 ];
 const TPL=Object.fromEntries(TEMPLATES.map(t=>[t.id,t]));
 /* cell rectangles in the 9:16 frame: x, y, w, h (0..1). split4 starts top right, the way Hebrew reads. */
@@ -514,6 +542,7 @@ const EXTRA={full:{lay:"full",d:3,name:"שוט נוסף",what:"כל רגע טו�
   split2:{lay:"split2",d:3.6,name:"מסך מפוצל נוסף",extra:true,cells:[["למעלה","מה שרואים."],["למטה","מי שמסתכל, או פרט קרוב."]]},
   map:{lay:"full",d:3.4,map:true,m:{a:"הבית",b:"",km:""},name:"מפת הדרך",extra:true,what:"מפה מצוירת: הקו של המסלול נמשך מנקודה לנקודה. לא צריך לצלם, רק לכתוב את השמות."},
   graph:{lay:"full",d:3.4,map:true,graph:true,m:{st:"graph",g:[["קפה","3"],["אלפי צעדים","8"],["שעות שינה","6"]]},name:"היום במספרים",extra:true,what:"גרף שהאפליקציה מציירת: כותבים עד ארבע שורות ומספרים. לא צריך לצלם."},
+  bday:{lay:"full",d:3,map:true,bday:true,m:{st:"bday",t:"מזל טוב",n:"",age:""},name:"כרטיס ברכה",extra:true,what:"כרטיס שהאפליקציה מציירת: ברכה, שם וגיל. לא צריך לצלם."},
   timelapse:{lay:"full",d:3,tl:true,name:"טיימלאפס",extra:true,what:"עננים, תנועה ברחוב או אנשים שעוברים. הטלפון יציב לגמרי: על שולחן, אדן חלון או חצובה. 15–60 שניות צילום נהיות 3 שניות בסרטון."},
   selfie:{lay:"full",d:5,selfie:true,name:"סלפי: מדברים למצלמה",extra:true,what:"המצלמה הקדמית נפתחת לבד. מחזיקים את הטלפון קרוב, בגובה העיניים, ומדברים: איפה אנחנו ומה מרגישים. עד 15 שניות. הקול נכנס לסרטון חזק, והמוזיקה יורדת מתחתיו."},
   talk:{lay:"full",d:5,talk:true,people:true,name:"מישהו מספר",extra:true,what:"מישהו מדבר למצלמה: מה היה הכי טוב היום, או סיפור קצר. עומדים קרוב, במקום שקט ובלי רוח חזקה, והשמש מאחוריכם. עד 15 שניות. הקול נכנס חזק, והמוזיקה יורדת. פנים רק באישור שלו."},
@@ -652,6 +681,7 @@ function drawDemo(ctx,x,y,w,h,seed,t,em){const p=DEMO_PAL[seed%DEMO_PAL.length];
 function drawMap(ctx,x,y,w,h,lt,d,m){const k=Math.min(w,h)/720,sd=m.seed||3;let r=sd*9301+49297;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
   if(m.st==="graph"){drawGraph(ctx,x,y,w,h,lt,d,m);ctx.restore();return}
+  if(m.st==="bday"){drawBday(ctx,x,y,w,h,lt,d,m,rnd);ctx.restore();return}
   if(m.st==="flight"){drawFlight(ctx,x,y,w,h,lt,d,m);ctx.restore();return}
   mapGround(ctx,x,y,w,h,k,sd,rnd,m.st||"mount");
   /* route points: A low right, B high left (Hebrew reads right to left) */
@@ -670,6 +700,18 @@ function drawMap(ctx,x,y,w,h,lt,d,m){const k=Math.min(w,h)/720,sd=m.seed||3;let 
   /* north arrow */
   ctx.fillStyle="rgba(43,36,26,.7)";ctx.font=`700 ${22*k}px Heebo,sans-serif`;ctx.textAlign="center";ctx.direction="ltr";ctx.fillText("N",x+w*.88,y+h*.06);ctx.beginPath();ctx.moveTo(x+w*.88,y+h*.075);ctx.lineTo(x+w*.88-8*k,y+h*.075+22*k);ctx.lineTo(x+w*.88+8*k,y+h*.075+22*k);ctx.closePath();ctx.fill();
   ctx.restore()}
+/* birthday card: balloons rise, paper confetti falls, greeting + name (+ age on the big balloon) */
+function drawBday(ctx,x,y,w,h,lt,d,m,rnd){const k=Math.min(w,h)/720,tall=h>w,g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,"#3a2140");g.addColorStop(1,"#8a3f4a");ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  const C=["#f3c57d","#e2907a","#93b99a","#7fa7b8","#fff1d6"];
+  for(let i=0;i<46;i++){const a=rnd(),b=rnd(),s=rnd(),c=C[i%5],cy=y+((b+lt*(.05+s*.06))%1.08-.04)*h,cx=x+a*w+Math.sin(lt*1.3+i)*9*k;ctx.save();ctx.translate(cx,cy);ctx.rotate(i+lt*(s-.5)*2.4);ctx.globalAlpha=.8;ctx.fillStyle=c;ctx.fillRect(-7*k,-4*k,14*k,8*k);ctx.restore()}
+  const bal=(bx,by,r,c,dl,txt)=>{const e=ease(clamp((lt-dl)/1.1,0,1)),cy=by+(1-e)*(y+h+r*2-by)+Math.sin(lt*1.5+dl*9)*5*k;ctx.strokeStyle="rgba(255,241,214,.5)";ctx.lineWidth=2.5*k;ctx.beginPath();ctx.moveTo(bx,cy+r*1.2);ctx.quadraticCurveTo(bx+r*.35,cy+r*2,bx,cy+r*2.9);ctx.stroke();
+    ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(bx,cy,r,r*1.18,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(bx-r*.12,cy+r*1.28);ctx.lineTo(bx+r*.12,cy+r*1.28);ctx.lineTo(bx,cy+r*1.12);ctx.fill();ctx.fillStyle="rgba(255,255,255,.28)";ctx.beginPath();ctx.ellipse(bx-r*.38,cy-r*.5,r*.15,r*.28,.5,0,7);ctx.fill();
+    if(txt){ctx.fillStyle="#2c1a2c";ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`900 ${r*(txt.length>2?.72:.95)}px Heebo,sans-serif`;ctx.fillText(txt,bx,cy+r*.06)}};
+  const U=tall?w:w*.5,by=y+h*(tall?.27:.34),c0=x+w*(tall?.5:.24),age=(m.age||"").trim();
+  bal(c0-U*.27,by+U*.06,U*.12,"#e2907a",.15);bal(c0+U*.27,by+U*.04,U*.125,"#93b99a",.3);bal(c0,by,U*(age?.18:.15),"#f3c57d",0,age);
+  const tx=x+w*(tall?.5:.66),mw=w*(tall?.84:.56),t=(m.t||"").trim(),n=(m.n||"").trim(),ty=y+h*(tall?.6:.42);
+  const line=(s,cy,size,col,dl)=>{if(!s)return;const a=clamp((lt-dl)/.45,0,1);if(a<=0)return;ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`900 ${size}px Heebo,sans-serif`;const q=Math.min(1,mw/ctx.measureText(s).width);ctx.font=`900 ${size*q}px Heebo,sans-serif`;ctx.globalAlpha=a;ctx.fillStyle=col;ctx.fillText(s,tx,cy);ctx.globalAlpha=1};
+  line(t?(n?t+",":t+"!"):"",n?ty:ty+50*k,(n?74:108)*k,"#fff1d6",.5);line(n?n+"!":"",t?ty+118*k:ty+50*k,128*k,"#f3c57d",.85)}
 /* "the day in numbers": bars that grow from the right, up to 4 rows the user writes. m.g = [[label, number], ...] */
 const graphRows=m=>(m.g||[]).map(([l,v])=>[(l||"").trim(),parseFloat(String(v).replace(",","."))]).filter(r=>r[0]&&isFinite(r[1])&&r[1]>=0).slice(0,4);
 function drawGraph(ctx,x,y,w,h,lt,d,m){const k=Math.min(w,h)/720,R=graphRows(m),g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,"#f4ecdb");g.addColorStop(1,"#e6d9bd");ctx.fillStyle=g;ctx.fillRect(x,y,w,h);if(!R.length)return;
@@ -989,9 +1031,12 @@ let view="home";
 const MINI={
 work:`<rect width="100" height="125" fill="url(#g)"/><rect x="14" y="14" width="44" height="50" rx="2" fill="#f7e3b4"/><path d="M14 46 h8 v-12 h7 v8 h6 v-16 h9 v12 h6 v-6 h8 V64 H14Z" fill="#3f5766"/><path d="M36 14 V64 M14 38 H58" stroke="#22323b" stroke-width="2"/><rect y="92" width="100" height="33" fill="#22323b"/><path d="M34 62 h40 a3 3 0 0 1 3 3 v25 H31 V65 a3 3 0 0 1 3 -3z" fill="#132026"/><rect x="35" y="66" width="38" height="21" fill="#e9b768"/><path d="M26 90 h56 l3 5 H23z" fill="#dfe6ea"/><path d="M10 78 h14 v12 a4 4 0 0 1 -4 4 h-6 a4 4 0 0 1 -4 -4z" fill="#fff6ec"/><path d="M24 81 q6 0 6 4 t-6 4" stroke="#fff6ec" stroke-width="2" fill="none"/><path d="M14 74 q-3 -4 0 -7 M19 74 q-3 -4 0 -7" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/>`,
 home:`<rect width="100" height="125" fill="url(#g)"/><path d="M50 18 L92 54 V112 H8 V54Z" fill="#3b2a1c"/><path d="M50 10 L98 52 L92 58 L50 22 L8 58 L2 52Z" fill="#241810"/><rect x="20" y="62" width="26" height="26" rx="1.5" fill="#ffe2a0"/><path d="M33 62 V88 M20 75 H46" stroke="#3b2a1c" stroke-width="2"/><rect x="58" y="66" width="22" height="46" rx="1.5" fill="#8a5a34"/><circle cx="75" cy="90" r="1.6" fill="#ffe2a0"/><rect y="112" width="100" height="13" fill="#241810"/><path d="M24 88 q0 -8 6 -8 l1 -4 2 3 h3 l2 -3 1 4 q4 2 3 8z" fill="#241810"/>`,
+evening:`<rect width="100" height="125" fill="url(#g)"/><rect x="10" y="12" width="34" height="34" rx="2" fill="#1c2140"/><circle cx="33" cy="23" r="5" fill="#fff3cf"/><path d="M27 12 V46 M10 29 H44" stroke="#3a4070" stroke-width="2"/><path d="M74 30 h14 l5 16 h-24z" fill="#ffe2a0"/><path d="M81 46 V92" stroke="#23284a" stroke-width="2.400"/><path d="M69 46 h24 l7 46 h-38z" fill="#ffe2a0" opacity=".16"/><rect y="98" width="100" height="27" fill="#2a2c4d"/><rect x="8" y="66" width="66" height="26" rx="8" fill="#b5645a"/><g fill="#1b1e3a"><circle cx="22" cy="58" r="6.500"/><path d="M12 88 q0 -22 10 -22 t10 22z"/><circle cx="41" cy="66" r="5"/><path d="M33 90 q0 -18 8 -18 t8 18z"/><circle cx="59" cy="59" r="6.500"/><path d="M49 88 q0 -21 10 -21 t10 21z"/></g><rect x="4" y="84" width="74" height="18" rx="6" fill="#974d48"/><path d="M34 80 h14 l-2 10 h-10z" fill="#e0524f"/><g fill="#fff1d6"><circle cx="37" cy="79" r="3"/><circle cx="41" cy="77.500" r="3"/><circle cx="45" cy="79" r="3"/></g>`,
 solo:`<rect width="100" height="125" fill="url(#g)"/><circle cx="70" cy="34" r="12" fill="#fff0cf"/><path d="M0 82 V52 h12 V40 h14 v18 h10 V46 h12 v22 h14 V56 h14 v12 h10 V50 h14 V82Z" fill="#6d5690"/><rect y="82" width="100" height="43" fill="#33274a"/><path d="M0 96 H100" stroke="#fff0cf" stroke-width="1.4" stroke-dasharray="8 6" opacity=".5"/><g fill="#1a1326"><circle cx="42" cy="66" r="5"/><path d="M36 73 h12 l3 20 h-4 l2 22 h-5 l-2 -18 l-3 18 h-5 l2 -22 h-3z"/></g><path d="M44 115 L86 122 L80 125 H38Z" fill="#1a1326" opacity=".45"/>`,
 kids:`<rect width="100" height="125" fill="url(#g)"/><circle cx="20" cy="24" r="9" fill="#fff1d6"/><path d="M0 92 Q50 78 100 92 V125 H0Z" fill="#6a3b35"/><path d="M66 18 q10 0 10 12 q0 9 -8 14 q-10 -4 -11 -14 q0 -12 9 -12z" fill="#e5574b"/><path d="M67 44 q4 16 -8 26" stroke="#3a1f1c" stroke-width="1.2" fill="none"/><g fill="#2e1815"><circle cx="54" cy="68" r="5.5"/><path d="M48 75 h12 l2 16 h-4 l1 14 h-4 l-2 -11 l-2 11 h-4 l1 -14 h-3z"/><path d="M59 76 l3 -7" stroke="#2e1815" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="78" r="4.6"/><path d="M25 84 h10 l5 10 h-5 l6 10 l-4 2 l-8 -10 l-5 10 l-4 -2 l5 -11z"/></g>`,
 fatherson:`<rect width="100" height="125" fill="url(#g)"/><circle cx="68" cy="30" r="10" fill="#fff6d8"/><path d="M0 66 L22 46 L42 60 L66 38 L100 62 V125 H0Z" fill="#5b7c66"/><path d="M0 92 Q40 78 100 90 V125 H0Z" fill="#2c4636"/><path d="M36 125 Q42 104 54 96 Q62 90 60 84 L64 84 Q68 92 62 100 Q56 110 62 125Z" fill="#d9c59a"/><g fill="#16241c"><circle cx="42" cy="58" r="5"/><path d="M36 65 h12 l2 20 h-4 l1 20 h-5 v-18 h-1 l-1 18 h-5 l1 -20 h-2z"/><rect x="33" y="67" width="7" height="13" rx="2" fill="#a0552f"/><circle cx="60" cy="74" r="4"/><path d="M55 80 h10 l1 12 h-3 v13 h-3 v-11 h-1 v11 h-3 v-13 h-2z"/><rect x="61" y="81" width="5" height="8" rx="1.6" fill="#e9b768"/></g><path d="M48 76 L55 84" stroke="#16241c" stroke-width="2.4" stroke-linecap="round"/>`,
+momgirls:`<rect width="100" height="125" fill="url(#g)"/><circle cx="26" cy="30" r="11" fill="#ffeedd"/><path d="M0 90 Q50 76 100 90 V125 H0Z" fill="#6b3346"/><g fill="#2d1522"><circle cx="50" cy="50" r="7"/><path d="M43 50 q-1 12 2 14 h10 q3 -2 2 -14z"/><path d="M44 62 h12 l7 30 h-26z"/><rect x="44" y="90" width="4" height="16"/><rect x="52" y="90" width="4" height="16"/><circle cx="26" cy="66" r="5.5"/><path d="M21 64 l-4 9 l5 -3z"/><path d="M21 74 h10 l5 22 h-20z"/><rect x="21" y="94" width="3.4" height="13"/><rect x="28" y="94" width="3.4" height="13"/><circle cx="74" cy="72" r="5"/><circle cx="68.500" cy="68" r="2.400"/><circle cx="79.500" cy="68" r="2.400"/><path d="M70 79 h8 l5 18 h-18z"/><rect x="69.500" y="95" width="3" height="12"/><rect x="75.500" y="95" width="3" height="12"/></g><path d="M45 66 L32 79 M55 66 L69 82" stroke="#2d1522" stroke-width="3" stroke-linecap="round"/>`,
+bday:`<rect width="100" height="125" fill="url(#g)"/><g fill="none" stroke="#fff1d6" stroke-width=".9" opacity=".7"><path d="M24 42 Q28 56 24 70 M78 38 Q74 54 78 68"/></g><ellipse cx="24" cy="28" rx="11" ry="13" fill="#f3c57d"/><ellipse cx="78" cy="24" rx="10" ry="12" fill="#93b99a"/><rect x="48.500" y="46" width="3.500" height="20" fill="#fff1d6"/><path d="M50 32 q6 7 0 12 q-6 -5 0 -12z" fill="#ffe08a"/><rect x="26" y="66" width="48" height="20" rx="4" fill="#fff1d6"/><path d="M26 74 q6 8 12 0 q6 8 12 0 q6 8 12 0 q6 8 12 0 v-6 h-48z" fill="#b8506a"/><rect x="18" y="84" width="64" height="24" rx="4" fill="#7a3346"/><ellipse cx="50" cy="109" rx="42" ry="4" fill="#3b1a24"/><g fill="#fff1d6"><rect x="50" y="14" width="4" height="2.400" transform="rotate(30 52 15)"/><rect x="10" y="56" width="4" height="2.400" transform="rotate(-20 12 57)"/><rect x="88" y="54" width="4" height="2.400" transform="rotate(50 90 55)"/></g>`,
 movie:`<rect width="100" height="125" fill="#1a1014"/><path d="M50 4 L18 30 H82Z" fill="#fff" opacity=".07"/><rect x="12" y="18" width="76" height="42" rx="2" fill="url(#g)"/><circle cx="62" cy="34" r="6" fill="#fff0cf"/><path d="M12 60 V50 L30 38 L46 52 L60 44 L88 56 V60Z" fill="#3a1a20"/><g fill="#5b2429"><rect x="6" y="84" width="20" height="18" rx="5"/><rect x="30" y="84" width="20" height="18" rx="5"/><rect x="54" y="84" width="20" height="18" rx="5"/><rect x="78" y="84" width="20" height="18" rx="5"/></g><circle cx="40" cy="80" r="6" fill="#0c0709"/><circle cx="62" cy="80" r="6" fill="#0c0709"/><path d="M0 104 H100 V125 H0Z" fill="#3a1a20"/><path d="M42 98 h20 l-3 25 h-14z" fill="#fff6ec"/><path d="M47 98 l1.5 25 h3 V98z M56 98 l-.6 25 h2.6 l2 -25z" fill="#e5574b"/><g fill="#ffe2a0"><circle cx="45" cy="95" r="4"/><circle cx="52" cy="92" r="4.6"/><circle cx="59" cy="95" r="4"/></g>`,
 morning:`<rect width="100" height="125" fill="url(#g)"/><circle cx="50" cy="66" r="17" fill="#fff3cf"/><g stroke="#fff3cf" stroke-width="2.4" stroke-linecap="round" opacity=".8"><path d="M50 40 V30 M31 48 L24 41 M69 48 L76 41 M23 64 H13 M77 64 H87"/></g><path d="M0 70 H20 V58 h10 v12 h10 V62 h14 v8 h12 V52 h12 v18 H100 V125 H0Z" fill="#6b4a2b"/><rect x="6" y="8" width="88" height="90" fill="none" stroke="#2b1c10" stroke-width="5"/><path d="M50 8 V98" stroke="#2b1c10" stroke-width="3"/><rect y="98" width="100" height="27" fill="#2b1c10"/><path d="M60 84 h18 v14 a5 5 0 0 1 -5 5 h-8 a5 5 0 0 1 -5 -5z" fill="#fff6ec"/><path d="M78 87 q7 0 7 5 t-7 5" stroke="#fff6ec" stroke-width="2.4" fill="none"/><path d="M65 80 q-3 -5 0 -9 M72 80 q-3 -5 0 -9" stroke="#fff" stroke-width="1.8" fill="none" opacity=".85"/>`,
 friends:`<rect width="100" height="125" fill="url(#g)"/><path d="M0 16 Q25 30 50 18 T100 18" stroke="#2a2746" stroke-width="1.4" fill="none"/><g fill="#ffe2a0"><circle cx="14" cy="23" r="3"/><circle cx="32" cy="26" r="3"/><circle cx="50" cy="20" r="3"/><circle cx="68" cy="16" r="3"/><circle cx="86" cy="18" r="3"/></g><g fill="#2a2746"><circle cx="18" cy="60" r="8"/><path d="M6 96 q0 -24 12 -24 t12 24z"/><circle cx="40" cy="54" r="8"/><path d="M28 96 q0 -30 12 -30 t12 30z"/><circle cx="62" cy="56" r="8"/><path d="M50 96 q0 -28 12 -28 t12 28z"/><circle cx="83" cy="61" r="8"/><path d="M71 96 q0 -23 12 -23 t12 23z"/></g><rect y="94" width="100" height="31" fill="#6b4a3a"/><path d="M42 78 l8 2 l-2 12 l-8 -2z M60 80 l-8 2 l2 12 l8 -2z" fill="#f3c57d"/><ellipse cx="22" cy="106" rx="13" ry="4" fill="#fff6ec"/><ellipse cx="76" cy="108" rx="13" ry="4" fill="#fff6ec"/>`};
@@ -1007,7 +1052,7 @@ function bindGate(){document.querySelectorAll("[data-gate]").forEach(b=>b.onclic
 /* gate: continue a trip, or a new trip */
 function renderHome(){offPage("home");const l=tripList(),n=l.length,x=l[0],th=x&&tripThumb(x),h=Math.ceil(TEMPLATES.length/2);
   $("#view").innerHTML=`<section class="gate"><div class="reel" aria-hidden="true">${[TEMPLATES.slice(0,h),TEMPLATES.slice(h)].map(r=>`<div class="strip">${[...r,...r].map(t=>`<div class="fr">${miniFrame(t)}</div>`).join("")}</div>`).join("")}</div>
-    <div class="gatein"><div class="lockup"><h1 class="mark">DAY<b>LAB</b></h1><div class="soon">LET&#39;S REEL</div></div>
+    <div class="gatein"><div class="lockup"><h1 class="mark">DAY<b>LAB</b></h1><div class="soon">MAKE MY DAY REEL</div></div>
       <p class="gtag">מצלמים את היום, <em>יוצאים עם סרטון</em></p>
       <div class="doors">
         ${n?`<button class="door main" id="goCont"><span class="dic${th?" pic":""}" ${th?`style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(${th})"`:""}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dtx"><b>המשך סרטון</b><small>${n===1?esc(tripName(x)+(x.info?"":" · בלי שם"))+"\nצולמו "+tripDone(x)+" מתוך "+x.shots.length+" שוטים":n+" סרטונים מחכים לכם"}</small></span></button>`:""}
@@ -1037,7 +1082,7 @@ function renderTrips(){const l=tripList();if(!l.length){renderHome();return}offP
   document.querySelectorAll("[data-kill]").forEach(b=>b.onclick=()=>{const p=PR[b.dataset.kill];ask("למחוק את הסרטון?","כל הצילומים והכתוביות של \""+(p.info?tripName(p):"סרטון בלי שם")+"\" יימחקו מהטלפון.","מחיקת הסרטון",async()=>{for(const s of p.shots)for(const c of s.cells)if(c.kind!=="demo")await delClip(c.id);await delClip("mus-"+p.pid);delete PR[p.pid];saveAll();renderTrips()})});
   scrollTo(0,0)}
 function cellBtn(t,si,ci,c,lay){const r=LAYOF(lay)[ci];const st=`left:${r[0]*100}%;top:${r[1]*100}%;width:${r[2]*100}%;height:${r[3]*100}%`;
-  const sd=SD(si),lab=sd.map?(sd.graph?"הוספת הגרף":"הוספת המפה"):lay==="full"?"צילום":SD(si).cells[ci][0];
+  const sd=SD(si),lab=sd.map?(sd.bday?"כתיבת הברכה":sd.graph?"הוספת הגרף":"הוספת המפה"):lay==="full"?"צילום":SD(si).cells[ci][0];
   return `<button class="cell${c.has?" has":""}" style="${st}" data-si="${si}" data-ci="${ci}" aria-label="${esc(lab)}">${c.has?(c.thumb?`<img src="${c.thumb}" alt="">`:"")+(c.kind==="demo"?'<span class="demo">דוגמה</span>':""):`<span class="plus">+</span>${lay==="split4"?"":`<span>${esc(lab)}</span>`}`}</button>`}
 function renderProj(){view="proj";document.body.classList.remove("atgate");const t=TPL[P.tid];$("#dock").hidden=false;document.body.classList.toggle("hz",HZ());
   const n=P.shots.length,done=P.shots.filter(s=>s.cells.every(c=>c.has)).length,S=segs(P);
@@ -1074,7 +1119,7 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
   $("#tripEdit").onclick=()=>tripSheet(false,renderProj);
   const td=$("#tripDel");if(td)td.onclick=()=>ask("למחוק את הסרטון?","כל הצילומים והכתוביות של הסרטון הזה יימחקו מהטלפון.","מחיקת הסרטון",async()=>{for(const s of P.shots)for(const c of s.cells)if(c.kind!=="demo")await delClip(c.id);await delClip("mus-"+P.pid);delete PR[P.pid];saveAll();renderHome()});
   const po=$("#privOk");if(po)po.onclick=()=>{try{localStorage.setItem("daylab.privacyOk","1")}catch(e){}po.parentNode.remove()};
-  document.querySelectorAll(".cell").forEach(b=>b.onclick=()=>{const si=+b.dataset.si;if(SD(si).map){const c=P.shots[si].cells[0];if(c.has){toast(SD(si).graph?"הגרף מוכן. משנים את השורות מתחת לו.":"המפה מוכנה. משנים את השמות מתחת לה.");return}mapOn(si);saveAll();keepY();return}cellSheet(si,+b.dataset.ci)});
+  document.querySelectorAll(".cell").forEach(b=>b.onclick=()=>{const si=+b.dataset.si;if(SD(si).map){const c=P.shots[si].cells[0];if(c.has){toast(SD(si).bday?"הכרטיס מוכן. משנים את השם מתחת לו.":SD(si).graph?"הגרף מוכן. משנים את השורות מתחת לו.":"המפה מוכנה. משנים את השמות מתחת לה.");return}mapOn(si);saveAll();keepY();return}cellSheet(si,+b.dataset.ci)});
   document.querySelectorAll("[data-mapst]").forEach(sel=>sel.onchange=async()=>{const i=+sel.dataset.mapst,c=P.shots[i].cells[0],m=c.map;m.st=sel.value;
     if(m.st==="flight"){if(!m.pa)m.pa="il";if(!m.pb)m.pb="np";if(/ק״מ|קמ/.test(m.km||""))m.km="";m.a=m.b=m.c="";await loadWorld()}
     if(m.st==="flight")P.shots[i].len=4.6;else delete P.shots[i].len;delete m.demo;c.thumb=mapThumb(m);saveAll();renderProj()});
@@ -1118,7 +1163,7 @@ function tripSheet(leaving,then,tp){const p=tp||P,i=p.info||{},today=new Date(Da
     if(!g&&!pl){toast("כתבו לפחות שם או מקום");return}
     p.info={group:g,date:d,dest:pl};p.at=Date.now();saveAll();$("#sheet").hidden=true;toast("הסרטון נשמר ב\"הסרטונים שלי\" ✓");then()};
   $("#tiNo").onclick=()=>{$("#sheet").hidden=true;if(leaving){tripAsked.add(p.pid);then()}}}
-function mapFields(i,m){if(m.st==="graph")return `<div class="small">עד ארבע שורות. שורה ריקה לא מופיעה.</div>`+[0,1,2,3].map(r=>{const q=(m.g||[])[r]||["",""];return `<div class="cap grow"><input data-g="${i}" data-r="${r}" data-k="0" value="${esc(q[0])}" maxlength="18" placeholder="מה ספרתם" aria-label="שורה ${r+1}: מה ספרתם"><input data-g="${i}" data-r="${r}" data-k="1" value="${esc(q[1])}" maxlength="7" inputmode="decimal" placeholder="כמה" aria-label="שורה ${r+1}: כמה"></div>`}).join("");const st=m.st||"mount",fl=st==="flight";
+function mapFields(i,m){if(m.st==="bday")return [["t","ברכה","מזל טוב",22],["n","שם","למי שולחים?",18],["age","גיל","לא חובה",3]].map(([f,l,ph,mx])=>`<label class="cap"><span>${l}</span><input data-map="${i}" data-f="${f}" value="${esc(m[f]||"")}" maxlength="${mx}" placeholder="${ph}"${f==="age"?' inputmode="numeric"':""}></label>`).join("");if(m.st==="graph")return `<div class="small">עד ארבע שורות. שורה ריקה לא מופיעה.</div>`+[0,1,2,3].map(r=>{const q=(m.g||[])[r]||["",""];return `<div class="cap grow"><input data-g="${i}" data-r="${r}" data-k="0" value="${esc(q[0])}" maxlength="18" placeholder="מה ספרתם" aria-label="שורה ${r+1}: מה ספרתם"><input data-g="${i}" data-r="${r}" data-k="1" value="${esc(q[1])}" maxlength="7" inputmode="decimal" placeholder="כמה" aria-label="שורה ${r+1}: כמה"></div>`}).join("");const st=m.st||"mount",fl=st==="flight";
   const sel=(f,l,opt)=>`<label class="cap"><span>${l}</span><select data-mpl="${i}" data-f="${f}">${opt?'<option value="">בלי עצירה</option>':""}${PLACES.map(p=>`<option value="${p[0]}"${m[f]===p[0]?" selected":""}>${p[1]}</option>`).join("")}</select></label>`;
   const txt=(f,l,ph)=>`<label class="cap"><span>${l}</span><input data-map="${i}" data-f="${f}" value="${esc(m[f]||"")}" maxlength="28"${ph?` placeholder="${ph}"`:""}></label>`;
   return `<label class="cap"><span>סוג המפה</span><select data-mapst="${i}">${MAPST.map(([v,n])=>`<option value="${v}"${v===st?" selected":""}>${n}</option>`).join("")}</select></label>`+
@@ -1170,13 +1215,13 @@ function addShotSheet(){const gone=TPL[P.tid].shots.map((_,i)=>i).filter(i=>!P.s
   ${gone.length?`<p class="small">שוטים שהסרתם. לחיצה מחזירה למקום:</p><div class="pick">${gone.map(i=>`<button class="btn" data-back="${i}">↩ ${esc(TPL[P.tid].shots[i].name)}</button>`).join("")}</div><p class="small" style="margin-top:14px">או שוט חדש:</p>`:""}
   <label class="cap" style="margin-top:6px"><span>איפה?</span><select id="addPos"><option value="0">בהתחלה, לפני שוט 1</option>${P.shots.map((x,i)=>`<option value="${i+1}"${i===P.shots.length-1?" selected":""}>${i===P.shots.length-1?"בסוף, ":""}אחרי ${i+1}. ${esc(SD(i).name)}</option>`).join("")}</select></label>
   <p class="small">ואיזה שוט?</p>
-  <div class="pick">${["full","selfie","talk","split2","split4","timelapse","map","graph"].map(l=>`<button class="btn" data-add="${l}">${LAYNAME[l]||{selfie:"🤳 סלפי: מדברים למצלמה",talk:"🎤 מישהו מספר (עם קול)",timelapse:"טיימלאפס (עננים, צל, תנועה)",map:"🗺 מפת הדרך (בלי צילום)",graph:"📊 היום במספרים (גרף, בלי צילום)"}[l]}</button>`).join("")}<button class="btn ghost" id="pkNo">ביטול</button></div>`;
+  <div class="pick">${["full","selfie","talk","split2","split4","timelapse","map","graph","bday"].map(l=>`<button class="btn" data-add="${l}">${LAYNAME[l]||{selfie:"🤳 סלפי: מדברים למצלמה",talk:"🎤 מישהו מספר (עם קול)",timelapse:"טיימלאפס (עננים, צל, תנועה)",map:"🗺 מפת הדרך (בלי צילום)",graph:"📊 היום במספרים (גרף, בלי צילום)",bday:"🎈 כרטיס ברכה (בלי צילום)"}[l]}</button>`).join("")}<button class="btn ghost" id="pkNo">ביטול</button></div>`;
   $("#sheet").hidden=false;$("#pkNo").onclick=()=>{$("#sheet").hidden=true};
   document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{const i=+b.dataset.back;let at=P.shots.findIndex(s=>typeof s.def==="number"&&s.def>i);if(at<0)at=P.shots.length;P.shots.splice(at,0,newShot(P.tid,i,Date.now().toString(36)));saveAll();$("#sheet").hidden=true;renderProj();const el=document.querySelectorAll(".shot")[at];if(el)el.scrollIntoView({block:"center"});toast("השוט חזר")});
   document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const def=JSON.parse(JSON.stringify(EXTRA[b.dataset.add])),st=Date.now().toString(36);
     const at=+$("#addPos").value,cells=LAY[def.lay].map((_,ci)=>({id:P.tid+"-x"+st+"-"+ci,has:false}));
     
-    P.shots.splice(at,0,{def,cap:def.graph?"היום שלי במספרים":def.map?"הדרך של היום":"",cells});if(def.map)mapOn(at);saveAll();$("#sheet").hidden=true;renderProj();
+    P.shots.splice(at,0,{def,cap:def.bday?"":def.graph?"היום שלי במספרים":def.map?"הדרך של היום":"",cells});if(def.map)mapOn(at);saveAll();$("#sheet").hidden=true;renderProj();
     const el=document.querySelectorAll(".shot")[at];if(el)el.scrollIntoView({block:"center"});toast(def.map?"נוסף. כותבים את הפרטים מתחת למסגרת.":"נוסף שוט. לוחצים על המסגרת כדי לצלם.")})}
 /* ---- logo: one for all templates, drawn next to the website on the end card ---- */
 async function loadLogo(){const b=await getClip("logo");if(!b){Player.logo=null;return}try{Player.logo=await loadImg(URL.createObjectURL(b))}catch(e){Player.logo=null}}
@@ -1429,7 +1474,7 @@ $("#drawer").addEventListener("click",async e=>{const b=e.target.closest("[data-
   if(go==="share"){try{if(navigator.share){await navigator.share({title:"Day Lab",text:"מצלמים את היום לפי רשימת שוטים, ויוצאים עם סרטון לאינסטגרם.",url:APP_URL});return}}catch(err){if(err&&err.name==="AbortError")return}
     try{await navigator.clipboard.writeText(APP_URL);toast("הקישור הועתק")}catch(err){toast(APP_URL,5000)}return}
   if(go==="install"){if(installEvt&&!isInstalled()){const p=installEvt;installEvt=null;p.prompt();return}installSheet();return}
-  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
+  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
   if(go==="about"){info("אודות ופרטיות",`<p><b>DAY LAB</b> היא מצלמה ליום רגיל: בוחרים נושא, מצלמים לפי הרשימה, ויוצאים עם סרטון אנכי גמור לאינסטגרם.</p>
     <p><b>פרטיות:</b> הצילומים נשמרים רק בטלפון. שום דבר לא נשלח לשרת. מצלמים רק מי שיודע ומסכים, וילדים של אחרים רק באישור ההורים.</p><p><b>הצילום נשאר כמו שצולם:</b> בלי פילטר, בלי רעידות, בלי זום ובלי הילוך איטי. פילטר צבע נכנס רק אם בוחרים אותו במסך הצפייה.</p>
     <p><b>מוזיקה:</b> "אוויר פתוח" ו"בוקר שקט" נכתבו בתוך האפליקציה. מפת העולם בטיסה: Natural Earth (נחלת הכלל). השירים עם ♪ הם של Kevin MacLeod (<span dir="ltr">incompetech.com</span>), ברישיון <span dir="ltr">Creative Commons: By Attribution 4.0</span>, והקרדיט שלהם נכנס לבד לסוף הסרטון. שיר מהטלפון: באחריותכם, ובאינסטגרם שיר מוכר יכול להיחסם.</p>
