@@ -134,6 +134,8 @@ h1,h2,h3{margin:0;font-weight:700}
 .ovtop .ttl small{color:var(--sun);font-size:12px;font-weight:500;letter-spacing:.04em}
 .ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 42px}
 /* camera */
+/* outside the stage the live picture has no size. A full-size 1920 px video in the page widens it, and the stage then covers the record button */
+body>#camVideo{position:fixed;top:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .stagewrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 12px}
 .stage{position:relative;width:var(--sw,300px);height:var(--sh,533px);border-radius:14px;overflow:hidden;background:#000}
 .stage .sc{position:absolute;overflow:hidden;background:#101310;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#8c958b;font-size:13px;text-align:center;gap:4px}
@@ -414,7 +416,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-x,3);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const VERSION="0.6",APP_DATE="13/12/2026";
+const VERSION="0.7",APP_DATE="13/12/2026";
 const APP_URL=location.origin+location.pathname;
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
@@ -1330,8 +1332,10 @@ const Cam={si:0,ci:0,stream:null,facing:"environment",rec:null,take:null,audio:t
     $("#camLen").innerHTML=sh.tl?`<span>טיימלאפס</span><span class="tlseg">${[15,30,60].map(n=>`<button data-tl="${n}"${n===TL_SEC?' class="on"':""}>${n}</button>`).join("")}</span><span>שניות</span>`:sh.selfie?"עד 15 שנ׳ · מצלמה קדמית<br>לחיצה שנייה עוצרת":sh.talk?"עד 15 שנ׳ · עם קול<br>לחיצה שנייה עוצרת":"עד 15 שנ׳<br>לחיצה שנייה עוצרת";
     $("#camTitle").textContent=sh.lay==="full"?sh.name:`${sh.name}: ${sh.cells[ci][0]}`;
     $("#camHint").innerHTML=(sh.lay==="full"?`<b>${esc(sh.name)}:</b> ${esc(sh.what)}`:`<b>${PN(sh.lay,ci)}, ${esc(sh.cells[ci][0])}:</b> ${esc(sh.cells[ci][1])}`)+(sh.selfie?`<span class="pv">אתם בפריים. מי שמצטרף לסלפי: רק באישור שלו.</span>`:sh.talk?`<span class="pv">מצלמים פנים: רק באישור של מי שמדבר. ילדים של אחרים: רק באישור ההורים.</span>`:sh.people?`<span class="pv">אנשים: רק מי שיודע ומסכים.</span>`:"");
-    this.layout();this.mode("shoot");$("#cam").hidden=false;document.body.style.overflow="hidden";if(noCam){this.stopStream();$("#camCtl").hidden=true;return}await this.start()},
-  layout(){const sh=SD(this.si),ps=P.shots[this.si],st=$("#stage");document.body.appendChild($("#camVideo"));
+    this.layout();this.mode("shoot");$("#cam").hidden=false;document.body.style.overflow="hidden";this.readyAt=performance.now()+450;if(!(history.state&&history.state.cam))history.pushState({cam:1},"");
+    if(noCam){this.stopStream();$("#camCtl").hidden=true;return}if(this.live()&&this.streamFacing===this.facing){$("#camVideo").play().catch(()=>{});return}await this.start()},
+  live(){return !!(this.stream&&this.stream.getVideoTracks().some(t=>t.readyState==="live"&&!t.muted))},
+  layout(){const sh=SD(this.si),ps=P.shots[this.si],st=$("#stage");document.body.appendChild($("#camVideo"));const innerWidth=document.documentElement.clientWidth||window.innerWidth,innerHeight=Math.min(window.innerHeight,$("#cam").clientHeight||window.innerHeight);
     const land=innerWidth>innerHeight&&innerHeight<560,topH=land?48:70,botH=land?40:220,aw=innerWidth-24-(land?130:0),ah=innerHeight-topH-botH,RA=HZ()?16/9:9/16;
     let h=Math.min(ah,aw/RA);h=Math.max(h,land?150:200);st.style.setProperty("--sh",h+"px");st.style.setProperty("--sw",h*RA+"px");
     let html="";
@@ -1349,24 +1353,32 @@ const Cam={si:0,ci:0,stream:null,facing:"environment",rec:null,take:null,audio:t
     const vc={facingMode:{ideal:this.facing},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}};
     /* field sound, not a phone call: echo cancelling, noise suppression and auto volume make iPhone use the call mic and squash the sound */
     const mic={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2},sampleRate:{ideal:48000}};
-    try{try{try{this.stream=await navigator.mediaDevices.getUserMedia({video:vc,audio:mic})}catch(e0){if(e0&&e0.name==="NotAllowedError")throw e0;this.stream=await navigator.mediaDevices.getUserMedia({video:vc,audio:true})}this.audio=true}
-      catch(e){if(e&&(e.name==="NotAllowedError"||e.name==="NotFoundError"||e.name==="NotReadableError")){this.stream=await navigator.mediaDevices.getUserMedia({video:vc,audio:false});this.audio=false;toast("מצלמים בלי קול: אין גישה למיקרופון.")}else throw e}
-      v.srcObject=this.stream;await v.play().catch(()=>{})}
-    catch(e){this.fail(e&&e.name==="NotAllowedError"?"אין הרשאה למצלמה. מאשרים גישה בהגדרות, או מביאים סרטון מהגלריה.":"המצלמה לא נפתחה. אפשר להביא סרטון או תמונה מהגלריה.")}},
+    const tok=this.opening=this.tok,GM=(x,m)=>navigator.mediaDevices.getUserMedia({video:x,audio:m});
+    const get=async()=>{try{try{const s=await GM(vc,mic);return[s,true]}catch(e0){if(e0&&e0.name==="NotAllowedError")throw e0;return[await GM(vc,true),true]}}
+      catch(e){if(e&&(e.name==="NotAllowedError"||e.name==="NotFoundError"||e.name==="NotReadableError"))return[await GM(vc,false),false];throw e}};
+    try{let r;try{r=await get()}catch(e){if(e&&e.name==="NotAllowedError")throw e;/* the phone may still be letting go of the other camera */await new Promise(z=>setTimeout(z,500));if(tok!==this.tok)return;r=await get()}
+      if(tok!==this.tok){r[0].getTracks().forEach(t=>t.stop());return}
+      this.opening=0;this.stream=r[0];this.audio=r[1];this.streamFacing=this.facing;if(!r[1])toast("מצלמים בלי קול: אין גישה למיקרופון.");const er=$("#camErr");if(er)er.hidden=true;v.srcObject=this.stream;await v.play().catch(()=>{})}
+    catch(e){if(tok!==this.tok)return;this.opening=0;this.fail(e&&e.name==="NotAllowedError"?"אין הרשאה למצלמה. מאשרים גישה בהגדרות, או מביאים סרטון מהגלריה.":"המצלמה לא נפתחה. לוחצים על כפתור הצילום כדי לנסות שוב, או מביאים סרטון מהגלריה.")}},
   fail(m){const e=$("#camErr");if(!e)return;e.hidden=false;e.textContent=m},
-  stopStream(){if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null}},
-  close(){if(this.rec)return;if(this.tl)this.tl.stop();this.stopStream();const v=$("#camVideo");v.srcObject=null;v.hidden=true;document.body.appendChild(v);this.clearReview();$("#cam").hidden=true;document.body.style.overflow="";if(P)renderProj()},
+  stopStream(){this.tok=(this.tok||0)+1;if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null}},
+  recOff(){cancelAnimationFrame(this.raf);clearTimeout(this.autoStop);this.rec=null;const sh=$("#shutter"),bd=$("#recBadge");sh.classList.remove("on");sh.style.setProperty("--p",0);if(bd)bd.classList.remove("on");$("#camGallery").style.visibility="visible"},
+  close(){if(this.rec){const r=this.rec;r.onstop=null;try{if(r.state!=="inactive")r.stop()}catch(e){}this.recOff()}this.take=null;if(history.state&&history.state.cam&&!this.popping){this.popping=true;history.back()}if(this.tl)this.tl.stop();this.stopStream();const v=$("#camVideo");v.srcObject=null;v.hidden=true;document.body.appendChild(v);this.clearReview();$("#cam").hidden=true;document.body.style.overflow="";if(P)renderProj()},
   record(){if(this.tl){if(performance.now()-this.t0>2000)this.tl.stop();return}if(SD(this.si).tl&&!this.rec)return this.recordTL();if(this.rec){if(performance.now()-this.t0>800)this.rec.stop();return}
-    if(!this.stream)return;const mime=pickMime(this.audio);if(mime===null){this.fail("הדפדפן לא יודע להקליט וידאו.");return}
+    if(this.saving||performance.now()<(this.readyAt||0))return;if(!this.live()){toast("פותחים את המצלמה…");if(this.opening!==this.tok)this.start();return}const mime=pickMime(this.audio);if(mime===null){this.fail("הדפדפן לא יודע להקליט וידאו.");return}
     const v=$("#camVideo"),chunks=[];let thumb=null;
-    const mr=new MediaRecorder(this.stream,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{});this.rec=mr;mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    let mr;try{mr=new MediaRecorder(this.stream,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{});mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};mr.start(250)}catch(e){toast("המצלמה נתקעה. פותחים אותה שוב.");this.start();return}this.rec=mr;
     this.t0=performance.now();const sh=$("#shutter"),badge=$("#recBadge");sh.classList.add("on");badge.classList.add("on");$("#camGallery").style.visibility="hidden";
-    let id=0;const tick=()=>{const t=(performance.now()-this.t0)/1000;const M=this.max||5;sh.style.setProperty("--p",clamp(t/M,0,1));badge.textContent=Math.min(M,t).toFixed(1)+" / "+M;
+    const tick=()=>{const t=(performance.now()-this.t0)/1000;const M=this.max||5;sh.style.setProperty("--p",clamp(t/M,0,1));badge.textContent=Math.min(M,t).toFixed(1)+" / "+M;
       if(!thumb&&t>.6&&v.videoWidth){const c=document.createElement("canvas");c.width=HZ()?320:180;c.height=HZ()?180:320;const x=c.getContext("2d");if(this.facing==="user"){x.translate(c.width,0);x.scale(-1,1)}coverDraw(x,v,v.videoWidth,v.videoHeight,0,0,c.width,c.height);thumb=c.toDataURL("image/jpeg",.72)}
-      if(t<M+.2&&this.rec)id=requestAnimationFrame(tick)};tick();
-    mr.onstop=()=>{cancelAnimationFrame(id);const dur=Math.min(this.max||5,(performance.now()-this.t0)/1000);this.rec=null;sh.classList.remove("on");badge.classList.remove("on");sh.style.setProperty("--p",0);$("#camGallery").style.visibility="visible";
-      const blob=new Blob(chunks,{type:(mr.mimeType||mime||"video/webm").split(";")[0]});this.review({blob,kind:"video",dur,thumb})};
-    mr.start(250);this.autoStop=setTimeout(()=>{if(mr.state!=="inactive")mr.stop()},(this.max||5)*1000+50)},
+      if(t<M+.2&&this.rec===mr)this.raf=requestAnimationFrame(tick)};tick();
+    mr.onstop=async()=>{const dur=Math.min(this.max||5,(performance.now()-this.t0)/1000);this.recOff();
+      const blob=new Blob(chunks,{type:(mr.mimeType||mime||"video/webm").split(";")[0]});if(!blob.size){toast("הצילום לא נקלט. מצלמים שוב.");this.start();return}
+      const take={blob,kind:"video",dur,thumb},c=P.shots[this.si].cells[this.ci];
+      /* split screen: a new part is saved at once and the camera moves to the next part. Only a retake is shown for approval */
+      if(SD(this.si).lay!=="full"&&(!c.has||c.kind==="demo")){this.take=take;this.saving=true;badge.textContent="שומר…";try{await this.keep()}finally{this.saving=false}}
+      else this.review(take)};
+    this.autoStop=setTimeout(()=>{if(mr.state!=="inactive")mr.stop()},(this.max||5)*1000+50)},
   review(take){clearTimeout(this.autoStop);this.take=take;this.mode("review");$("#redo").textContent=this.gallery?"בחירה אחרת":"↻ שוב";const er=$("#camErr");if(er)er.hidden=true;const slot=$("#slot");const old=$("#camVideo");old.style.visibility="hidden";
     const u=URL.createObjectURL(take.blob);take.url=u;let el;
     if(take.kind==="image"){el=document.createElement("img");el.src=u;el.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"}
@@ -1374,14 +1386,20 @@ const Cam={si:0,ci:0,stream:null,facing:"environment",rec:null,take:null,audio:t
     el.id="takeEl";slot.appendChild(el);$("#recBadge").textContent=take.kind==="image"?"תמונה":take.dur.toFixed(1)+" שנ׳"},
   clearReview(){const el=$("#takeEl");if(el){if(el.pause)el.pause();el.remove()}if(this.take&&this.take.url)URL.revokeObjectURL(this.take.url);const v=$("#camVideo");v.style.visibility="visible"},
   async keep(){const tk=this.take;if(!tk)return;const c=P.shots[this.si].cells[this.ci];
-    if(!tk.thumb)tk.thumb=await thumbOf(tk.blob,tk.kind);
-    const dm=await dimsOf(tk.blob,tk.kind);
+    const lim=(p,d)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(d),6000))]);if(!tk.thumb)tk.thumb=await lim(thumbOf(tk.blob,tk.kind),null);
+    const dm=await lim(dimsOf(tk.blob,tk.kind),{});
     await putClip(c.id,tk.blob);Object.assign(c,{has:true,kind:tk.kind,dur:tk.dur||5,thumb:tk.thumb,w:dm.w||0,h:dm.h||0});delete c.seed;delete c.tin;delete c.tout;delete c.full;
     const pv=Player.vids.get(c.id);if(pv)delete pv.dataset.u;Player.imgs.delete(c.id);saveAll();this.clearReview();this.take=null;
+    if($("#cam").hidden){if(view==="proj")renderProj();return}
     const sh=SD(this.si),next=P.shots[this.si].cells.findIndex(x=>!x.has);
-    if(sh.lay!=="full"&&next>=0&&!this.gallery){toast("עכשיו החלק הבא של המסך המפוצל");this.stopStream();await this.open(this.si,next)}else{this.close();toast(!P.info&&realShots(P)===1?"נשמר ✓ הצילומים נשמרים בטלפון גם אם יוצאים":"נשמר ✓")}},
-  redo(){this.clearReview();this.take=null;if(this.gallery){const si=this.si,ci=this.ci;this.close();GAL={si,ci};const f=$("#file");f.value="";f.click();return}this.mode("shoot");if(!this.stream)this.start()}
+    if(sh.lay!=="full"&&next>=0&&!this.gallery){toast("נשמר ✓ עכשיו: "+sh.cells[next][0]);await this.open(this.si,next)}else{this.close();toast(!P.info&&realShots(P)===1?"נשמר ✓ הצילומים נשמרים בטלפון גם אם יוצאים":"נשמר ✓")}},
+  redo(){this.clearReview();this.take=null;if(this.gallery){const si=this.si,ci=this.ci;this.close();GAL={si,ci};const f=$("#file");f.value="";f.click();return}this.mode("shoot");if(!this.live())this.start()}
 };
+/* the phone's back button or back swipe: out of the camera, not out of the app */
+if(history.state&&history.state.cam)history.replaceState(null,"");
+addEventListener("popstate",()=>{if(Cam.popping){/* our own close. Opened again meanwhile: mark it again */Cam.popping=false;if(!$("#cam").hidden)history.pushState({cam:1},"");return}if($("#cam").hidden)return;if(Cam.take)Cam.clearReview();Cam.take=null;Cam.close()});
+/* back from another app: the phone may have switched the camera off */
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("#cam").hidden&&!Cam.rec&&!Cam.tl&&!Cam.take&&!Cam.gallery&&!Cam.saving&&!Cam.live())Cam.start()});
 $("#shutter").onclick=()=>Cam.record();
 /* timelapse: a still from the camera every (seconds/90); the frames then become a 3-second clip at 30 fps */
 let TL_SEC=30;try{TL_SEC=+localStorage.getItem("daylab.tl")||30}catch(e){}
@@ -1566,7 +1584,7 @@ $("#drawer").addEventListener("click",async e=>{const b=e.target.closest("[data-
   if(go==="share"){try{if(navigator.share){await navigator.share({title:"Day Lab",text:"מצלמים את היום לפי רשימת שוטים, ויוצאים עם סרטון לאינסטגרם.",url:APP_URL});return}}catch(err){if(err&&err.name==="AbortError")return}
     try{await navigator.clipboard.writeText(APP_URL);toast("הקישור הועתק")}catch(err){toast(APP_URL,5000)}return}
   if(go==="install"){if(installEvt&&!isInstalled()){const p=installEvt;installEvt=null;p.prompt();return}installSheet();return}
-  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.6 · ${APP_DATE}</b><ul><li>נושא חדש: אין כמו הים.</li><li>סדר חדש לנושאים: הבוקר שלי ראשון.</li><li>"יום שלי בבית" נקרא עכשיו "יום כיף בבית".</li></ul></div><div class="ver"><b>גרסה 0.5</b><ul><li>בחירת גופן, מראה ומיקום נפתחת קטנה למטה, ורואים את השינוי על המסך תוך כדי.</li><li>נושא חדש: סטורי. סלפי, מה שמולכם, ושניהם ביחד, עם טיפים מה להוסיף.</li><li>הפלח לכל הרוחב ישר, ו"הבוקר שלי" במקום "עוד בוקר".</li></ul></div><div class="ver"><b>גרסה 0.4</b><ul><li>בקיצור השוט, אותו כפתור: ניגון, עצירה במקום, המשך משם, וחזרה להתחלה.</li><li>ידיות דקות ושקופות, עם קו וזמן מדויקים. סימן אדום מראה איפה עצרתם, והקו נצמד אליו.</li></ul></div><div class="ver"><b>גרסה 0.3</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
+  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.7 · ${APP_DATE}</b><ul><li>במסך מפוצל, אחרי עצירה החלק נשמר לבד והמצלמה עוברת מיד לחלק הבא.</li><li>כפתור חזרה של הטלפון סוגר את המצלמה ולא את האפליקציה.</li><li>אם המצלמה נתקעת, היא נפתחת מחדש.</li></ul></div><div class="ver"><b>גרסה 0.6</b><ul><li>נושא חדש: אין כמו הים.</li><li>סדר חדש לנושאים: הבוקר שלי ראשון.</li><li>"יום שלי בבית" נקרא עכשיו "יום כיף בבית".</li></ul></div><div class="ver"><b>גרסה 0.5</b><ul><li>בחירת גופן, מראה ומיקום נפתחת קטנה למטה, ורואים את השינוי על המסך תוך כדי.</li><li>נושא חדש: סטורי. סלפי, מה שמולכם, ושניהם ביחד, עם טיפים מה להוסיף.</li><li>הפלח לכל הרוחב ישר, ו"הבוקר שלי" במקום "עוד בוקר".</li></ul></div><div class="ver"><b>גרסה 0.4</b><ul><li>בקיצור השוט, אותו כפתור: ניגון, עצירה במקום, המשך משם, וחזרה להתחלה.</li><li>ידיות דקות ושקופות, עם קו וזמן מדויקים. סימן אדום מראה איפה עצרתם, והקו נצמד אליו.</li></ul></div><div class="ver"><b>גרסה 0.3</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
   if(go==="about"){info("אודות ופרטיות",`<p><b>DAY LAB</b> היא מצלמה ליום רגיל: בוחרים נושא, מצלמים לפי הרשימה, ויוצאים עם סרטון אנכי גמור לאינסטגרם.</p>
     <p><b>פרטיות:</b> הצילומים נשמרים רק בטלפון. שום דבר לא נשלח לשרת. מצלמים רק מי שיודע ומסכים, וילדים של אחרים רק באישור ההורים.</p><p><b>הצילום נשאר כמו שצולם:</b> בלי פילטר, בלי רעידות, בלי זום ובלי הילוך איטי. פילטר צבע נכנס רק אם בוחרים אותו במסך הצפייה.</p>
     <p><b>מוזיקה:</b> "אוויר פתוח" ו"בוקר שקט" נכתבו בתוך האפליקציה. מפת העולם בטיסה: Natural Earth (נחלת הכלל). השירים עם ♪ הם של Kevin MacLeod (<span dir="ltr">incompetech.com</span>), ברישיון <span dir="ltr">Creative Commons: By Attribution 4.0</span>, והקרדיט שלהם נכנס לבד לסוף הסרטון. שיר מהטלפון: באחריותכם, ובאינסטגרם שיר מוכר יכול להיחסם.</p>

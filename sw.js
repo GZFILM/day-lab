@@ -1,6 +1,6 @@
 /* Day Lab service worker: network first, cached copy when offline. Raise CACHE on every publish.
    All G.Z aLAB apps share gzfilm.github.io, so only this app's own old caches (PRE) are deleted, and only its own cache is read. */
-const PRE = "daylab-", CACHE = PRE + "v0.6";
+const PRE = "daylab-", CACHE = PRE + "v0.7";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./geo/countries-110m.json"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); });
 self.addEventListener("activate", e => {
