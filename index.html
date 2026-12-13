@@ -258,6 +258,19 @@ h1,h2,h3{margin:0;font-weight:700}
 .toast{position:fixed;bottom:calc(var(--sb) + 96px);left:50%;transform:translate(-50%,20px);background:#2b322d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:all .25s;z-index:90;max-width:88vw;text-align:center;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 h1,h2,h3,.brand,.shot .num,.cap input{font-synthesis:none}
+/* small list: opens at the bottom without covering the preview */
+.cap select.slim{display:none}
+.pkb{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 4px;font-size:15px;text-align:start}
+.pkb b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pkb i{font-style:normal;color:var(--sun);font-size:12px}
+.pkb.on{color:var(--sun)}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:auto;max-width:640px;max-height:36vh;max-height:36dvh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.5);padding:8px 12px calc(var(--sb) + 10px)}
+.tray .trh{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--dim);padding:0 4px 4px}
+.tray .trh button{padding:7px 14px;border-radius:99px;background:var(--sun);color:#1b160c;font-weight:700;font-size:14px}
+.tray .trl{overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px;padding:3px}
+.tray .trl button{min-height:44px;padding:5px 6px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px;line-height:1.2}
+.tray .trl button.on{border-color:var(--sun);color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
+body.trayon main{padding-bottom:46vh}
+.tipsn summary{cursor:pointer;font-weight:700;color:var(--sun)}.tipsn ul{margin:8px 0 0;padding-inline-start:18px;display:grid;gap:6px}
 /* splash (like TRAILER LAB) */
 .splash{position:fixed;inset:0;z-index:200;background:radial-gradient(60% 45% at 50% 45%,#2b2412 0%,#0b0d0b 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;cursor:pointer;transition:opacity .5s}
 .splash.out{opacity:0;pointer-events:none}
@@ -335,6 +348,7 @@ body.atgate .brand{visibility:hidden}
   <button class="tbtn" id="menuBtn" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
 </header>
 <main id="view"></main>
+<div class="tray" id="tray" hidden><div class="trh"><span id="trayT"></span><button id="trayX">סיום</button></div><div class="trl" id="trayL"></div></div>
 <div class="dock" id="dock" hidden><div class="in"><button class="btn pri" id="playBtn">▶ צפייה וייצוא</button></div></div>
 
 <!-- camera -->
@@ -400,7 +414,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-x,3);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const VERSION="0.4",APP_DATE="12/12/2026";
+const VERSION="0.5",APP_DATE="13/12/2026";
 const APP_URL=location.origin+location.pathname;
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
@@ -494,10 +508,10 @@ const TEMPLATES=[
    {lay:"full",d:3,em:"💺",name:"מחפשים מקום",what:"האולם לפני שמתחיל: שורות הכיסאות והמסך הריק.",cap:"באמצע. תמיד באמצע."},
    {lay:"full",d:2.8,em:"🔦",name:"האורות כבים",what:"הרגע שבו האולם מחשיך, לפני שהסרט מתחיל. אחר כך הטלפון בכיס: את הסרט עצמו לא מצלמים, זה אסור.",cap:"ששש"},
    {lay:"full",d:4,selfie:true,em:"⭐",name:"ביקורת ביציאה",what:"המצלמה הקדמית נפתחת לבד. כמה כוכבים ולמה, במשפט אחד. בלי ספוילרים. עד 15 שניות.",cap:""}]},
- {id:"morning",name:"עוד בוקר",tag:"שגרה, מקרוב",color:"#e0b46c",desc:"אותן פעולות קטנות של כל יום, בקלוז אפ. בלי מילים, עם הרבה קול.",
+ {id:"morning",name:"הבוקר שלי",tag:"שגרה, מקרוב",color:"#e0b46c",desc:"אותן פעולות קטנות של כל יום, בקלוז אפ. בלי מילים, עם הרבה קול.",
   end:["נתראה מחר, באותה שעה","",""],
   shots:[
-   {lay:"full",d:3,em:"🌅",name:"לפני כולם",what:"החלון כשהאור עוד כחול. יציב, ומקליטים גם את השקט.",cap:"עוד בוקר"},
+   {lay:"full",d:3,em:"🌅",name:"לפני כולם",what:"החלון כשהאור עוד כחול. יציב, ומקליטים גם את השקט.",cap:"הבוקר שלי"},
    {lay:"full",d:2.6,em:"🪥",name:"מים",what:"מקרוב: הברז נפתח, המברשת, המים על הידיים. הקול חשוב כמו התמונה.",cap:""},
    {lay:"full",d:2.8,em:"🫖",name:"הקומקום",what:"האדים מול האור של החלון. מחכים לרתיחה.",cap:"הצליל הראשון של היום"},
    {lay:"split4",d:3.6,name:"ארבע פעולות",cells:[["התריס","נפתח או עולה.","🪟"],["המיטה","השמיכה נמתחת. או לא.","🛏️"],["השרוכים","ידיים ונעליים.","👟"],["המפתחות","נלקחים מהשולחן.","🔑"]],cap:"אותו סדר, כל יום"},
@@ -514,6 +528,13 @@ const TEMPLATES=[
    {lay:"split4",d:3.6,people:true,name:"ארבעה חברים",cells:[["הראשון","פנים מקרוב, שלוש שניות בלי לדבר.","😀"],["השני","אותה זווית, אותו מרחק.","😎"],["השלישי","אותה זווית, אותו מרחק.","🤓"],["הרביעי","ומי שלא מפסיק לצחוק.","😂"]],cap:""},
    {lay:"full",d:4,talk:true,people:true,em:"🎤",name:"הסיפור הקבוע",what:"מישהו מספר את הסיפור שכולם כבר מכירים. עומדים קרוב. עד 15 שניות, והקול נכנס חזק.",cap:""},
    {lay:"full",d:3,em:"🍾",name:"אחרי",what:"אותו שולחן, אותה זווית כמו בשוט 2, בסוף הערב.",cap:"אחרי"}]},
+ {id:"story",name:"סטורי",tag:"סלפי, ומה שמולי",color:"#b87fae",desc:"סלפי, מה שמולכם, ושניהם על מסך אחד. עשר שניות, ומעלים.",
+  tstyle:"corners",tpos:"low",noend:true,end:["","",""],
+  tips:["<b>מדבקת שאלה או סקר</b> על השוט האחרון. \"מה אצלכם?\" מזמין תשובה.","<b>מיקום ותיוג</b> של מי שאיתכם, רק אם זה בסדר מבחינתו.","<b>כתוביות לדיבור.</b> הרבה אנשים צופים בלי קול.","<b>מוזיקה</b> מוסיפים באינסטגרם, בשקט, שלא תכסה את הקול.","<b>להשאיר אוויר</b> למעלה ולמטה. שם אינסטגרם שם את השם ואת שורת התגובה."],
+  shots:[
+   {lay:"full",d:4,selfie:true,em:"🤳",name:"סלפי פותח",what:"המצלמה הקדמית נפתחת לבד. הטלפון בגובה העיניים, הפנים בחצי העליון, כי הכתובית יושבת למטה. משפט אחד: איפה אני ומה קורה כאן. מתחילים לדבר מיד. עד 15 שניות.",cap:"רגע, תראו איפה אני"},
+   {lay:"full",d:3,em:"👀",name:"מה שאני רואה",what:"הופכים למצלמה האחורית: הנוף, הצלחת, הרחוב או מי שמולכם. תנועה אחת איטית או בלי תנועה בכלל.",cap:"זה מה שמולי"},
+   {lay:"split2",d:3.4,name:"אני וזה, ביחד",cells:[["התגובה שלי","סלפי בלי לדבר: צוחקים, מרימים גבה, נותנים ביס. המצלמה הקדמית נפתחת לבד.","😄","front"],["מה שמולי","אותו דבר, מקרוב יותר. פרט אחד.","✨"]],cap:"ומה אצלכם?"}]},
  {id:"bday",music:"bday",name:"ברכה ליום הולדת",tag:"שוט, ברכה ותמונה",color:"#d98a5f",desc:"סרטון קצר לחבר או לחברה: כרטיס עם השם, שוט מגניב, ברכה שלכם ותמונה ביחד.",
   end:["חוגגים כשנפגשים","",""],
   shots:[
@@ -534,7 +555,7 @@ function PN(l,ci){return HZ()&&l==="split2"?["מימין","משמאל"][ci]:PART
 const LAY={full:[[0,0,1,1]],split2:[[0,0,1,.5],[0,.5,1,.5]],split3:[[0,0,1,.5],[.5,.5,.5,.5],[0,.5,.5,.5]],split4:[[.5,0,.5,.5],[0,0,.5,.5],[.5,.5,.5,.5],[0,.5,.5,.5]]};
 const LAYNAME={full:"מסך מלא",split2:"מסך מפוצל לשניים",split4:"מסך מפוצל לארבעה"};
 const PARTNAME={split2:["למעלה","למטה"],split4:["ימין למעלה","שמאל למעלה","ימין למטה","שמאל למטה"]};
-const tplDur=t=>t.shots.reduce((a,s)=>a+(s.gone?0:s.d),0)+END_D;
+const tplDur=t=>t.shots.reduce((a,s)=>a+(s.gone?0:s.d),0)+(t.noend?0:END_D);
 /* each project keeps its own shot list: def = index of a template shot, or an object for a shot you added */
 function SD(i,p){p=p||P;const s=p.shots[i];return s.def&&typeof s.def==="object"?s.def:TPL[p.tid].shots[s.def!=null?s.def:i]}
 const SELFIE_MAX=15,SHOT_MAX=15;
@@ -567,14 +588,14 @@ let P=null;
 function saveAll(){if(P)P.at=Date.now();try{localStorage.setItem(LS,JSON.stringify(PR))}catch(e){toast("אין מקום לשמור בטלפון.")}}
 function newShot(tid,i,st){const sh=TPL[tid].shots[i];return{def:i,cap:sh.cap||"",...(sh.sfx?{sfx:sh.sfx}:{}),cells:LAY[sh.lay].map((_,ci)=>({id:`${tid}-${i}-${ci}-${st}`,has:false}))}}
 function newProj(tid){const t=TPL[tid],st=Date.now().toString(36);
-  return{pid:tid+"-"+st,at:Date.now(),tid,shots:t.shots.map((s,i)=>s.gone?null:newShot(tid,i,st)).filter(Boolean),end:[...t.end],music:t.music||"none",field:true,q:"sd"}}
+  return{pid:tid+"-"+st,at:Date.now(),tid,shots:t.shots.map((s,i)=>s.gone?null:newShot(tid,i,st)).filter(Boolean),end:[...t.end],music:t.music||"none",field:true,q:"sd",...(t.tstyle?{tstyle:t.tstyle}:{}),...(t.tpos?{tpos:t.tpos}:{}),...(t.noend?{noend:true}:{})}}
 /* a trip = one project. A template keeps one unnamed draft; once the trip gets a group, date and place it is saved under "הסרטונים שלי" */
 const draftOf=tid=>Object.values(PR).find(p=>p.tid===tid&&!p.info&&!realShots(p));
 const realShots=p=>p.shots.reduce((a,s)=>a+s.cells.filter(c=>c.has&&c.kind!=="demo"&&c.kind!=="map").length,0);
 const tripName=p=>p.info?[p.info.group,p.info.dest].filter(Boolean).join(" · ")||TPL[p.tid].name:TPL[p.tid].name;
 const fmtDate=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||"");return m?`${+m[3]}/${+m[2]}/${m[1]}`:""};
 function proj(tid){let p=draftOf(tid);if(!p){p=newProj(tid);PR[p.pid]=p}return fix(p)}
-function fix(p){p.shots.forEach((s,i)=>{if(s.def==null)s.def=i});return p}
+function fix(p){p.shots.forEach((s,i)=>{if(s.def==null)s.def=i;if(p.tid==="morning"&&s.def===0&&s.cap==="עוד בוקר")s.cap="הבוקר שלי"});return p}
 const IDB={db:null,
   open(){if(this.db)return Promise.resolve(this.db);return new Promise((res,rej)=>{const r=indexedDB.open("daylab",1);r.onupgradeneeded=()=>r.result.createObjectStore("clips");r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>rej(r.error)})},
   async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("clips",mode);const r=fn(t.objectStore("clips"));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})},
@@ -872,8 +893,8 @@ let GLC=null;function frost(ctx,y,w,h){const c=ctx.canvas;if(!c||h<2)return;cons
   const g=GLC.getContext("2d",{willReadFrequently:true});try{g.drawImage(c,0,Math.max(0,y),c.width,Math.min(h,c.height-Math.max(0,y)),0,0,sw,sh)}catch(e){return}boxBlur(GLC,2);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(GLC,0,y,c.width,h);ctx.restore()}
 /* graphics around a title: x,y,w,h = the text box, e = 0..1 entrance */
 function titleDeco(ctx,st,x,y,w,h,k,e,W){ctx.save();ctx.shadowBlur=0;ctx.shadowColor="transparent";const cx=x+w/2,cy=y+h/2;W=W||ctx.canvas.width;
-  if(st==="wslice"){const pad=10*k,Y0=y-pad,HH=h+2*pad,sk=HH*.18;ctx.globalAlpha*=e;ctx.fillStyle="rgba(233,183,104,.38)";ctx.beginPath();ctx.moveTo(0,Y0+sk);ctx.lineTo(W,Y0);ctx.lineTo(W,Y0+HH-sk);ctx.lineTo(0,Y0+HH);ctx.closePath();ctx.fill();
-    ctx.fillStyle="#e9b768";ctx.beginPath();ctx.moveTo(0,Y0+HH);ctx.lineTo(W,Y0+HH-sk);ctx.lineTo(W,Y0+HH-sk+5*k);ctx.lineTo(0,Y0+HH+5*k);ctx.closePath();ctx.fill()}
+  if(st==="wslice"){const pad=10*k,Y0=y-pad,HH=h+2*pad;ctx.globalAlpha*=e;ctx.fillStyle="rgba(233,183,104,.38)";ctx.fillRect(0,Y0,W,HH);
+    ctx.fillStyle="#e9b768";ctx.fillRect(0,Y0+HH,W,5*k)}
   else if(st==="wglass"){const pad=12*k,Y0=Math.round(y-pad),HH=Math.round(h+2*pad);const a0=ctx.globalAlpha;ctx.globalAlpha=a0*e;frost(ctx,Y0,W,HH);
     ctx.fillStyle="rgba(255,255,255,.13)";ctx.fillRect(0,Y0,W,HH);const g=ctx.createLinearGradient(0,Y0,0,Y0+HH);g.addColorStop(0,"rgba(255,255,255,.20)");g.addColorStop(.55,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(0,0,0,.10)");ctx.fillStyle=g;ctx.fillRect(0,Y0,W,HH);
     ctx.fillStyle="rgba(255,255,255,.75)";ctx.fillRect(0,Y0,W,1.6*k);ctx.fillStyle="rgba(255,255,255,.30)";ctx.fillRect(0,Y0+HH-1.4*k,W,1.4*k)}
@@ -1068,6 +1089,7 @@ solo:`<rect width="100" height="125" fill="url(#g)"/><circle cx="70" cy="34" r="
 kids:`<rect width="100" height="125" fill="url(#g)"/><circle cx="20" cy="24" r="9" fill="#fff1d6"/><path d="M0 92 Q50 78 100 92 V125 H0Z" fill="#6a3b35"/><path d="M66 18 q10 0 10 12 q0 9 -8 14 q-10 -4 -11 -14 q0 -12 9 -12z" fill="#e5574b"/><path d="M67 44 q4 16 -8 26" stroke="#3a1f1c" stroke-width="1.2" fill="none"/><g fill="#2e1815"><circle cx="54" cy="68" r="5.5"/><path d="M48 75 h12 l2 16 h-4 l1 14 h-4 l-2 -11 l-2 11 h-4 l1 -14 h-3z"/><path d="M59 76 l3 -7" stroke="#2e1815" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="78" r="4.6"/><path d="M25 84 h10 l5 10 h-5 l6 10 l-4 2 l-8 -10 l-5 10 l-4 -2 l5 -11z"/></g>`,
 fatherson:`<rect width="100" height="125" fill="url(#g)"/><circle cx="68" cy="30" r="10" fill="#fff6d8"/><path d="M0 66 L22 46 L42 60 L66 38 L100 62 V125 H0Z" fill="#5b7c66"/><path d="M0 92 Q40 78 100 90 V125 H0Z" fill="#2c4636"/><path d="M36 125 Q42 104 54 96 Q62 90 60 84 L64 84 Q68 92 62 100 Q56 110 62 125Z" fill="#d9c59a"/><g fill="#16241c"><circle cx="42" cy="58" r="5"/><path d="M36 65 h12 l2 20 h-4 l1 20 h-5 v-18 h-1 l-1 18 h-5 l1 -20 h-2z"/><rect x="33" y="67" width="7" height="13" rx="2" fill="#a0552f"/><circle cx="60" cy="74" r="4"/><path d="M55 80 h10 l1 12 h-3 v13 h-3 v-11 h-1 v11 h-3 v-13 h-2z"/><rect x="61" y="81" width="5" height="8" rx="1.6" fill="#e9b768"/></g><path d="M48 76 L55 84" stroke="#16241c" stroke-width="2.4" stroke-linecap="round"/>`,
 momgirls:`<rect width="100" height="125" fill="url(#g)"/><circle cx="26" cy="30" r="11" fill="#ffeedd"/><path d="M0 90 Q50 76 100 90 V125 H0Z" fill="#6b3346"/><g fill="#2d1522"><circle cx="50" cy="50" r="7"/><path d="M43 50 q-1 12 2 14 h10 q3 -2 2 -14z"/><path d="M44 62 h12 l7 30 h-26z"/><rect x="44" y="90" width="4" height="16"/><rect x="52" y="90" width="4" height="16"/><circle cx="26" cy="66" r="5.5"/><path d="M21 64 l-4 9 l5 -3z"/><path d="M21 74 h10 l5 22 h-20z"/><rect x="21" y="94" width="3.4" height="13"/><rect x="28" y="94" width="3.4" height="13"/><circle cx="74" cy="72" r="5"/><circle cx="68.500" cy="68" r="2.400"/><circle cx="79.500" cy="68" r="2.400"/><path d="M70 79 h8 l5 18 h-18z"/><rect x="69.500" y="95" width="3" height="12"/><rect x="75.500" y="95" width="3" height="12"/></g><path d="M45 66 L32 79 M55 66 L69 82" stroke="#2d1522" stroke-width="3" stroke-linecap="round"/>`,
+story:`<rect width="100" height="125" fill="url(#g)"/><rect x="24" y="10" width="52" height="104" rx="8" fill="#2a1c2c"/><rect x="28" y="15" width="44" height="94" rx="4" fill="#f3d9c0"/><g fill="#fff"><rect x="31" y="18" width="11.500" height="1.800" rx=".9"/><rect x="44.200" y="18" width="11.500" height="1.800" rx=".9" opacity=".55"/><rect x="57.400" y="18" width="11.500" height="1.800" rx=".9" opacity=".55"/></g><path d="M34 109 q0 -30 16 -30 t16 30z" fill="#7a4c78"/><circle cx="50" cy="56" r="14" fill="#e0a37e"/><path d="M35 56 q-1 -18 15 -18 t15 18 q-5 -9 -15 -9 t-15 9z" fill="#3b2430"/><path d="M44 61 q6 6 12 0" stroke="#3b2430" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="45" cy="55" r="1.500" fill="#3b2430"/><circle cx="55" cy="55" r="1.500" fill="#3b2430"/><g stroke="#e9b768" stroke-width="2" fill="none"><path d="M33 90 v-5 h5 M67 90 v-5 h-5 M33 97 v5 h5 M67 97 v5 h-5"/></g><rect x="38" y="91.500" width="24" height="4" rx="2" fill="#fff"/>`,
 bday:`<rect width="100" height="125" fill="url(#g)"/><g fill="none" stroke="#fff1d6" stroke-width=".9" opacity=".7"><path d="M24 42 Q28 56 24 70 M78 38 Q74 54 78 68"/></g><ellipse cx="24" cy="28" rx="11" ry="13" fill="#f3c57d"/><ellipse cx="78" cy="24" rx="10" ry="12" fill="#93b99a"/><rect x="48.500" y="46" width="3.500" height="20" fill="#fff1d6"/><path d="M50 32 q6 7 0 12 q-6 -5 0 -12z" fill="#ffe08a"/><rect x="26" y="66" width="48" height="20" rx="4" fill="#fff1d6"/><path d="M26 74 q6 8 12 0 q6 8 12 0 q6 8 12 0 q6 8 12 0 v-6 h-48z" fill="#b8506a"/><rect x="18" y="84" width="64" height="24" rx="4" fill="#7a3346"/><ellipse cx="50" cy="109" rx="42" ry="4" fill="#3b1a24"/><g fill="#fff1d6"><rect x="50" y="14" width="4" height="2.400" transform="rotate(30 52 15)"/><rect x="10" y="56" width="4" height="2.400" transform="rotate(-20 12 57)"/><rect x="88" y="54" width="4" height="2.400" transform="rotate(50 90 55)"/></g>`,
 movie:`<rect width="100" height="125" fill="#1a1014"/><path d="M50 4 L18 30 H82Z" fill="#fff" opacity=".07"/><rect x="12" y="18" width="76" height="42" rx="2" fill="url(#g)"/><circle cx="62" cy="34" r="6" fill="#fff0cf"/><path d="M12 60 V50 L30 38 L46 52 L60 44 L88 56 V60Z" fill="#3a1a20"/><g fill="#5b2429"><rect x="6" y="84" width="20" height="18" rx="5"/><rect x="30" y="84" width="20" height="18" rx="5"/><rect x="54" y="84" width="20" height="18" rx="5"/><rect x="78" y="84" width="20" height="18" rx="5"/></g><circle cx="40" cy="80" r="6" fill="#0c0709"/><circle cx="62" cy="80" r="6" fill="#0c0709"/><path d="M0 104 H100 V125 H0Z" fill="#3a1a20"/><path d="M42 98 h20 l-3 25 h-14z" fill="#fff6ec"/><path d="M47 98 l1.5 25 h3 V98z M56 98 l-.6 25 h2.6 l2 -25z" fill="#e5574b"/><g fill="#ffe2a0"><circle cx="45" cy="95" r="4"/><circle cx="52" cy="92" r="4.6"/><circle cx="59" cy="95" r="4"/></g>`,
 morning:`<rect width="100" height="125" fill="url(#g)"/><circle cx="50" cy="66" r="17" fill="#fff3cf"/><g stroke="#fff3cf" stroke-width="2.4" stroke-linecap="round" opacity=".8"><path d="M50 40 V30 M31 48 L24 41 M69 48 L76 41 M23 64 H13 M77 64 H87"/></g><path d="M0 70 H20 V58 h10 v12 h10 V62 h14 v8 h12 V52 h12 v18 H100 V125 H0Z" fill="#6b4a2b"/><rect x="6" y="8" width="88" height="90" fill="none" stroke="#2b1c10" stroke-width="5"/><path d="M50 8 V98" stroke="#2b1c10" stroke-width="3"/><rect y="98" width="100" height="27" fill="#2b1c10"/><path d="M60 84 h18 v14 a5 5 0 0 1 -5 5 h-8 a5 5 0 0 1 -5 -5z" fill="#fff6ec"/><path d="M78 87 q7 0 7 5 t-7 5" stroke="#fff6ec" stroke-width="2.4" fill="none"/><path d="M65 80 q-3 -5 0 -9 M72 80 q-3 -5 0 -9" stroke="#fff" stroke-width="1.8" fill="none" opacity=".85"/>`,
@@ -1078,7 +1100,7 @@ function miniFrame(t){const c=t.color;
 const tripList=()=>Object.values(PR).filter(p=>p.info||realShots(p)).sort((a,b)=>(b.at||0)-(a.at||0));
 const tripThumb=p=>(p.shots.flatMap(s=>s.cells).find(c=>c.has&&c.thumb&&c.kind!=="demo")||p.shots.flatMap(s=>s.cells).find(c=>c.has&&c.thumb)||{}).thumb;
 const tripDone=p=>p.shots.filter(s=>s.cells.every(c=>c.has)).length;
-function offPage(v){view=v;P=null;$("#dock").hidden=true;document.body.classList.remove("hz");document.body.classList.toggle("atgate",v==="home");setTimeout(rememberSpot,0)}
+function offPage(v){Tray.close();view=v;P=null;$("#dock").hidden=true;document.body.classList.remove("hz");document.body.classList.toggle("atgate",v==="home");setTimeout(rememberSpot,0)}
 const BACK=`<button class="back" data-gate>→ חזרה</button>`;
 function bindGate(){document.querySelectorAll("[data-gate]").forEach(b=>b.onclick=renderHome)}
 /* gate: continue a trip, or a new trip */
@@ -1118,6 +1140,7 @@ function cellBtn(t,si,ci,c,lay){const r=LAYOF(lay)[ci];const st=`left:${r[0]*100
   return `<button class="cell${c.has?" has":""}" style="${st}" data-si="${si}" data-ci="${ci}" aria-label="${esc(lab)}">${c.has?(c.thumb?`<img src="${c.thumb}" alt="">`:"")+(c.kind==="demo"?'<span class="demo">דוגמה</span>':""):`<span class="plus">+</span>${lay==="split4"?"":`<span>${esc(lab)}</span>`}`}</button>`}
 function renderProj(){view="proj";document.body.classList.remove("atgate");const t=TPL[P.tid];$("#dock").hidden=false;document.body.classList.toggle("hz",HZ());
   const n=P.shots.length,done=P.shots.filter(s=>s.cells.every(c=>c.has)).length,S=segs(P);for(const s of P.shots){const m=s.cells[0].map;if(s.cells[0].has&&m&&m.st==="bday")s.cells[0].thumb=mapThumb(m)}
+  const oc=$("#pjPrev"),oldCv=oc&&oc.dataset.pid===P.pid?oc:null; /* keep the drawn preview, so it does not blink on every choice */
   $("#view").innerHTML=`<button class="back" id="backHome">→ חזרה</button>
     <div class="phead"><h1>${esc(t.name)}</h1><div class="sub">${esc(t.tag)} · ${n} שוטים · סרטון של ${mmss(projDur(P))}${t.temp?" · תבנית זמנית":""}</div><div class="seg raproj" style="margin-top:10px"><button data-ra="v" class="${HZ()?"":"on"}">▯ לאורך · אינסטגרם</button><button data-ra="h" class="${HZ()?"on":""}">▭ לרוחב · יוטיוב</button></div><div class="tinfo">${P.info?`<span><b>${esc(tripName(P))}</b>${P.info.date?" · "+fmtDate(P.info.date):""}</span><button class="linkbtn" id="tripEdit">✎ שינוי</button>`:`<button class="linkbtn" id="tripEdit">שמירת הסרטון: שם, תאריך ומקום</button>`}</div><div class="prog"><i style="width:${n?done/n*100:0}%"></i></div>
     <div class="design"><div class="dhead">הכתוביות בסרטון</div><div class="dgrid"><div class="dprev${HZ()?" hz":""}"><canvas id="pjPrev" width="360" height="640"></canvas><span>ככה זה ייראה</span></div><div class="dctl">
@@ -1126,6 +1149,7 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
       <label class="cap"><span>מיקום</span><select id="pjPos">${Object.entries(TPOS).map(([k,n])=>`<option value="${k}"${k===(P.tpos||"mid")?" selected":""}>${n}</option>`).join("")}</select></label></div></div><button class="btn allcap" id="pjAll">${P.tstyle==="none"?"החזרת הכתוביות":"הסרת כל הכתוביות"}</button></div>
     <div class="small" style="margin-top:6px">צולמו ${done} מתוך ${n}. אפשר לצלם בכל סדר. לוחצים על המסגרת כדי לצלם, ועל 💡 טיפ כדי לראות מה כדאי לצלם.</div></div>
     ${localStorage.getItem("daylab.privacyOk")?"":`<div class="note warm"><button class="x" id="privOk">הבנתי</button><b>לפני שמצלמים אנשים:</b> רק מי שיודע שמצלמים ומסכים. ילדים של אחרים: רק באישור ההורים.</div>`}
+    ${t.tips?`<details class="note tipsn"><summary>💡 מה להוסיף לסטורי, אחרי שמעלים לאינסטגרם</summary><ul>${t.tips.map(x=>`<li>${x}</li>`).join("")}</ul></details>`:""}
     ${P.shots.map((ps,i)=>{const sh=SD(i);return `<article class="shot${sh.extra?" extra":""}"><div class="shead"><div><span class="num">${String(i+1).padStart(2,"0")}${sh.extra?" · נוסף":""}</span><h3>${esc(sh.name)}</h3></div><button class="tipb" data-tip aria-label="טיפ: מה לצלם">💡 טיפ</button></div><div class="tipbox"><div class="lay" style="margin:0 0 6px">${sh.tl?"טיימלאפס":sh.selfie?"סלפי עם קול":sh.talk?"מדברים, עם קול":LAYNAME[sh.lay]} · ${VOICE(sh)?(ps.cells[0].has?shotD(sh,ps).toFixed(1)+" שנ׳ בסרטון":"עד 15 שנ׳ בסרטון"):shotD(sh,ps).toFixed(1)+" שנ׳ בסרטון"}</div>
       ${sh.lay==="full"?`<p class="what">${esc(sh.what)}</p>`:`<ul class="parts">${sh.cells.map((c,ci)=>`<li><b>${PN(sh.lay,ci)}, ${esc(c[0])}:</b> ${esc(c[1])}</li>`).join("")}</ul><p class="what">חלק שלא צולם לא משאיר חור: המסך מסתדר לפי מה שיש.</p>`}
       ${sh.people?`<p class="priv">אנשים בשוט: רק מי שיודע ומסכים.</p>`:""}</div>
@@ -1166,7 +1190,7 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
   $("#pjFont").onchange=async e=>{P.font=e.target.value;saveAll();await fontsReady;keepY()};
   $("#pjStyle").onchange=e=>{P.tstyle=e.target.value;saveAll();keepY()};
   $("#pjPos").onchange=e=>{P.tpos=e.target.value;saveAll();pjPreview()};
-  pjPreview();
+  if(oldCv)$("#pjPrev").replaceWith(oldCv);$("#pjPrev").dataset.pid=P.pid;Tray.slim();pjPreview();
   document.querySelectorAll("[data-len]").forEach(b=>b.onclick=e=>{e.preventDefault();const i=+b.dataset.len,ps=P.shots[i],sh=SD(i),c=soloOf(ps)||ps.cells[0],mx=lenMax(sh,ps),cur=shotD(sh,ps);
     let nv=Math.round((cur+ +b.dataset.d)*2)/2;if(nv>mx+.01){nv=Math.floor(mx*2)/2;toast(`הצילום של השוט הזה ארוך ${mx.toFixed(1)} שנ׳. לשוט ארוך יותר מצלמים שוב, עד 15 שנ׳.`,4000)}nv=Math.max(1,nv);if(Math.abs(nv-cur)<.01&&nv>=mx)return keepY();
     if(trimLen(soloOf(ps)))c.tout=+(c.tin+nv).toFixed(2);else ps.len=nv;saveAll();keepY()});
@@ -1183,6 +1207,22 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
   const dOff=$("#demoOff");if(dOff)dOff.onclick=()=>{P.shots.forEach(s=>s.cells.forEach(c=>{if(c.kind==="demo"||(c.map&&c.map.demo))Object.assign(c,{has:false,kind:null,thumb:null,map:null})}));saveAll();renderProj()};
   $("#resetProj").onclick=()=>ask("להתחיל את התבנית מחדש?","כל השוטים והכתוביות של התבנית הזו יימחקו מהטלפון.","מחיקה והתחלה מחדש",async()=>{for(const s of P.shots)for(const c of s.cells)await delClip(c.id);const np=newProj(P.tid);np.pid=P.pid;if(P.info)np.info=P.info;PR[P.pid]=np;P=np;saveAll();renderProj()})}
 /* asked when leaving a trip that has real shots and no details yet (and from "שמירת הסרטון") */
+/* every list on the film page opens as a small tray, so the preview stays in sight while choosing */
+const Tray={sel:null,
+  key:s=>s.id?"#"+s.id:"select"+[...s.attributes].filter(a=>a.name.startsWith("data-")).map(a=>`[${a.name}="${a.value}"]`).join(""),
+  slim(){document.querySelectorAll("#view select").forEach(s=>{if(s.classList.contains("slim"))return;s.classList.add("slim");const b=document.createElement("button");b.type="button";b.className="pkb";b.setAttribute("aria-haspopup","listbox");b.innerHTML="<b></b><i>▾</i>";s.before(b);b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=this.key(s);if(this.sel===k)this.close();else this.open(k)}});this.sync()},
+  sync(){document.querySelectorAll("#view select.slim").forEach(s=>{const b=s.previousElementSibling,o=s.selectedOptions[0];b.firstChild.textContent=o?o.textContent:"";b.classList.toggle("on",this.sel===this.key(s))});
+    const s=this.sel&&$(this.sel);if(this.sel&&!s)return this.close();if(s)document.querySelectorAll("#trayL button").forEach(b=>b.classList.toggle("on",b.dataset.v===s.value))},
+  open(k){const s=$(k);if(!s)return;this.sel=k;$("#trayT").textContent=s.closest("label").querySelector("span").textContent;
+    $("#trayL").innerHTML=[...s.options].map(o=>`<button data-v="${esc(o.value)}"${k==="#pjFont"?` style="font:${esc(FONTS[o.value].css(17*FONTS[o.value].k))}"`:""}>${esc(o.textContent)}</button>`).join("");
+    $("#tray").hidden=false;document.body.classList.add("trayon");this.sync();const on=$("#trayL .on");if(on)on.scrollIntoView({block:"nearest"});
+    const d=s.closest(".design"),el=d||s.closest("label"),top=$("header.top").offsetHeight+8,r=el.getBoundingClientRect(),lim=innerHeight-$("#tray").offsetHeight-12;
+    if(d||r.bottom>lim||r.top<top)scrollTo({top:scrollY+(d?r.top-top:r.bottom-lim),behavior:"smooth"})},
+  close(){if(!this.sel)return;this.sel=null;$("#tray").hidden=true;document.body.classList.remove("trayon");this.sync()}};
+$("#trayL").onclick=e=>{const b=e.target.closest("button"),s=Tray.sel&&$(Tray.sel);if(!b||!s)return;s.value=b.dataset.v;s.dispatchEvent(new Event("change"));Tray.sync()};
+$("#trayX").onclick=()=>Tray.close();
+/* pointerup and not click: iPhone sends no click on plain text, and scrolling sends no pointerup */
+document.addEventListener("pointerup",e=>{if(Tray.sel&&!e.target.closest("#tray,.pkb"))Tray.close()});
 let tripAsked=new Set();
 function leaveProj(then){if(P&&!P.info&&realShots(P)&&!tripAsked.has(P.pid)){tripSheet(true,then);return}then()}
 function tripSheet(leaving,then,tp){const p=tp||P,i=p.info||{},today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -1274,7 +1314,7 @@ $("#brandBtn").onclick=()=>{Player.stop();if(view==="proj")leaveProj(renderHome)
 
 /* ============ CAMERA ============ */
 const Cam={si:0,ci:0,stream:null,facing:"environment",rec:null,take:null,audio:true,
-  async open(si,ci,noCam){Player.stop();this.si=si;this.ci=ci;this.take=null;this.gallery=!!noCam;const sh=SD(si);this.max=VOICE(sh)?SELFIE_MAX:SHOT_MAX;if(sh.selfie)this.facing="user";else if(this.wasSelfie)this.facing="environment";this.wasSelfie=!!sh.selfie;
+  async open(si,ci,noCam){Player.stop();this.si=si;this.ci=ci;this.take=null;this.gallery=!!noCam;const sh=SD(si);this.max=VOICE(sh)?SELFIE_MAX:SHOT_MAX;const front=!!(sh.selfie||(sh.cells&&sh.cells[ci]&&sh.cells[ci][3]==="front"));if(front)this.facing="user";else if(this.wasSelfie)this.facing="environment";this.wasSelfie=front;
     $("#camEyebrow").textContent=`${HZ()?"לרוחב · ":""}שוט ${si+1} מתוך ${P.shots.length} · ${sh.tl?"טיימלאפס":sh.selfie?"סלפי":sh.talk?"מדברים":LAYNAME[sh.lay]}`;
     $("#camLen").innerHTML=sh.tl?`<span>טיימלאפס</span><span class="tlseg">${[15,30,60].map(n=>`<button data-tl="${n}"${n===TL_SEC?' class="on"':""}>${n}</button>`).join("")}</span><span>שניות</span>`:sh.selfie?"עד 15 שנ׳ · מצלמה קדמית<br>לחיצה שנייה עוצרת":sh.talk?"עד 15 שנ׳ · עם קול<br>לחיצה שנייה עוצרת":"עד 15 שנ׳<br>לחיצה שנייה עוצרת";
     $("#camTitle").textContent=sh.lay==="full"?sh.name:`${sh.name}: ${sh.cells[ci][0]}`;
@@ -1501,7 +1541,7 @@ function renderMenu(){const it=(go,ic,b,s)=>`<button class="mi" data-go="${go}">
     +it("news",MI.news,"מה חדש","")+it("about",MI.about,"אודות ופרטיות","")+`<div class="mfoot">גרסה ${VERSION} · ${APP_DATE} · אב-טיפוס<br>© כל הזכויות שמורות · <span style="direction:ltr;display:inline-block">G.Z aLAB</span></div>`}
 function menu(on){if(on)renderMenu();$("#drawer").classList.toggle("on",on);$("#scrim").hidden=!on}
 $("#menuBtn").onclick=()=>menu(true);$("#scrim").onclick=()=>menu(false);
-addEventListener("keydown",e=>{if(e.key==="Escape"){menu(false);$("#sheet").hidden=true}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){menu(false);Tray.close();$("#sheet").hidden=true}});
 const SHARE_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5aa2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px" aria-label="כפתור השיתוף"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
 function installSheet(){const here=isInstalled(),other=[`פותחים את הקישור במכשיר השני:<br><b dir="ltr">${esc(APP_URL.replace(/^https?:\/\//,""))}</b>`,"<b>אייפון ואייפד:</b> ב-Safari, כפתור השיתוף "+SHARE_ICON+", ואז \"הוסף למסך הבית\".","<b>אנדרואיד:</b> ב-Chrome, שלוש הנקודות ⋮, ואז \"התקנת האפליקציה\"."];
   const steps=here?other:IS_IOS&&!IOS_SAFARI?["פותחים את הקישור ב-<b>Safari</b> (המצפן הכחול).","לוחצים על כפתור השיתוף "+SHARE_ICON+".","בוחרים <b>\"הוסף למסך הבית\"</b>, ואז <b>\"הוסף\"</b>."]
@@ -1515,7 +1555,7 @@ $("#drawer").addEventListener("click",async e=>{const b=e.target.closest("[data-
   if(go==="share"){try{if(navigator.share){await navigator.share({title:"Day Lab",text:"מצלמים את היום לפי רשימת שוטים, ויוצאים עם סרטון לאינסטגרם.",url:APP_URL});return}}catch(err){if(err&&err.name==="AbortError")return}
     try{await navigator.clipboard.writeText(APP_URL);toast("הקישור הועתק")}catch(err){toast(APP_URL,5000)}return}
   if(go==="install"){if(installEvt&&!isInstalled()){const p=installEvt;installEvt=null;p.prompt();return}installSheet();return}
-  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.4 · ${APP_DATE}</b><ul><li>בקיצור השוט, אותו כפתור: ניגון, עצירה במקום, המשך משם, וחזרה להתחלה.</li><li>ידיות דקות ושקופות, עם קו וזמן מדויקים. סימן אדום מראה איפה עצרתם, והקו נצמד אליו.</li></ul></div><div class="ver"><b>גרסה 0.3</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
+  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.5 · ${APP_DATE}</b><ul><li>בחירת גופן, מראה ומיקום נפתחת קטנה למטה, ורואים את השינוי על המסך תוך כדי.</li><li>נושא חדש: סטורי. סלפי, מה שמולכם, ושניהם ביחד, עם טיפים מה להוסיף.</li><li>הפלח לכל הרוחב ישר, ו"הבוקר שלי" במקום "עוד בוקר".</li></ul></div><div class="ver"><b>גרסה 0.4</b><ul><li>בקיצור השוט, אותו כפתור: ניגון, עצירה במקום, המשך משם, וחזרה להתחלה.</li><li>ידיות דקות ושקופות, עם קו וזמן מדויקים. סימן אדום מראה איפה עצרתם, והקו נצמד אליו.</li></ul></div><div class="ver"><b>גרסה 0.3</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
   if(go==="about"){info("אודות ופרטיות",`<p><b>DAY LAB</b> היא מצלמה ליום רגיל: בוחרים נושא, מצלמים לפי הרשימה, ויוצאים עם סרטון אנכי גמור לאינסטגרם.</p>
     <p><b>פרטיות:</b> הצילומים נשמרים רק בטלפון. שום דבר לא נשלח לשרת. מצלמים רק מי שיודע ומסכים, וילדים של אחרים רק באישור ההורים.</p><p><b>הצילום נשאר כמו שצולם:</b> בלי פילטר, בלי רעידות, בלי זום ובלי הילוך איטי. פילטר צבע נכנס רק אם בוחרים אותו במסך הצפייה.</p>
     <p><b>מוזיקה:</b> "אוויר פתוח" ו"בוקר שקט" נכתבו בתוך האפליקציה. מפת העולם בטיסה: Natural Earth (נחלת הכלל). השירים עם ♪ הם של Kevin MacLeod (<span dir="ltr">incompetech.com</span>), ברישיון <span dir="ltr">Creative Commons: By Attribution 4.0</span>, והקרדיט שלהם נכנס לבד לסוף הסרטון. שיר מהטלפון: באחריותכם, ובאינסטגרם שיר מוכר יכול להיחסם.</p>
