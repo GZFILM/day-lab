@@ -20,6 +20,7 @@
 :root{--bg:#0f1210;--panel:#171b18;--panel2:#1e2420;--line:#2b322d;--text:#f3f0e8;--dim:#aab1a8;--faint:#727a71;--sun:#e9b768;--sage:#93b99a;--red:#e5574b;
   --serif:"Secular One","Heebo",system-ui,sans-serif;--sans:"Heebo",system-ui,-apple-system,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overscroll-behavior-y:none}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.45}
 body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -357,6 +358,8 @@ body.atgate .brand{visibility:hidden}
   <div class="tagline">מצלמים את היום, <em>יוצאים עם סרטון</em></div>
   <div class="copy">© כל הזכויות שמורות · <span>G.Z aLAB</span></div>
 </div>
+<script>/* coming back to work in progress, or within half an hour: no opening screen */
+try{const s=JSON.parse(localStorage.getItem("daylab.spot")||"null");if(s&&(s.v!=="home"||Date.now()-s.at<18e5)){const x=document.getElementById("splash");x.hidden=true;x.classList.add("out")}}catch(e){}</script>
 <header class="top">
   <button class="brand" id="brandBtn" aria-label="מסך הבית"><i></i><span class="bw"><span>DAY<b>LAB</b></span><small>MAKE MY DAY REEL</small></span></button>
   <button class="tbtn" id="menuBtn" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
@@ -428,7 +431,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-x,3);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const VERSION="0.8",APP_DATE="14/12/2026";
+const VERSION="0.8.1",APP_DATE="14/12/2026";
 const APP_URL=location.origin+location.pathname;
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
@@ -1252,10 +1255,14 @@ document.addEventListener("pointerup",e=>{if(Tray.sel&&!e.target.closest("#tray,
 /* ---- the strip of shots. CS = the shot in the middle (the last one is the end card) ---- */
 let CS=0;
 const midX=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2};
-function goShot(i,smooth){const box=$("#shots");if(!box)return;i=clamp(i,0,box.children.length-1);box.scrollTo({left:box.scrollLeft+midX(box.children[i])-midX(box),behavior:smooth?"smooth":"instant"});if(!smooth){CS=i;numMark()}}
+function goShot(i,smooth){const box=$("#shots");if(!box)return;i=clamp(i,0,box.children.length-1);box.scrollTo({left:box.scrollLeft+midX(box.children[i])-midX(box),behavior:smooth?"smooth":"instant"});if(!smooth){CS=i;numMark();fitStrip()}}
+/* the strip is as tall as the shot on screen, not as the tallest one, so nothing is left empty under it */
+function fitStrip(slow){const box=$("#shots"),c=box&&box.children[CS];if(!c||!c.offsetHeight)return;box.style.transition=slow?"height .2s":"none";box.style.height=c.offsetHeight+4+"px"}
 function numMark(){const el=$("#shotNums");if(!el)return;[...el.children].forEach((b,i)=>b.classList.toggle("on",i===CS));const on=el.children[CS];if(on)el.scrollLeft+=midX(on)-midX(el)}
-function shotsBind(){const box=$("#shots");let raf=0;goShot(CS);
-  box.onscroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!box.isConnected||!box.clientWidth)return;const m=midX(box);let k=0,d=1e9;[...box.children].forEach((c,i)=>{const x=Math.abs(midX(c)-m);if(x<d){d=x;k=i}});if(k!==CS){CS=k;numMark()}clearTimeout(spotT);spotT=setTimeout(rememberSpot,400)})};
+function shotsBind(){const box=$("#shots"),END="onscrollend" in window;let raf=0,fitT;goShot(CS);
+  if(END)box.onscrollend=()=>fitStrip(true);
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(box.isConnected){if(box.children[CS].offsetHeight+4!==parseInt(box.style.height))fitStrip()}else ro.disconnect()});[...box.children].forEach(c=>ro.observe(c))}
+  box.onscroll=()=>{if(!END){clearTimeout(fitT);fitT=setTimeout(()=>fitStrip(true),120)}if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!box.isConnected||!box.clientWidth)return;const m=midX(box);let k=0,d=1e9;[...box.children].forEach((c,i)=>{const x=Math.abs(midX(c)-m);if(x<d){d=x;k=i}});if(k!==CS){CS=k;numMark()}clearTimeout(spotT);spotT=setTimeout(rememberSpot,400)})};
   $("#shotNums").onclick=e=>{const b=e.target.closest("[data-go]");if(b)goShot(+b.dataset.go,true)}}
 /* open the page on one shot */
 function showShot(i){goShot(i);const n=$("#shotNums");if(n)scrollTo(0,scrollY+n.getBoundingClientRect().top-$("header.top").offsetHeight-8)}
@@ -1476,7 +1483,7 @@ function openPlay(force){const S=segs(P);if(!S.length){toast("עוד אין שו
   sizeScreen();
   $("#play").hidden=false;document.body.style.overflow="hidden";$("#playEyebrow").textContent=tripName(P);$("#playDur").textContent=mmss(totalOf(S));syncOpts();fitScreen();
   $("#bigPlay").hidden=false;$("#pbarI").style.width="0";PT=0;shotNav();fitScreen();
-  (async()=>{await fontsReady;await Player.prep(S);drawFrame(scr.getContext("2d"),scr.width,scr.height,S,Math.min(1.6,totalOf(S)/2))})()}
+  (async()=>{await fontsReady;await Player.prep(S);if(PT)showAt(PT);else drawFrame(scr.getContext("2d"),scr.width,scr.height,S,Math.min(1.6,totalOf(S)/2))})()}
 $("#logoFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;await putClip("logo",f);await loadLogo();if(!Player.logo){toast("הקובץ הזה לא נפתח כתמונה. נסו PNG או JPG.");return}toast("הלוגו נשמר. הוא יופיע בסוף, ליד האתר.");if(P)renderProj()};
 $("#fontSeg").innerHTML=Object.entries(FONTS).map(([k,f])=>`<button data-v="${k}" style="font:${f.css(15*f.k,false)}">${f.n}</button>`).join("");
 $("#styleSeg").innerHTML=Object.entries(TSTYLES).map(([k,n])=>`<button data-v="${k}">${n}</button>`).join("");
@@ -1612,7 +1619,7 @@ $("#drawer").addEventListener("click",async e=>{const b=e.target.closest("[data-
   if(go==="share"){try{if(navigator.share){await navigator.share({title:"Day Lab",text:"מצלמים את היום לפי רשימת שוטים, ויוצאים עם סרטון לאינסטגרם.",url:APP_URL});return}}catch(err){if(err&&err.name==="AbortError")return}
     try{await navigator.clipboard.writeText(APP_URL);toast("הקישור הועתק")}catch(err){toast(APP_URL,5000)}return}
   if(go==="install"){if(installEvt&&!isInstalled()){const p=installEvt;installEvt=null;p.prompt();return}installSheet();return}
-  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.8 · ${APP_DATE}</b><ul><li>עוברים בין השוטים בהחלקה לצד, מימין לשמאל. לחיצה על מספר קופצת לשוט.</li><li>גם בצפייה, שוט 1 מימין והסוף משמאל.</li><li>בצפייה, לחיצה כפולה על מספר של שוט מחזירה לעריכה שלו. סימן הקריאה מזכיר את זה.</li></ul></div><div class="ver"><b>גרסה 0.7</b><ul><li>במסך מפוצל, אחרי עצירה החלק נשמר לבד והמצלמה עוברת מיד לחלק הבא.</li><li>כפתור חזרה של הטלפון סוגר את המצלמה ולא את האפליקציה.</li><li>אם המצלמה נתקעת, היא נפתחת מחדש.</li></ul></div><div class="ver"><b>גרסה 0.6</b><ul><li>נושא חדש: אין כמו הים.</li><li>סדר חדש לנושאים: הבוקר שלי ראשון.</li><li>"יום שלי בבית" נקרא עכשיו "יום כיף בבית".</li></ul></div><div class="ver"><b>גרסה 0.5</b><ul><li>בחירת גופן, מראה ומיקום נפתחת קטנה למטה, ורואים את השינוי על המסך תוך כדי.</li><li>נושא חדש: סטורי. סלפי, מה שמולכם, ושניהם ביחד, עם טיפים מה להוסיף.</li><li>הפלח לכל הרוחב ישר, ו"הבוקר שלי" במקום "עוד בוקר".</li></ul></div><div class="ver"><b>גרסה 0.4</b><ul><li>בקיצור השוט, אותו כפתור: ניגון, עצירה במקום, המשך משם, וחזרה להתחלה.</li><li>ידיות דקות ושקופות, עם קו וזמן מדויקים. סימן אדום מראה איפה עצרתם, והקו נצמד אליו.</li></ul></div><div class="ver"><b>גרסה 0.3</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
+  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.8.1 · ${APP_DATE}</b><ul><li>כפתור "הוספת שוט" צמוד לשוט שרואים, בלי רווח ריק.</li><li>האפליקציה נסגרה בטעות או נטענה מחדש? היא נפתחת באותו מקום, בלי מסך הפתיחה.</li></ul></div><div class="ver"><b>גרסה 0.8</b><ul><li>עוברים בין השוטים בהחלקה לצד, מימין לשמאל. לחיצה על מספר קופצת לשוט.</li><li>גם בצפייה, שוט 1 מימין והסוף משמאל.</li><li>בצפייה, לחיצה כפולה על מספר של שוט מחזירה לעריכה שלו. סימן הקריאה מזכיר את זה.</li></ul></div><div class="ver"><b>גרסה 0.7</b><ul><li>במסך מפוצל, אחרי עצירה החלק נשמר לבד והמצלמה עוברת מיד לחלק הבא.</li><li>כפתור חזרה של הטלפון סוגר את המצלמה ולא את האפליקציה.</li><li>אם המצלמה נתקעת, היא נפתחת מחדש.</li></ul></div><div class="ver"><b>גרסה 0.6</b><ul><li>נושא חדש: אין כמו הים.</li><li>סדר חדש לנושאים: הבוקר שלי ראשון.</li><li>"יום שלי בבית" נקרא עכשיו "יום כיף בבית".</li></ul></div><div class="ver"><b>גרסה 0.5</b><ul><li>בחירת גופן, מראה ומיקום נפתחת קטנה למטה, ורואים את השינוי על המסך תוך כדי.</li><li>נושא חדש: סטורי. סלפי, מה שמולכם, ושניהם ביחד, עם טיפים מה להוסיף.</li><li>הפלח לכל הרוחב ישר, ו"הבוקר שלי" במקום "עוד בוקר".</li></ul></div><div class="ver"><b>גרסה 0.4</b><ul><li>בקיצור השוט, אותו כפתור: ניגון, עצירה במקום, המשך משם, וחזרה להתחלה.</li><li>ידיות דקות ושקופות, עם קו וזמן מדויקים. סימן אדום מראה איפה עצרתם, והקו נצמד אליו.</li></ul></div><div class="ver"><b>גרסה 0.3</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
   if(go==="about"){info("אודות ופרטיות",`<p><b>DAY LAB</b> היא מצלמה ליום רגיל: בוחרים נושא, מצלמים לפי הרשימה, ויוצאים עם סרטון אנכי גמור לאינסטגרם.</p>
     <p><b>פרטיות:</b> הצילומים נשמרים רק בטלפון. שום דבר לא נשלח לשרת. מצלמים רק מי שיודע ומסכים, וילדים של אחרים רק באישור ההורים.</p><p><b>הצילום נשאר כמו שצולם:</b> בלי פילטר, בלי רעידות, בלי זום ובלי הילוך איטי. פילטר צבע נכנס רק אם בוחרים אותו במסך הצפייה.</p>
     <p><b>מוזיקה:</b> "אוויר פתוח" ו"בוקר שקט" נכתבו בתוך האפליקציה. מפת העולם בטיסה: Natural Earth (נחלת הכלל). השירים עם ♪ הם של Kevin MacLeod (<span dir="ltr">incompetech.com</span>), ברישיון <span dir="ltr">Creative Commons: By Attribution 4.0</span>, והקרדיט שלהם נכנס לבד לסוף הסרטון. שיר מהטלפון: באחריותכם, ובאינסטגרם שיר מוכר יכול להיחסם.</p>
@@ -1633,18 +1640,20 @@ if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname))addEventL
 
 /* ---- resume where we stopped: the screen, the scroll, the shot ---- */
 const SPOT="daylab.spot";
-function rememberSpot(){try{const play=!$("#play").hidden,cam=!$("#cam").hidden;
-  localStorage.setItem(SPOT,JSON.stringify({v:P?(play?"play":"proj"):"home",pid:P?P.pid:null,tid:P?P.tid:null,y:Math.round(scrollY),cs:CS,si:cam?Cam.si:null,at:Date.now()}))}catch(e){}}
+let booted=false; /* until the place is restored, nothing may overwrite it */
+function rememberSpot(){if(!booted)return;try{const play=!$("#play").hidden,cam=!$("#cam").hidden;
+  localStorage.setItem(SPOT,JSON.stringify({v:P?(play?"play":"proj"):view,pt:play?PT:0,pid:P?P.pid:null,tid:P?P.tid:null,y:Math.round(scrollY),cs:CS,si:cam?Cam.si:null,at:Date.now()}))}catch(e){}}
 let spotT=0;addEventListener("scroll",()=>{clearTimeout(spotT);spotT=setTimeout(rememberSpot,400)},{passive:true});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)rememberSpot()});addEventListener("pagehide",rememberSpot);
-function restoreSpot(){let sp=null;try{sp=JSON.parse(localStorage.getItem(SPOT)||"null")}catch(e){}
+function restoreSpot(){booted=true;let sp=null;try{sp=JSON.parse(localStorage.getItem(SPOT)||"null")}catch(e){}
   const pid=sp&&(sp.pid||sp.tid);
+  if(sp&&(sp.v==="tpls"||sp.v==="trips")){const y=sp.y||0;sp.v==="tpls"?renderTpls():renderTrips();requestAnimationFrame(()=>scrollTo(0,y));return}
   if(!sp||sp.v==="home"||!PR[pid]){renderHome();return}
   openProj(pid);
   requestAnimationFrame(()=>{const arts=document.querySelectorAll("article.shot");
     if(sp.si!=null&&arts[sp.si]){showShot(sp.si);toast("חזרתם לשוט "+(sp.si+1)+". לוחצים על המסגרת כדי להמשיך לצלם.",4000)}
     else{goShot(sp.cs||0);scrollTo(0,sp.y||0)}
-    if(sp.v==="play")openPlay()})}
+    if(sp.v==="play"){openPlay(true);PT=sp.pt||0}})}
 
 /* ============ START ============ */
 function hideSplash(){const s=$("#splash");if(s.classList.contains("out"))return;s.classList.add("out");setTimeout(()=>s.hidden=true,550)}
