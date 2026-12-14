@@ -95,6 +95,16 @@ h1,h2,h3{margin:0;font-weight:700}
 .logorow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}.logorow>div{flex:1;min-width:140px}.logorow img{height:44px;max-width:110px;object-fit:contain;background:#0a0c0b;border-radius:8px;padding:4px}.logorow .btn{padding:9px 12px;font-size:14px}
 .priv{margin:8px 0 0;font-size:12.5px;color:#d9c28f}
 .endc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+/* the shots side by side, first one on the right: swipe to move on */
+.shots{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;overflow-y:hidden;margin:8px -16px 0;padding:2px 26px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.shots::-webkit-scrollbar{display:none}
+.shots>*{flex:0 0 100%;min-width:0;margin-top:0;scroll-snap-align:center;scroll-snap-stop:always}
+.shots .frame{height:min(64vh,64dvh,calc((100vw - 78px)*16/9))}.hz .shots .frame{height:auto}
+.snum{display:flex;gap:6px;overflow-x:auto;margin:14px -16px 0;padding:0 16px;justify-content:safe center;scrollbar-width:none;touch-action:manipulation}
+.snum::-webkit-scrollbar{display:none}
+.snum button{flex:0 0 auto;min-width:40px;height:36px;padding:0 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:15px;font-weight:700;color:var(--dim)}
+.snum button.has{color:var(--text);border-color:var(--sage)}
+.snum button.on{background:var(--sun);color:#1b160c;border-color:var(--sun)}
 .endc h3{font-family:var(--serif);font-size:20px}
 .endc .cap{margin-top:8px}
 .lenrow{justify-content:flex-start}
@@ -173,11 +183,13 @@ body>#camVideo{position:fixed;top:0;right:0;width:1px;height:1px;opacity:0;point
 .pwrap canvas{width:100%;height:100%;display:block}
 .bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .bigplay span{width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;padding-right:4px}
-.pbar{height:4px;width:min(100%,calc(min(58vh,calc((100vw - 32px)*16/9))*9/16));margin:8px auto 0;background:#222;border-radius:4px;overflow:hidden;direction:ltr}
+.pbar{height:4px;width:min(100%,calc(min(58vh,calc((100vw - 32px)*16/9))*9/16));margin:8px auto 0;background:#222;border-radius:4px;overflow:hidden;direction:rtl}
 .pbar i{display:block;height:100%;width:0;background:var(--sun)}
 #play .pbar{height:8px;touch-action:none;cursor:pointer;position:relative}
 #play .pbar::before{content:"";position:absolute;inset:-12px 0}
-.shotnav{direction:ltr;display:flex;gap:6px;overflow-x:auto;padding:8px 12px 2px;justify-content:safe center;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.navrow{display:flex;align-items:center;max-width:100%;padding:8px 12px 2px;gap:8px}
+.navtip{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sun);color:var(--sun);font-size:17px;font-weight:800;line-height:1}
+.shotnav{direction:rtl;flex:1;min-width:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;gap:6px;overflow-x:auto;justify-content:safe center;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .shotnav::-webkit-scrollbar{display:none}
 .shotnav button{flex:0 0 auto;min-width:40px;height:34px;padding:0 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--text)}
 .shotnav button.on{background:var(--sun);color:#1b160c;border-color:var(--sun)}
@@ -375,7 +387,7 @@ body.atgate .brand{visibility:hidden}
   <div class="ovtop"><button class="ic" id="playClose" aria-label="סגירה">✕</button><div class="ttl"><small id="playEyebrow"></small><b>צפייה וייצוא</b></div><span class="ic" id="playDur" style="font-size:13px;background:none"></span></div>
   <div class="pstage" id="pstage"><div class="pwrap" id="pwrap"><canvas id="screen" width="720" height="1280"></canvas><button class="bigplay" id="bigPlay"><span>▶</span></button></div></div>
   <div class="pbar" id="pbar"><i id="pbarI"></i></div>
-  <div class="shotnav" id="shotNav"></div>
+  <div class="navrow"><button class="navtip" id="navTip" aria-label="טיפ: איך חוזרים לעריכה של שוט">!</button><div class="shotnav" id="shotNav"></div></div>
   <div class="opts">
     <div class="row"><span>צורה</span><div class="seg" id="raSeg"><button data-v="v">לאורך · אינסטגרם</button><button data-v="h">לרוחב · יוטיוב</button></div></div>
     <div class="row"><span>איכות</span><div class="seg" id="qSeg"><button data-v="sd">רגילה</button><button data-v="hd">גבוהה</button></div></div>
@@ -416,7 +428,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-x,3);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const VERSION="0.7",APP_DATE="13/12/2026";
+const VERSION="0.8",APP_DATE="14/12/2026";
 const APP_URL=location.origin+location.pathname;
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
@@ -1068,7 +1080,7 @@ const Player={vids:new Map(),imgs:new Map(),run:null,
   async play({record=null,cv,onTime,from=0}={}){
     this.stop();await fontsReady;const S=segs(P),T=totalOf(S);if(!S.length)return{done:false};
     await this.prep(S);const ac=audioCtx();try{await ac.resume()}catch(e){}
-    const buf=await renderAudio(S,T);const W=cv.width,H=cv.height,ctx=cv.getContext("2d");
+    const buf=await renderAudio(S,T);if(!record&&$("#play").hidden)return{done:false};/* closed meanwhile */const W=cv.width,H=cv.height,ctx=cv.getContext("2d");
     const master=ac.createGain();master.connect(ac.destination);
     let rec=null,chunks=[],mime="";
     from=record?0:clamp(from,0,Math.max(0,T-.2));drawFrame(ctx,W,H,S,from);
@@ -1160,10 +1172,11 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
       <label class="cap"><span>גופן</span><select id="pjFont">${Object.entries(FONTS).map(([k,f])=>`<option value="${k}"${k===FONT()?" selected":""}>${f.n}</option>`).join("")}</select></label>
       <label class="cap"><span>מראה</span><select id="pjStyle">${Object.entries(TSTYLES).map(([k,n])=>`<option value="${k}"${k===(P.tstyle||"clean")?" selected":""}>${n}</option>`).join("")}</select></label>
       <label class="cap"><span>מיקום</span><select id="pjPos">${Object.entries(TPOS).map(([k,n])=>`<option value="${k}"${k===(P.tpos||"mid")?" selected":""}>${n}</option>`).join("")}</select></label></div></div><button class="btn allcap" id="pjAll">${P.tstyle==="none"?"החזרת הכתוביות":"הסרת כל הכתוביות"}</button></div>
-    <div class="small" style="margin-top:6px">צולמו ${done} מתוך ${n}. אפשר לצלם בכל סדר. לוחצים על המסגרת כדי לצלם, ועל 💡 טיפ כדי לראות מה כדאי לצלם.</div></div>
+    <div class="small" style="margin-top:6px">צולמו ${done} מתוך ${n}. אפשר לצלם בכל סדר. מחליקים לצד כדי לעבור בין השוטים, לוחצים על המסגרת כדי לצלם, ועל 💡 טיפ כדי לראות מה כדאי לצלם.</div></div>
     ${localStorage.getItem("daylab.privacyOk")?"":`<div class="note warm"><button class="x" id="privOk">הבנתי</button><b>לפני שמצלמים אנשים:</b> רק מי שיודע שמצלמים ומסכים. ילדים של אחרים: רק באישור ההורים.</div>`}
     ${t.tips?`<details class="note tipsn"><summary>💡 מה להוסיף לסטורי, אחרי שמעלים לאינסטגרם</summary><ul>${t.tips.map(x=>`<li>${x}</li>`).join("")}</ul></details>`:""}
-    ${P.shots.map((ps,i)=>{const sh=SD(i);return `<article class="shot${sh.extra?" extra":""}"><div class="shead"><div><span class="num">${String(i+1).padStart(2,"0")}${sh.extra?" · נוסף":""}</span><h3>${esc(sh.name)}</h3></div><button class="tipb" data-tip aria-label="טיפ: מה לצלם">💡 טיפ</button></div><div class="tipbox"><div class="lay" style="margin:0 0 6px">${sh.tl?"טיימלאפס":sh.selfie?"סלפי עם קול":sh.talk?"מדברים, עם קול":LAYNAME[sh.lay]} · ${VOICE(sh)?(ps.cells[0].has?shotD(sh,ps).toFixed(1)+" שנ׳ בסרטון":"עד 15 שנ׳ בסרטון"):shotD(sh,ps).toFixed(1)+" שנ׳ בסרטון"}</div>
+    <div class="snum" id="shotNums">${P.shots.map((ps,i)=>`<button data-go="${i}" class="${ps.cells.every(c=>c.has)?"has":""}" aria-label="שוט ${i+1}: ${esc(SD(i).name)}">${i+1}</button>`).join("")}<button data-go="${P.shots.length}">סוף</button></div>
+    <div class="shots" id="shots">${P.shots.map((ps,i)=>{const sh=SD(i);return `<article class="shot${sh.extra?" extra":""}"><div class="shead"><div><span class="num">${String(i+1).padStart(2,"0")}${sh.extra?" · נוסף":""}</span><h3>${esc(sh.name)}</h3></div><button class="tipb" data-tip aria-label="טיפ: מה לצלם">💡 טיפ</button></div><div class="tipbox"><div class="lay" style="margin:0 0 6px">${sh.tl?"טיימלאפס":sh.selfie?"סלפי עם קול":sh.talk?"מדברים, עם קול":LAYNAME[sh.lay]} · ${VOICE(sh)?(ps.cells[0].has?shotD(sh,ps).toFixed(1)+" שנ׳ בסרטון":"עד 15 שנ׳ בסרטון"):shotD(sh,ps).toFixed(1)+" שנ׳ בסרטון"}</div>
       ${sh.lay==="full"?`<p class="what">${esc(sh.what)}</p>`:`<ul class="parts">${sh.cells.map((c,ci)=>`<li><b>${PN(sh.lay,ci)}, ${esc(c[0])}:</b> ${esc(c[1])}</li>`).join("")}</ul><p class="what">חלק שלא צולם לא משאיר חור: המסך מסתדר לפי מה שיש.</p>`}
       ${sh.people?`<p class="priv">אנשים בשוט: רק מי שיודע ומסכים.</p>`:""}</div>
       <div class="side"><div class="frame">${ps.cells.map((c,ci)=>cellBtn(t,i,ci,c,sh.lay)).join("")}</div></div>
@@ -1172,16 +1185,16 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
       <div class="cap lenrow"><span>כמה זמן על המסך</span><button data-len="${i}" data-d="-0.5" aria-label="קצר יותר">−</button><b>${shotD(sh,ps).toFixed(1)} שנ׳${trimLen(soloOf(ps))?" ✂️":""}</b><button data-len="${i}" data-d="0.5" aria-label="ארוך יותר">+</button></div>
       ${sh.map&&!sh.bday&&ps.cells[0].has?mapFields(i,ps.cells[0].map||{}):""}
       <label class="cap"><span>אפקט סאונד</span><select data-sfx="${i}">${SFX_LIST.map(([k,n])=>`<option value="${k}"${(ps.sfx||"")===k?" selected":""}>${n}</option>`).join("")}</select><button class="sfxplay" data-sfxp="${i}" aria-label="השמעה">▶</button></label>
-      <div class="xctl"><button data-mv="${i}" data-dir="-1" ${i===0?"disabled":""}>↑ למעלה</button><button data-mv="${i}" data-dir="1" ${i===P.shots.length-1?"disabled":""}>↓ למטה</button><button class="rm" data-del="${i}">✕ הסרת השוט</button></div></article>`}).join("")}
-    <button class="btn addshot" id="addShot">+ הוספת שוט</button>
-    ${projDur(P)>36?`<div class="note warm">הסרטון המלא יוצא ${Math.round(projDur(P))} שניות. לאינסטגרם עדיף בערך 30: אפשר להסיר שוט, לקצר, או להשאיר אותו ריק (שוט ריק לא נכנס לסרטון).</div>`:""}
+      <div class="xctl"><button data-mv="${i}" data-dir="-1" ${i===0?"disabled":""}>→ מוקדם יותר</button><button data-mv="${i}" data-dir="1" ${i===P.shots.length-1?"disabled":""}>מאוחר יותר ←</button><button class="rm" data-del="${i}">✕ הסרת השוט</button></div></article>`}).join("")}
     <section class="endc${P.noend?" off":""}"><div class="shead"><h3>הסיום</h3><button class="capx" id="endX">${P.noend?"החזרת הסיום":"הסרת הסיום"}</button></div><div class="small">שלוש השורות בסוף הסרטון. שורה ריקה לא מופיעה.</div>
       ${P.end.map((v,i)=>`<label class="cap"><span>${["משפט","חתימה","אתר"][i]}</span><input data-end="${i}" value="${esc(v)}" maxlength="50" ${i===2?'dir="ltr"':""} placeholder="${["בלי משפט","השם שלכם. לא חובה","לא חובה"][i]}"></label>`).join("")}
       <div class="logorow">${Player.logo?`<img src="${Player.logo.src}" alt="הלוגו">`:""}<div><b>הלוגו</b><div class="small">מופיע בסוף, ליד האתר. לכל התבניות.</div></div>
-        <button class="btn" id="logoBtn">${Player.logo?"החלפה":"העלאת לוגו"}</button>${Player.logo?'<button class="btn ghost" id="logoDel">הסרה</button>':""}</div></section>
+        <button class="btn" id="logoBtn">${Player.logo?"החלפה":"העלאת לוגו"}</button>${Player.logo?'<button class="btn ghost" id="logoDel">הסרה</button>':""}</div></section></div>
+    <button class="btn addshot" id="addShot">+ הוספת שוט</button>
+    ${projDur(P)>36?`<div class="note warm">הסרטון המלא יוצא ${Math.round(projDur(P))} שניות. לאינסטגרם עדיף בערך 30: אפשר להסיר שוט, לקצר, או להשאיר אותו ריק (שוט ריק לא נכנס לסרטון).</div>`:""}
     <div class="note"><b>רוצים לראות איך זה ייראה לפני שמצלמים?</b><br>${P.shots.some(s=>s.cells.some(c=>c.kind==="demo"))?`<button class="linkbtn" id="demoOff">מחיקת הדוגמאות</button>`:`<button class="linkbtn" id="demoOn">מילוי השוטים החסרים בציורי דוגמה</button>`}
       · <button class="linkbtn" id="resetProj">התחלה מחדש</button>${P.info?' · <button class="linkbtn" id="tripDel">מחיקת הסרטון</button>':""}</div>`;
-  $("#playBtn").disabled=!S.length;
+  shotsBind();$("#playBtn").disabled=!S.length;
   const keepY=()=>{const y=scrollY;renderProj();scrollTo(0,y)};
   $("#logoBtn").onclick=()=>{const f=$("#logoFile");f.value="";f.click()};
   const ld=$("#logoDel");if(ld)ld.onclick=async()=>{await delClip("logo");Player.logo=null;renderProj()};
@@ -1196,7 +1209,7 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
   document.querySelectorAll("[data-mpl]").forEach(sel=>sel.onchange=async()=>{const c=P.shots[+sel.dataset.mpl].cells[0];c.map[sel.dataset.f]=sel.value;await loadWorld();c.thumb=mapThumb(c.map);saveAll();renderProj()});
   document.querySelectorAll("[data-map]").forEach(inp=>{inp.oninput=()=>{const c=P.shots[+inp.dataset.map].cells[0];c.map[inp.dataset.f]=inp.value;delete c.map.demo;saveAll()};inp.onchange=()=>{const c=P.shots[+inp.dataset.map].cells[0];c.thumb=mapThumb(c.map);saveAll();renderProj()}});
   document.querySelectorAll("[data-g]").forEach(inp=>{const c=P.shots[+inp.dataset.g].cells[0],m=c.map;inp.oninput=()=>{m.g=m.g||[];for(let r=0;r<4;r++)m.g[r]=m.g[r]||["",""];m.g[+inp.dataset.r][+inp.dataset.k]=inp.value;delete m.demo;c.thumb=mapThumb(m);const im=inp.closest(".shot").querySelector(".cell img");if(im)im.src=c.thumb;saveAll()}});
-  document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mv,j=i+(+b.dataset.dir);if(j<0||j>=P.shots.length)return;const a=P.shots;[a[i],a[j]]=[a[j],a[i]];saveAll();renderProj();const el=document.querySelectorAll(".shot")[j];if(el)el.scrollIntoView({block:"center"})});
+  document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mv,j=i+(+b.dataset.dir);if(j<0||j>=P.shots.length)return;const a=P.shots;[a[i],a[j]]=[a[j],a[i]];saveAll();CS=j;keepY()});
   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.del,real=P.shots[i].cells.some(c=>c.has&&c.kind!=="demo"&&c.kind!=="map");
     const go=async()=>{const s=P.shots[i];for(const c of s.cells)if(c.has&&c.kind!=="demo"&&c.kind!=="map")await delClip(c.id);P.shots.splice(i,1);saveAll();keepY();toast(typeof s.def==="number"?"השוט הוסר. להחזיר אותו: + הוספת שוט":"השוט הוסר")};
     if(real)ask("להסיר את השוט?","הצילום שבשוט הזה יימחק מהאפליקציה.","הסרת השוט",go);else go()});
@@ -1213,12 +1226,12 @@ function renderProj(){view="proj";document.body.classList.remove("atgate");const
   document.querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>b.closest(".shot").classList.toggle("open"));
   document.querySelectorAll("[data-cap]").forEach(inp=>inp.oninput=()=>{const ps=P.shots[+inp.dataset.cap],x=inp.parentNode.querySelector(".capx");ps.cap=inp.value;if(ps.nocap){delete ps.nocap;x.textContent="הסרה"}if(P.tstyle!=="none")inp.parentNode.classList.remove("off");x.hidden=!inp.value;const cm=ps.cells[0].map;if(cm&&cm.st==="bday"){syncCards(P);ps.cells[0].thumb=mapThumb(cm);const im=inp.closest(".shot").querySelector(".cell img");if(im)im.src=ps.cells[0].thumb}saveAll();clearTimeout(pjPreview.t);pjPreview.t=setTimeout(()=>pjPreview(+inp.dataset.cap),250)});
   document.querySelectorAll("[data-capx]").forEach(b=>b.onclick=e=>{e.preventDefault();const ps=P.shots[+b.dataset.capx];if(ps.nocap)delete ps.nocap;else ps.nocap=true;saveAll();keepY();toast(ps.nocap?"הכתובית הוסרה מהסרטון":"הכתובית חזרה")});
-  $("#pjAll").onclick=()=>{if(P.tstyle==="none")P.tstyle=P.tprev||"clean";else{P.tprev=P.tstyle||"clean";P.tstyle="none"}saveAll();keepY();toast(P.tstyle==="none"?"כל הכתוביות הוסרו. את הסיום מסירים בנפרד, בתחתית הדף.":"הכתוביות חזרו",4000)};
+  $("#pjAll").onclick=()=>{if(P.tstyle==="none")P.tstyle=P.tprev||"clean";else{P.tprev=P.tstyle||"clean";P.tstyle="none"}saveAll();keepY();toast(P.tstyle==="none"?"כל הכתוביות הוסרו. את הסיום מסירים בנפרד, בכרטיס האחרון (סוף).":"הכתוביות חזרו",4000)};
   $("#endX").onclick=()=>{if(P.noend)delete P.noend;else P.noend=true;saveAll();keepY();toast(P.noend?"הסרטון נגמר בשוט האחרון":"הסיום חזר")};
   document.querySelectorAll("[data-end]").forEach(inp=>inp.oninput=()=>{P.end[+inp.dataset.end]=inp.value;saveAll()});
   const dOn=$("#demoOn");if(dOn)dOn.onclick=()=>{P.shots.forEach((s,i)=>{const sh=SD(i);if(sh.map){if(!s.cells[0].has)mapOn(i,true);return}s.cells.forEach((c,ci)=>{const em=sh.em||(sh.cells&&sh.cells[ci][2]);if(!c.has)Object.assign(c,{has:true,kind:"demo",seed:i*3+ci,em,dur:5,thumb:demoThumb(i*3+ci,em)})})});saveAll();renderProj();toast("השוטים החסרים מולאו בציורים. עכשיו ▶ צפייה וייצוא.")};
   const dOff=$("#demoOff");if(dOff)dOff.onclick=()=>{P.shots.forEach(s=>s.cells.forEach(c=>{if(c.kind==="demo"||(c.map&&c.map.demo))Object.assign(c,{has:false,kind:null,thumb:null,map:null})}));saveAll();renderProj()};
-  $("#resetProj").onclick=()=>ask("להתחיל את התבנית מחדש?","כל השוטים והכתוביות של התבנית הזו יימחקו מהטלפון.","מחיקה והתחלה מחדש",async()=>{for(const s of P.shots)for(const c of s.cells)await delClip(c.id);const np=newProj(P.tid);np.pid=P.pid;if(P.info)np.info=P.info;PR[P.pid]=np;P=np;saveAll();renderProj()})}
+  $("#resetProj").onclick=()=>ask("להתחיל את התבנית מחדש?","כל השוטים והכתוביות של התבנית הזו יימחקו מהטלפון.","מחיקה והתחלה מחדש",async()=>{for(const s of P.shots)for(const c of s.cells)await delClip(c.id);const np=newProj(P.tid);np.pid=P.pid;if(P.info)np.info=P.info;PR[P.pid]=np;P=np;CS=0;saveAll();renderProj()})}
 /* asked when leaving a trip that has real shots and no details yet (and from "שמירת הסרטון") */
 /* every list on the film page opens as a small tray, so the preview stays in sight while choosing */
 const Tray={sel:null,
@@ -1236,6 +1249,17 @@ $("#trayL").onclick=e=>{const b=e.target.closest("button"),s=Tray.sel&&$(Tray.se
 $("#trayX").onclick=()=>Tray.close();
 /* pointerup and not click: iPhone sends no click on plain text, and scrolling sends no pointerup */
 document.addEventListener("pointerup",e=>{if(Tray.sel&&!e.target.closest("#tray,.pkb"))Tray.close()});
+/* ---- the strip of shots. CS = the shot in the middle (the last one is the end card) ---- */
+let CS=0;
+const midX=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2};
+function goShot(i,smooth){const box=$("#shots");if(!box)return;i=clamp(i,0,box.children.length-1);box.scrollTo({left:box.scrollLeft+midX(box.children[i])-midX(box),behavior:smooth?"smooth":"instant"});if(!smooth){CS=i;numMark()}}
+function numMark(){const el=$("#shotNums");if(!el)return;[...el.children].forEach((b,i)=>b.classList.toggle("on",i===CS));const on=el.children[CS];if(on)el.scrollLeft+=midX(on)-midX(el)}
+function shotsBind(){const box=$("#shots");let raf=0;goShot(CS);
+  box.onscroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!box.isConnected||!box.clientWidth)return;const m=midX(box);let k=0,d=1e9;[...box.children].forEach((c,i)=>{const x=Math.abs(midX(c)-m);if(x<d){d=x;k=i}});if(k!==CS){CS=k;numMark()}clearTimeout(spotT);spotT=setTimeout(rememberSpot,400)})};
+  $("#shotNums").onclick=e=>{const b=e.target.closest("[data-go]");if(b)goShot(+b.dataset.go,true)}}
+/* open the page on one shot */
+function showShot(i){goShot(i);const n=$("#shotNums");if(n)scrollTo(0,scrollY+n.getBoundingClientRect().top-$("header.top").offsetHeight-8)}
+addEventListener("resize",()=>{if(view==="proj")goShot(CS)});
 let tripAsked=new Set();
 function leaveProj(then){if(P&&!P.info&&realShots(P)&&!tripAsked.has(P.pid)){tripSheet(true,then);return}then()}
 function tripSheet(leaving,then,tp){const p=tp||P,i=p.info||{},today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -1311,17 +1335,17 @@ function addShotSheet(){const gone=TPL[P.tid].shots.map((_,i)=>i).filter(i=>!TPL
   <p class="small">ואיזה שוט?</p>
   <div class="pick">${["full","selfie","talk","split2","split4","timelapse","map","graph","bday"].map(l=>`<button class="btn" data-add="${l}">${LAYNAME[l]||{selfie:"🤳 סלפי: מדברים למצלמה",talk:"🎤 מישהו מספר (עם קול)",timelapse:"טיימלאפס (עננים, צל, תנועה)",map:"🗺 מפת הדרך (בלי צילום)",graph:"📊 היום במספרים (גרף, בלי צילום)",bday:"🎈 כרטיס ברכה (בלי צילום)"}[l]}</button>`).join("")}<button class="btn ghost" id="pkNo">ביטול</button></div>`;
   $("#sheet").hidden=false;$("#pkNo").onclick=()=>{$("#sheet").hidden=true};
-  document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{const i=+b.dataset.back;let at=P.shots.findIndex(s=>typeof s.def==="number"&&s.def>i);if(at<0)at=P.shots.length;P.shots.splice(at,0,newShot(P.tid,i,Date.now().toString(36)));saveAll();$("#sheet").hidden=true;renderProj();const el=document.querySelectorAll(".shot")[at];if(el)el.scrollIntoView({block:"center"});toast("השוט חזר")});
+  document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{const i=+b.dataset.back;let at=P.shots.findIndex(s=>typeof s.def==="number"&&s.def>i);if(at<0)at=P.shots.length;P.shots.splice(at,0,newShot(P.tid,i,Date.now().toString(36)));saveAll();$("#sheet").hidden=true;renderProj();showShot(at);toast("השוט חזר")});
   document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const def=JSON.parse(JSON.stringify(EXTRA[b.dataset.add])),st=Date.now().toString(36);
     const at=+$("#addPos").value,cells=LAY[def.lay].map((_,ci)=>({id:P.tid+"-x"+st+"-"+ci,has:false}));
     
     P.shots.splice(at,0,{def,cap:def.bday?"":def.graph?"היום שלי במספרים":def.map?"הדרך של היום":"",cells});if(def.map)mapOn(at);saveAll();$("#sheet").hidden=true;renderProj();
-    const el=document.querySelectorAll(".shot")[at];if(el)el.scrollIntoView({block:"center"});toast(def.map?"נוסף. כותבים את הפרטים מתחת למסגרת.":"נוסף שוט. לוחצים על המסגרת כדי לצלם.")})}
+    showShot(at);toast(def.map?"נוסף. כותבים את הפרטים מתחת למסגרת.":"נוסף שוט. לוחצים על המסגרת כדי לצלם.")})}
 /* ---- logo: one for all templates, drawn next to the website on the end card ---- */
 async function loadLogo(){const b=await getClip("logo");if(!b){Player.logo=null;return}try{Player.logo=await loadImg(URL.createObjectURL(b))}catch(e){Player.logo=null}}
 function demoThumb(seed,em){const c=document.createElement("canvas");c.width=90;c.height=160;drawDemo(c.getContext("2d"),0,0,90,160,seed,0,em);return c.toDataURL("image/jpeg",.7)}
-function openTpl(tid){P=proj(tid);saveAll();renderProj();scrollTo(0,0);rememberSpot()}
-function openProj(pid){if(!PR[pid])return renderHome();P=fix(PR[pid]);renderProj();scrollTo(0,0);rememberSpot()}
+function openTpl(tid){CS=0;P=proj(tid);saveAll();renderProj();scrollTo(0,0);rememberSpot()}
+function openProj(pid){if(!PR[pid])return renderHome();P=fix(PR[pid]);CS=0;renderProj();scrollTo(0,0);rememberSpot()}
 $("#view").addEventListener("click",e=>{const b=e.target.closest(".tcard");if(b)openTpl(b.dataset.t);});
 $("#brandBtn").onclick=()=>{Player.stop();if(view==="proj")leaveProj(renderHome);else renderHome()};
 
@@ -1503,13 +1527,17 @@ async function playFrom(t){unlockAudio();if(Player.run){Player.stop();await new 
 /* a shot: jump to where its title shows */
 const shotT=s=>s.t0+Math.min(1.1,s.d*.45);
 function jumpShot(k){const S=segs(P);k=clamp(k,0,S.length-1);const t=shotT(S[k]);if(Player.run)playFrom(S[k].t0);else showAt(t)}
-$("#shotNav").onclick=e=>{const b=e.target.closest("[data-k]");if(b)jumpShot(+b.dataset.k)};
-{const bar=$("#pbar");let on=false,was=false;const tAt=ev=>{const r=bar.getBoundingClientRect();return clamp((ev.clientX-r.left)/r.width,0,1)*totalOf(segs(P))};
+/* one tap: go to the shot. Two taps: edit it. Timed here, because iPhone does not always send dblclick; the place is checked because the strip may move after the first tap */
+function editShot(k){const s=segs(P)[k];if(!s)return;$("#playClose").click();CS=0;if(s.day!=null)P.day=s.day;saveAll();renderProj();const i=s.kind==="shot"?s.i:P.shots.length;showShot(i);toast(s.kind==="shot"?"עריכה של שוט "+(i+1)+(P.days?", יום "+(P.day+1):""):"עריכה של הסוף")}
+{let tap=null;$("#shotNav").onclick=e=>{const now=Date.now();if(tap&&now-tap.at<420&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<24){const k=tap.k;tap=null;editShot(k);return}
+  const b=e.target.closest("[data-k]");if(!b){tap=null;return}tap={k:+b.dataset.k,at:now,x:e.clientX,y:e.clientY};jumpShot(tap.k)}}
+$("#navTip").onclick=()=>toast("לחיצה אחת על מספר: קפיצה לשוט. לחיצה כפולה: חזרה לעריכה שלו.",5000);
+{const bar=$("#pbar");let on=false,was=false;const tAt=ev=>{const r=bar.getBoundingClientRect();return clamp((r.right-ev.clientX)/r.width,0,1)*totalOf(segs(P))};
   bar.onpointerdown=ev=>{ev.preventDefault();on=true;was=!!Player.run;if(was)Player.stop();bar.setPointerCapture(ev.pointerId);showAt(tAt(ev))};
   bar.onpointermove=ev=>{if(on)showAt(tAt(ev))};
   bar.onpointerup=bar.onpointercancel=ev=>{if(!on)return;on=false;if(was)playFrom(PT);else $("#bigPlay").hidden=false}}
 {let x0=null,y0=0,swiped=false;scr.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;swiped=false});
-  scr.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;const S=segs(P);jumpShot(segAt(S,PT)+(dx<0?1:-1))}});
+  scr.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;const S=segs(P);jumpShot(segAt(S,PT)+(dx>0?1:-1))}});
   scr.addEventListener("click",e=>{if(swiped){e.stopImmediatePropagation();swiped=false}},true)}
 $("#bigPlay").onclick=async()=>{if(Player.run){Player.stop();return}playFrom(PT)};
 scr.onclick=()=>{if(Player.run)Player.stop()};
@@ -1584,7 +1612,7 @@ $("#drawer").addEventListener("click",async e=>{const b=e.target.closest("[data-
   if(go==="share"){try{if(navigator.share){await navigator.share({title:"Day Lab",text:"מצלמים את היום לפי רשימת שוטים, ויוצאים עם סרטון לאינסטגרם.",url:APP_URL});return}}catch(err){if(err&&err.name==="AbortError")return}
     try{await navigator.clipboard.writeText(APP_URL);toast("הקישור הועתק")}catch(err){toast(APP_URL,5000)}return}
   if(go==="install"){if(installEvt&&!isInstalled()){const p=installEvt;installEvt=null;p.prompt();return}installSheet();return}
-  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.7 · ${APP_DATE}</b><ul><li>במסך מפוצל, אחרי עצירה החלק נשמר לבד והמצלמה עוברת מיד לחלק הבא.</li><li>כפתור חזרה של הטלפון סוגר את המצלמה ולא את האפליקציה.</li><li>אם המצלמה נתקעת, היא נפתחת מחדש.</li></ul></div><div class="ver"><b>גרסה 0.6</b><ul><li>נושא חדש: אין כמו הים.</li><li>סדר חדש לנושאים: הבוקר שלי ראשון.</li><li>"יום שלי בבית" נקרא עכשיו "יום כיף בבית".</li></ul></div><div class="ver"><b>גרסה 0.5</b><ul><li>בחירת גופן, מראה ומיקום נפתחת קטנה למטה, ורואים את השינוי על המסך תוך כדי.</li><li>נושא חדש: סטורי. סלפי, מה שמולכם, ושניהם ביחד, עם טיפים מה להוסיף.</li><li>הפלח לכל הרוחב ישר, ו"הבוקר שלי" במקום "עוד בוקר".</li></ul></div><div class="ver"><b>גרסה 0.4</b><ul><li>בקיצור השוט, אותו כפתור: ניגון, עצירה במקום, המשך משם, וחזרה להתחלה.</li><li>ידיות דקות ושקופות, עם קו וזמן מדויקים. סימן אדום מראה איפה עצרתם, והקו נצמד אליו.</li></ul></div><div class="ver"><b>גרסה 0.3</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
+  if(go==="news"){info("מה חדש",`<div class="ver"><b>גרסה 0.8 · ${APP_DATE}</b><ul><li>עוברים בין השוטים בהחלקה לצד, מימין לשמאל. לחיצה על מספר קופצת לשוט.</li><li>גם בצפייה, שוט 1 מימין והסוף משמאל.</li><li>בצפייה, לחיצה כפולה על מספר של שוט מחזירה לעריכה שלו. סימן הקריאה מזכיר את זה.</li></ul></div><div class="ver"><b>גרסה 0.7</b><ul><li>במסך מפוצל, אחרי עצירה החלק נשמר לבד והמצלמה עוברת מיד לחלק הבא.</li><li>כפתור חזרה של הטלפון סוגר את המצלמה ולא את האפליקציה.</li><li>אם המצלמה נתקעת, היא נפתחת מחדש.</li></ul></div><div class="ver"><b>גרסה 0.6</b><ul><li>נושא חדש: אין כמו הים.</li><li>סדר חדש לנושאים: הבוקר שלי ראשון.</li><li>"יום שלי בבית" נקרא עכשיו "יום כיף בבית".</li></ul></div><div class="ver"><b>גרסה 0.5</b><ul><li>בחירת גופן, מראה ומיקום נפתחת קטנה למטה, ורואים את השינוי על המסך תוך כדי.</li><li>נושא חדש: סטורי. סלפי, מה שמולכם, ושניהם ביחד, עם טיפים מה להוסיף.</li><li>הפלח לכל הרוחב ישר, ו"הבוקר שלי" במקום "עוד בוקר".</li></ul></div><div class="ver"><b>גרסה 0.4</b><ul><li>בקיצור השוט, אותו כפתור: ניגון, עצירה במקום, המשך משם, וחזרה להתחלה.</li><li>ידיות דקות ושקופות, עם קו וזמן מדויקים. סימן אדום מראה איפה עצרתם, והקו נצמד אליו.</li></ul></div><div class="ver"><b>גרסה 0.3</b><ul><li>ברכה ליום הולדת: פחות שוטים, וכרטיס עם ברכה גדולה באמצע.</li><li>שיר יום הולדת וצליל קונפטי.</li></ul></div><div class="ver"><b>גרסה 0.2 · ${APP_DATE}</b><ul><li>פתיח חדש: MAKE MY DAY REEL.</li><li>שלושה נושאים חדשים: ברכה ליום הולדת, אמא והבנות, וערב בבית.</li><li>כרטיס ברכה עם שם וגיל, לכל נושא.</li></ul></div><div class="ver"><b>גרסה 0.1 · ${APP_DATE}</b><ul><li>שמונה נושאים ליום רגיל: עבודה, בית, לבד, ילדים, אבא ובן, סרט, בוקר וחברים</li><li>אפשר להסיר כל כתובית, את כולן יחד, ואת הסיום</li><li>אפשר להסיר ולהחזיר כל שוט, ולהזיז אותו למעלה ולמטה</li><li>מסך מפוצל מסתדר לבד לפי מה שצולם</li><li>הצילום נכנס כמו שהוא: בלי פילטר ובלי אפקטים. פילטר צבע רק אם בוחרים</li><li>מפה מצוירת לטיול אבא ובן, וגרף מצויר ליום העבודה</li></ul></div>`);return}
   if(go==="about"){info("אודות ופרטיות",`<p><b>DAY LAB</b> היא מצלמה ליום רגיל: בוחרים נושא, מצלמים לפי הרשימה, ויוצאים עם סרטון אנכי גמור לאינסטגרם.</p>
     <p><b>פרטיות:</b> הצילומים נשמרים רק בטלפון. שום דבר לא נשלח לשרת. מצלמים רק מי שיודע ומסכים, וילדים של אחרים רק באישור ההורים.</p><p><b>הצילום נשאר כמו שצולם:</b> בלי פילטר, בלי רעידות, בלי זום ובלי הילוך איטי. פילטר צבע נכנס רק אם בוחרים אותו במסך הצפייה.</p>
     <p><b>מוזיקה:</b> "אוויר פתוח" ו"בוקר שקט" נכתבו בתוך האפליקציה. מפת העולם בטיסה: Natural Earth (נחלת הכלל). השירים עם ♪ הם של Kevin MacLeod (<span dir="ltr">incompetech.com</span>), ברישיון <span dir="ltr">Creative Commons: By Attribution 4.0</span>, והקרדיט שלהם נכנס לבד לסוף הסרטון. שיר מהטלפון: באחריותכם, ובאינסטגרם שיר מוכר יכול להיחסם.</p>
@@ -1606,7 +1634,7 @@ if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname))addEventL
 /* ---- resume where we stopped: the screen, the scroll, the shot ---- */
 const SPOT="daylab.spot";
 function rememberSpot(){try{const play=!$("#play").hidden,cam=!$("#cam").hidden;
-  localStorage.setItem(SPOT,JSON.stringify({v:P?(play?"play":"proj"):"home",pid:P?P.pid:null,tid:P?P.tid:null,y:Math.round(scrollY),si:cam?Cam.si:null,at:Date.now()}))}catch(e){}}
+  localStorage.setItem(SPOT,JSON.stringify({v:P?(play?"play":"proj"):"home",pid:P?P.pid:null,tid:P?P.tid:null,y:Math.round(scrollY),cs:CS,si:cam?Cam.si:null,at:Date.now()}))}catch(e){}}
 let spotT=0;addEventListener("scroll",()=>{clearTimeout(spotT);spotT=setTimeout(rememberSpot,400)},{passive:true});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)rememberSpot()});addEventListener("pagehide",rememberSpot);
 function restoreSpot(){let sp=null;try{sp=JSON.parse(localStorage.getItem(SPOT)||"null")}catch(e){}
@@ -1614,8 +1642,8 @@ function restoreSpot(){let sp=null;try{sp=JSON.parse(localStorage.getItem(SPOT)|
   if(!sp||sp.v==="home"||!PR[pid]){renderHome();return}
   openProj(pid);
   requestAnimationFrame(()=>{const arts=document.querySelectorAll("article.shot");
-    if(sp.si!=null&&arts[sp.si]){arts[sp.si].scrollIntoView({block:"center"});toast("חזרתם לשוט "+(sp.si+1)+". לוחצים על המסגרת כדי להמשיך לצלם.",4000)}
-    else scrollTo(0,sp.y||0);
+    if(sp.si!=null&&arts[sp.si]){showShot(sp.si);toast("חזרתם לשוט "+(sp.si+1)+". לוחצים על המסגרת כדי להמשיך לצלם.",4000)}
+    else{goShot(sp.cs||0);scrollTo(0,sp.y||0)}
     if(sp.v==="play")openPlay()})}
 
 /* ============ START ============ */
